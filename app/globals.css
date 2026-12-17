@@ -49,7 +49,7 @@
   --radius-4xl: calc(var(--radius) * 2.6);
 }
 
-/* Bagit palette: exact values from docs/handoff.md, section 4 */
+/* Bagit palette: exact values from docs/DESIGN.md, section 2 */
 :root {
   --background: #FFFFFF;
   --foreground: #0F4A37;
@@ -90,12 +90,12 @@
   --foreground: #F2F7F1;
   --card: #143A2D;
   --card-foreground: #F2F7F1;
-  --popover: #143A2D;
+  --popover: #0B1F18;
   --popover-foreground: #F2F7F1;
   --primary: #FFC93C;
   --primary-foreground: #143A2D;
   --secondary: #24533F;
-  --secondary-foreground: #F2F7F1;
+  --secondary-foreground: #CFEBD8;
   --muted: #143A2D;
   --muted-foreground: #A9C4B6;
   --accent: #24533F;
@@ -124,9 +124,29 @@
     @apply border-border outline-ring/50;
   }
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background text-foreground font-medium;
   }
   html {
     @apply font-sans;
   }
+
+  /* card titles; sizes come from each spec */
+  h3 {
+    @apply font-heading font-bold tracking-[-0.02em];
+  }
+}
+
+/* heading utilities: docs/DESIGN.md, section 3 */
+@utility heading-hero {
+  @apply font-heading font-extrabold text-[68px] leading-[66px] tracking-[-0.04em]
+    md:text-[100px] md:leading-[96px] xl:text-[124px] xl:leading-[118px];
+}
+
+@utility heading-section {
+  @apply font-heading font-extrabold text-[44px] leading-[46px] tracking-[-0.03em]
+    md:text-[52px] md:leading-[54px] xl:text-[60px] xl:leading-[62px];
+}
+
+@utility content-box {
+  @apply mx-auto max-w-6xl w-[90%];
 }
