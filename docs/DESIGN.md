@@ -125,6 +125,7 @@ Dialog shade: `#06140F` at 60%, both themes.
 - Height 76 / 84 / 92. Sits on the `hero` colour and has no background of its own.
 - Logo: bag 34x41, 10 gap, "Bagit" 38/38, League Spartan 800, -4%, all `primary`.
 - **xl:** logo · links (18, weight 600, 36 gap) · theme icon, Login (bold text), Register (main button), 24 gap.
+- **Link states** (added in code, not in the design file): 2px underline, 8 below the text, on hover and on the current page.
 - **Below xl:** logo · theme icon and menu icon, 20 gap.
 - **Logged in, xl:** adds a Dashboard link (gap becomes 32). Login and Register become a 44 circle with the first letter (`bg-primary`), the name in 18 bold and a small arrow.
 - **Logged in, below xl:** a 40 circle between the theme icon and menu icon.
@@ -362,3 +363,4 @@ Then add a line here.
 | Date | Change |
 |---|---|
 | 17 Dec 2026 | First version: all public pages, auth, errors, legal, AI chat |
+| 17 Dec 2026 | Navbar: underline on hover and on the current page (dh1, in code) |

@@ -47,6 +47,12 @@
   --radius-2xl: calc(var(--radius) * 1.8);
   --radius-3xl: calc(var(--radius) * 2.2);
   --radius-4xl: calc(var(--radius) * 2.6);
+
+  /* Bagit extras */
+  --color-hero: var(--hero);
+  --tracking-display: -0.04em;  /* hero, page headings, logo */
+  --tracking-heading: -0.03em;  /* section headings */
+  --tracking-title: -0.02em;    /* card titles */
 }
 
 /* Bagit palette: exact values from docs/DESIGN.md, section 2 */
@@ -69,6 +75,7 @@
   --border: #B9D6C4;
   --input: #B9D6C4;
   --ring: #0F4A37;
+  --hero: #FFC93C;
   --chart-1: oklch(0.87 0 0);
   --chart-2: oklch(0.556 0 0);
   --chart-3: oklch(0.439 0 0);
@@ -104,6 +111,7 @@
   --border: #2E5C4A;
   --input: #2E5C4A;
   --ring: #FFC93C;
+  --hero: #143A2D;
   --chart-1: oklch(0.87 0 0);
   --chart-2: oklch(0.556 0 0);
   --chart-3: oklch(0.439 0 0);
@@ -132,18 +140,18 @@
 
   /* card titles; sizes come from each spec */
   h3 {
-    @apply font-heading font-bold tracking-[-0.02em];
+    @apply font-heading font-bold tracking-title;
   }
 }
 
 /* heading utilities: docs/DESIGN.md, section 3 */
 @utility heading-hero {
-  @apply font-heading font-extrabold text-[68px] leading-16.5 tracking-[-0.04em]
+  @apply font-heading font-extrabold text-[68px] leading-16.5 tracking-display
     md:text-[100px] md:leading-24 xl:text-[124px] xl:leading-29.5;
 }
 
 @utility heading-section {
-  @apply font-heading font-extrabold text-[44px] leading-11.5 tracking-[-0.03em]
+  @apply font-heading font-extrabold text-[44px] leading-11.5 tracking-heading
     md:text-[52px] md:leading-13.5 xl:text-[60px] xl:leading-15.5;
 }
 
