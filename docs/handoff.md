@@ -8,10 +8,11 @@ You are the senior developer. dh1 reviews every piece and runs all git commands 
 ## 1. Which source wins
 
 1. What dh1 says in chat
-2. This file: colours, sizes, structure, decisions
-3. `docs/requirements.md`: features, routes, business rules
-4. Pasted images: layout and wording. Take colours and sizes from section 4, never by eye.
-5. The `dh1-code-style` skill: how to write and explain code. If you can't load it, tell dh1 before writing code.
+2. `docs/DESIGN.md`: colours, sizes, spacing, page specs
+3. This file: structure, workflow, decisions
+4. `docs/requirements.md`: features, routes, business rules
+5. Pasted images: layout and wording. Take colours and sizes from `docs/DESIGN.md`, never by eye.
+6. The `dh1-code-style` skill: how to write and explain code. If you can't load it, tell dh1 before writing code.
 
 Section 3 of this file replaces the folder layout in the skill. Everything else in the skill still applies.
 
@@ -70,93 +71,7 @@ Proposed server: `index.js`, `database/`, `models/`, `routes/`, `controllers/`, 
 
 ## 4. Design values
 
-### Colours
-
-These are the exact values from the design file, under shadcn's token names.
-
-| Token | Light | Dark | Used for |
-|---|---|---|---|
-| `background` | `#FFFFFF` | `#0B1F18` | page |
-| `foreground` | `#0F4A37` | `#F2F7F1` | text |
-| `card`, `muted` | `#E9F5EC` | `#143A2D` | cards, tinted sections |
-| `popover` | `#FFFFFF` | `#143A2D` | menus, dropdowns (chosen for this handoff, not in the design file) |
-| `primary`, `ring` | `#0F4A37` | `#FFC93C` | main button, the bag, the logo |
-| `primary-foreground` | `#FFFFFF` | `#143A2D` | text on the main button |
-| `secondary`, `accent` | `#CFEBD8` | `#24533F` | category picture background, soft tags |
-| `muted-foreground` | `#4C6B5E` | `#A9C4B6` | smaller text |
-| `border`, `input` | `#B9D6C4` | `#2E5C4A` | lines, field borders |
-| `destructive` | `#A3261E` | `#FFB9AE` | errors, cancelled |
-
-`card-foreground`, `popover-foreground`, `secondary-foreground`, `accent-foreground` all equal `foreground`.
-
-Extra tokens. Add each one when a component first needs it:
-
-| Token | Light | Dark | Used for |
-|---|---|---|---|
-| `hero` | `#FFC93C` | `#143A2D` | hero background, second colour in illustrations |
-| `sun` | `#FFC93C` | `#FFC93C` | yellow in both themes |
-| `band` | `#0F4A37` | `#1C4B3A` | "Where it goes" section and footer background |
-| `band-foreground` | `#FFFFFF` | `#F2F7F1` | text on band |
-| `band-muted` | `#CFEBD8` | `#A9C4B6` | smaller text on band |
-| `band-border` | `#2E6B54` | `#33705A` | lines on band |
-| `success` | `#14784A` | `#CFEBD8` | done |
-| `success-foreground` | `#FFFFFF` | `#143A2D` | text on success |
-| `destructive-soft` | `#FCE6E3` | `#4F211C` | background behind `destructive` text |
-
-Yellow is for big areas, never for text on a light background.
-
-### Fonts
-
-- **League Spartan**: headings, card titles and big prices only. 800 for page and section headings, 700 for card titles.
-- **Figtree**: everything else. 500 body, 600 nav links, 700 buttons and labels.
-- Nothing smaller than 14px. Paragraphs at least 16px.
-
-### Sizes
-
-The design has three layouts: mobile (no prefix, drawn at 390), tablet (`md:`), desktop (`xl:`). The tablet layout, with the hamburger menu, stays until `xl`.
-
-| | Mobile | `md:` | `xl:` |
-|---|---|---|---|
-| Hero headline, size / line | 68 / 66 | 100 / 96 | 124 / 118 |
-| Section heading, size / line | 44 / 46 | 52 / 54 | 60 / 62 |
-| Hero intro, size / line | 18 / 28 | 20 / 31 | 22 / 33 |
-| Section padding, top and bottom | 64 | 84 | 104 |
-| Page side space | 20 | 40 | 64 |
-| Navbar height | 76 | 84 | 92 |
-
-The last section before the footer and the price section use slightly more padding (72 / 88 / 112).
-
-- **Letter spacing:** hero -4%, section headings -3%, card titles -2%.
-- **`content-box`:** use `mx-auto max-w-6xl w-[90%]`. The skill says 95%, but 90% matches the side space in all three layouts.
-- The hero and section heading sizes repeat on many pages, so make them utilities in `globals.css`.
-
-### Parts
-
-- **Main button:** 56 high, 28 side padding, fully round, 18px bold, `bg-primary`.
-- **Second button:** the same shape with a 2px `foreground` border and no fill.
-- Change both once in `components/ui/button.tsx`, not on each use.
-- **Cards:** 24 radius, `bg-card`, no shadow, no border. Price calculator: 32 radius.
-- **Fields:** 60 high, 14 radius, `border-input`, 20px semi-bold text, 18px bold label.
-- **Category card:** 190 high picture area in `bg-secondary`, then title 30px, text 17px, underlined "Learn More".
-- **Category grid:** 1 column, 2 at `md`, 4 at `xl`. Gaps 16 / 20 / 24.
-- **How it works:** stacked rows (bag on the left) until `xl`, then 5 columns.
-- **Why Bagit:** 1 column, 3 at `md`.
-- **Chat button:** 68px circle, `bg-primary`, 4px ring in the page colour.
-
-### Illustrations
-
-They are in `docs/svg/`, in light colours. Turn them into small components so they follow the theme:
-
-- `#0F4A37` becomes `fill-primary`
-- `#FFC93C` becomes `fill-hero` or `stroke-hero`
-- The chat bubble sits on the main button, so it uses `fill-primary-foreground`
-- On the footer and other band areas, the logo is `sun`
-
-The five step bags share one bag shape, so one component with a changing inner icon is enough.
-
-### Wording
-
-Like a helpful neighbour with a van. Short words. No preaching about the planet, never promise "instant", never joke about money or problems. Example: "Your payment didn't go through. Try again."
+Moved to `docs/DESIGN.md`: colours, type, spacing, shared parts and every page spec. Read it before building any UI.
 
 ## 5. How a request moves
 
@@ -181,7 +96,7 @@ REQUESTED → APPROVED → SCHEDULED → COLLECTED → AWAITING_PAYMENT → PAID
 - Payment counts only after the server verifies it with the gateway, never from the success page.
 - Registering always creates a Customer. Only the Admin creates Operators.
 
-Tag colours in the design: Requested = `sun` with dark green text, Scheduled = `secondary`, Completed = `success`, Cancelled = `destructive-soft` with `destructive` text. The other statuses have no colour yet; ask before choosing.
+Tag colours are in `docs/DESIGN.md`, section 4 (Tags). The statuses without a colour there are still open; ask before choosing.
 
 ## 6. Decisions
 
@@ -197,8 +112,4 @@ Open. Ask dh1 when you reach them:
 
 ## 7. Design updates
 
-Design changes are made in another Claude chat that can open FigCraft. dh1 will bring back a short note, new images or both. When he does, change the code, then update section 4 of this file if a value changed and add a line here.
-
-| Date | Change |
-|---|---|
-| 17 Dec 2026 | First handoff |
+Moved to `docs/DESIGN.md`, section 6. When dh1 brings a design change, update that file, not this one.

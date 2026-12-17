@@ -1,0 +1,364 @@
+# Bagit design spec
+
+The values here were read from the FigCraft file, so they are exact. Last synced: **17 Dec 2026**.
+
+**This file replaces sections 4 and 7 of `docs/handoff.md`.** Where they differ, this file is right.
+
+## 1. How to build from a screenshot
+
+1. Find the page in section 5. Read its spec before looking at the image.
+2. Use the image for arrangement and wording. Use this file for every colour, size, gap and radius. **Never estimate a value from a screenshot**; they are scaled.
+3. Build from the shared parts in section 4 first. Only make something new when nothing there fits.
+4. Compare your result at **390, 768 and 1280** wide, in light and dark.
+5. If the image and this file disagree, or the page isn't in section 5, stop and ask dh1. Don't invent a design.
+
+All numbers are px. `mobile / md / xl` means no prefix, `md:` and `xl:`. A single number applies everywhere.
+
+Put sizes that aren't on Tailwind's scale into named utilities in `globals.css` (section 3), never as `[...]` in JSX. When a one-off value is within 2px of a scale step, use the step.
+
+## 2. Colours
+
+Use token names only. Dark mode swaps the values, so components almost never need a `dark:` class.
+
+### shadcn tokens
+
+| Token | Light | Dark | Used for |
+|---|---|---|---|
+| `background` | `#FFFFFF` | `#0B1F18` | page, fields, form card, dialog |
+| `foreground` | `#0F4A37` | `#F2F7F1` | text, outline button, icons |
+| `card`, `muted` | `#E9F5EC` | `#143A2D` | cards, tinted sections, menu item hover |
+| `popover` | `#FFFFFF` | `#0B1F18` | menus, dropdowns |
+| `primary`, `ring` | `#0F4A37` | `#FFC93C` | main button, bag, logo |
+| `primary-foreground` | `#FFFFFF` | `#143A2D` | text on primary |
+| `secondary`, `accent` | `#CFEBD8` | `#24533F` | picture areas, soft tags |
+| `secondary-foreground` | `#0F4A37` | `#CFEBD8` | text on secondary |
+| `muted-foreground` | `#4C6B5E` | `#A9C4B6` | smaller text |
+| `border`, `input` | `#B9D6C4` | `#2E5C4A` | lines, field borders |
+| `destructive` | `#A3261E` | `#FFB9AE` | error text and borders |
+
+`card-foreground`, `popover-foreground` and `accent-foreground` equal `foreground`.
+
+### Extra tokens (add when first needed)
+
+| Token | Light | Dark | Used for |
+|---|---|---|---|
+| `hero` | `#FFC93C` | `#143A2D` | page tops, auth and error pages, banner, second colour in illustrations |
+| `sun` | `#FFC93C` | `#FFC93C` | always yellow: headings and logo on `band`, Requested tag |
+| `sun-foreground` | `#0F4A37` | `#143A2D` | text on `sun` |
+| `band` | `#0F4A37` | `#1C4B3A` | dark green sections, footer |
+| `band-foreground` | `#FFFFFF` | `#F2F7F1` | text on band |
+| `band-muted` | `#CFEBD8` | `#A9C4B6` | smaller text on band |
+| `band-border` | `#2E6B54` | `#33705A` | lines on band |
+| `success` | `#14784A` | `#CFEBD8` | success notice, Completed tag |
+| `success-foreground` | `#FFFFFF` | `#143A2D` | text on success |
+| `destructive-soft` | `#FCE6E3` | `#4F211C` | error notice, Cancelled tag |
+
+Dialog shade: `#06140F` at 60%, both themes.
+
+**Rules**
+- Yellow is never text on a light background.
+- No shadows and no gradients.
+- Cards have no border. Colour separates them from the page.
+
+## 3. Type and spacing
+
+**Fonts:** League Spartan for headings, card titles and big prices. Figtree for everything else.
+
+### Heading utilities
+
+| Utility | Size / line | Weight | Spacing | Used for |
+|---|---|---|---|---|
+| `heading-hero` | 68/66 · 100/96 · 124/118 | 800 | -4% | homepage hero only |
+| `heading-page` | 56/55 · 72/70 · 100/98 | 800 | -4% | Services, Categories, About |
+| `heading-plain` | 52/52 · 84/84 · 100/98 | 800 | -3% | Login, Register, legal pages |
+| `heading-error` | 52/52 · 84/84 · 88/88 | 800 | -3% | error pages |
+| `heading-section` | 44/46 · 52/54 · 60/62 | 800 | -3% | every section heading |
+| `heading-banner` | 46/46 · 56/56 · 56/56 | 800 | -3% | yellow banner |
+
+```css
+/* pattern for each one */
+@utility heading-section {
+    @apply font-heading font-extrabold text-[44px] leading-[46px] tracking-[-0.03em]
+        md:text-[52px] md:leading-[54px] xl:text-[60px] xl:leading-[62px];
+}
+```
+
+### Other text
+
+- **Card titles:** 700, -2% (Category row name is -3%). Sizes are in each spec.
+- **Page intro** under `heading-page`: 18/28 · 21/32 · 24/36, weight 500, `foreground`.
+- **Page intro** under `heading-plain` and `heading-error`: 18/27 · 22/33 · 24/36.
+- **Body in cards and lists:** 17 to 19, weight 500, `muted-foreground`.
+- **Labels, buttons, text links:** 18, weight 700. Text links are underlined.
+- **Smallest text:** 15 in the chat header, 16 elsewhere.
+
+### Spacing
+
+| | mobile | md | xl |
+|---|---|---|---|
+| Page side space | 20 | 40 | 64 |
+| Section padding, top and bottom | 64 | 84 | 104 |
+| Larger section padding | 72 | 88 | 112 |
+
+- **`content-box`:** `mx-auto max-w-6xl w-[90%]`. This gives the side space above and a 1152 content width.
+- "Larger" padding applies where a spec says so.
+
+**Radius:** field 14 · menu 18 · small card 24 · card 28 · big panel 32 · buttons and tags fully round.
+
+## 4. Shared parts
+
+### Buttons (`components/ui/button.tsx`)
+- **Main:** height 56, side padding 28, fully round, 18 bold, `bg-primary text-primary-foreground`.
+- **Second:** same shape, 2px `foreground` border, no fill.
+
+### Field
+- Label 18 bold, 10 below it the input.
+- Input: height 60, side padding 22, radius 14, 2px `input` border, `bg-background`, text 20 semi-bold.
+- **Password:** "Show" on the right, 16 bold, underlined.
+- **Error:** border turns `destructive`; message 10 below, 16/24, weight 600, `destructive`.
+
+### Notice
+- Radius 14, padding 16 by 20, text 18/27, weight 600.
+- Problem: `destructive-soft` with `destructive`. Good: `success` with `success-foreground`.
+
+### Navbar
+- Height 76 / 84 / 92. Sits on the `hero` colour and has no background of its own.
+- Logo: bag 34x41, 10 gap, "Bagit" 38/38, League Spartan 800, -4%, all `primary`.
+- **xl:** logo · links (18, weight 600, 36 gap) · theme icon, Login (bold text), Register (main button), 24 gap.
+- **Below xl:** logo · theme icon and menu icon, 20 gap.
+- **Logged in, xl:** adds a Dashboard link (gap becomes 32). Login and Register become a 44 circle with the first letter (`bg-primary`), the name in 18 bold and a small arrow.
+- **Logged in, below xl:** a 40 circle between the theme icon and menu icon.
+- Theme icon: moon in light, sun in dark. 26, line 2.2, round ends.
+- The design shows 76 high on tablet for auth, error, legal and menu screens. Use 84 everywhere so the bar doesn't jump.
+
+### Profile menu
+- Width 220, radius 18, 2px `border`, `bg-popover`, padding 12 to the items.
+- Items: height 46, radius 10, side padding 14, text 18 weight 600. Highlighted item `bg-muted`. Items: Profile, Logout.
+
+### Open menu (below xl)
+- Fills the screen in `hero`. The navbar stays, with a close icon instead of the menu icon.
+- Links: League Spartan 800, -3%, 48/72 mobile, 80/108 md. They start 32 / 56 below the navbar.
+- Buttons stay at the bottom, 32 / 56 from the edge. Mobile: stacked, full width, 12 gap. md: side by side, equal width, 16 gap.
+- Logged out: Register (main), Login (second).
+- Logged in: Dashboard comes first in the links. Above the buttons, "Logged in as Sara" (18, weight 600). Buttons: Profile (main), Logout (second).
+
+### Page top (Services, Categories, About)
+- `hero` background behind the navbar, heading and intro.
+- Space from navbar to heading 28 / 44 / 64. Heading to intro 16 / 20 / 20. Below the intro 48 / 64 / 88.
+
+### Banner
+- Section padding is the standard 64 / 84 / 104. Text: "Got a pile? We'll take it." Button: Request Waste Pickup.
+- **md and xl:** one row, centred, padding 56, radius 32, `bg-hero`, `heading-banner`. On md the text wraps to two lines.
+- **mobile:** stacked, padding 36 by 28, 24 gap, radius 28. The button keeps its own width.
+
+### Footer
+- `bg-band`. Logo in `sun`. Column titles 18 bold `band-foreground`. Links 18/34 `band-muted`. Sentence 18/28 `band-muted`.
+- **xl:** top padding 80. Logo and sentence (503 wide) on the left, four columns on the right, 64 between columns.
+- **md:** top padding 64. Logo block, then the four columns in one row 44 below it.
+- **mobile:** top padding 56. Columns in a 2x2 grid, 20 across, 32 down.
+- Bottom row: 40 / 48 / 64 below the columns, 1px `band-border` on top, 28 padding, text 16 `band-muted`. Copyright left, legal links right. On mobile they stack. Space under it 32 / 36 / 40.
+- Columns: Pages (Home, About Us, Services, Categories), We take (Plastic, Paper, Glass, Metal), Follow (Facebook, Instagram, X, YouTube), Contact (hello@bagit.example, +00 000 000 000).
+
+### Tags
+Fully round, bold text.
+
+| Status | Background | Text |
+|---|---|---|
+| Requested | `sun` | `sun-foreground` |
+| Scheduled | `secondary` | `secondary-foreground` |
+| Completed | `success` | `success-foreground` |
+| Cancelled | `destructive-soft` | `destructive` |
+
+Not decided yet: Approved, Collected, Awaiting payment, Paid, Rejected, and the tag size inside dashboards. Ask.
+
+### Illustrations (`docs/svg/`)
+- `#0F4A37` → `fill-primary`. `#FFC93C` → `fill-hero` or `stroke-hero`. Chat bubble → `fill-primary-foreground`.
+- Category pictures are 120x124, centred on `bg-secondary`.
+
+## 5. Pages
+
+### Home
+
+**Hero** · `bg-hero`, height 820 / 740 / 740, anything outside is cut off
+- Navbar to headline 28 / 48 / 72. `heading-hero`: "Bag it." then a new line, "We'll take it."
+- Intro 18/28 · 20/31 · 22/33, `foreground`, max width full / 400 / 500.
+- Gaps between headline, intro and buttons: 20 / 24 / 28.
+- Buttons stacked with 12 gap below xl, in a row with 14 gap on xl.
+- Bag with folds (`hero-bag.svg`), cut off at the bottom:
+
+| | mobile | md | xl |
+|---|---|---|---|
+| Bag width | 350 | 430 | 580 |
+| Bag top, from the top of the hero | 520 | 336 | 226 |
+| Side | centred | 30 cut off at the right | 16 cut off at the right |
+
+**What we take** · `bg-background`, standard padding
+- Heading to cards 32 / 44 / 44. Grid 1 / 2 / 4 columns, gap 16 / 20 / 24.
+- Card: radius 24, `bg-card`. Picture area 190 high.
+- Text padding 22 top, 24 sides, 26 bottom, 8 gap. Title 30. Text 17/25. "Learn More" 17 bold underlined.
+
+**How it works** · `bg-card`, standard padding
+- Heading to steps 32 / 56 / 56.
+- **Below xl:** rows with 36 gap, bag left, text right with 20 gap, centred vertically.
+- **xl:** 5 columns, 28 gap, text 24 below the bag.
+- Bag 120x146. Title 28 bold. Text 18/27, 8 below the title.
+
+**What will it cost?** · `bg-background`, larger padding
+- **xl:** text (500 wide) left, calculator (580 wide) right, centred vertically. Below xl they stack, 32 / 40 gap.
+- Text 20/31 `muted-foreground`, 22 below the heading.
+- Calculator: radius 32, `bg-card`, padding 24 / 40 / 40, 26 between rows.
+- Rows: "Waste type" (select), "Weight in kg" (input), then the sum (18, `muted-foreground`) left and the price right (League Spartan 800, 48/50 · 56/56 · 56/56, -3%).
+
+**Why Bagit** · `bg-background`, **no top padding**, bottom padding 72 / 88 / 112
+- Heading to list 32 / 48 / 48. 1 column, 3 from md. Gap 32 / 28 / 48.
+- Title 30/33 · 28/31 · 36/38. Text 19/29, 12 below.
+
+**Where it goes** · `bg-band`, standard padding
+- Heading in `sun`. Heading to list 32 / 48 / 48.
+- Each row has a 1px `band-border` line on top and about 26 padding above and below.
+- Name in `band-foreground`, text in `band-muted`.
+- **mobile:** stacked, name 34/38, text 18/28, 6 gap.
+- **md:** name 38/42 in a 190 column, 40 gap, text 20/30.
+- **xl:** name 44/48 in a 320 column, 40 gap, text 22/32.
+
+**Good questions** · `bg-background`, larger padding
+- **xl:** heading left (360 wide, two lines), list right (720 wide). Below xl they stack, 32 / 40 gap.
+- Use shadcn Accordion. Question 20 bold on mobile, 24 from md. Plus and minus icons 18, line 3.
+- Rows: 26 padding, 1px `border` line below. The first row has no top padding. Answer 19/30 `muted-foreground`, 12 below.
+
+### Services
+
+Page top: "What we do for you" / "Pick what you need gone. We collect it, weigh it and sort it."
+
+**Cards** · top padding 48 / 64 / 88, bottom 64 / 84 / 104
+- 1 / 1 / 2 columns, gap 16 / 20 / 24. Radius 28, `bg-card`.
+- **md and xl:** height 240, picture area 190 wide on the left, text centred vertically, 28 side padding.
+- **mobile:** picture area 180 high on top, text below with padding 30 by 28.
+- Title 32/34. Text 18/27. "Request Pickup" 18 bold underlined. 10 gap.
+
+**Every pickup includes** · `bg-card`, standard padding
+- Heading to list 32 / 40 / 48. 1 / 2 / 4 columns. Gap 28 / 36 down and 40 across / 40.
+- Title 30/33. Text 18/28, 10 below.
+
+Then Banner.
+
+### Categories
+
+Page top: "What goes in the bag?" / "Find your waste type, see examples and check the price per kg."
+
+**List** · top padding 48 / 64 / 88, bottom 64 / 88 / 112. Radius 28, `bg-card`.
+- **xl:** full-width rows, 24 gap, height 240. Picture area 240 wide · text (36 padding) · price and button (260 wide, centred vertically, 18 gap).
+- **md:** 2 columns, 20 gap. **mobile:** 1 column, 16 gap. Both use the tall card: picture area 180 high, text padding 26 by 24, then price, then button with 16 gap. Bottom padding 28.
+- Name 42/44, -3%. Description 19/29 `muted-foreground`. Examples 18/27 weight 600 `foreground`. "Learn More" 18 bold underlined. 12 gap.
+- Price: League Spartan 800, 46/46, -3%. "per kg" 18 weight 600 `muted-foreground`, 8 gap.
+
+**Category details** (opens from Learn More)
+- **xl:** centred dialog, 560 wide, radius 28, `bg-background`. The same 560 dialog on md.
+- **mobile:** slides up from the bottom, full width, only the top corners rounded (28).
+- Picture area 180 high, `bg-secondary`. Close button: 44 circle, `bg-background`, 20 from the top and right.
+- Name 48/48 · 800, -3%. Text 18/28. "What we take" 18 bold. Bulleted examples 18/30. 14 gap. Side padding 20 on mobile, 32 otherwise.
+- Bottom row: price (44, mobile about 38) left, Request Pickup button right.
+
+### About
+
+Page top: "The helpful neighbour with a van" (on xl, "with a van" is on its own line) / "Bagit makes getting rid of waste at home easy, and makes sure it's dealt with properly."
+
+- **What we do** · `bg-background`. Padding 64 / 84 / 112. xl: heading left (360), story right (720). Below xl stacked, 22 to 28 gap. Story 20/32 · 24/37 · 28/42, `foreground`.
+- **Three people, one pickup** · `bg-card`, standard padding. 1 column, 3 from md. Gap 28 / 28 / 48. Heading to list 32 / 40 / 48. Title 36/38 · 30/33 · 36/38. Text 19/29, 12 below.
+- **Why sorting matters** · `bg-band`, standard padding, heading in `sun`. 1 column, 3 from md, same gaps. Facts 20/30 · 20/30 · 24/35, weight 600, `band-foreground`.
+- Then Banner.
+
+### Login and Register
+
+The whole page is `bg-hero`. No footer.
+
+- **xl:** words left, form right (520 wide), both starting 40 below the navbar. A bag without folds sits under the words: 540 wide, left edge on the content edge, starting 456 from the top of the page, cut off at the bottom.
+- **Below xl:** words, then the form at full width, 28 / 48 below. No bag.
+- Space from navbar to words 24 / 56 / 40. Heading to intro 8 / 16 / 24.
+- `heading-plain`. Login: "Welcome back" / "Ask for a pickup, or see how your last one is going." Register: "Let's clear that pile" / "Make an account, then tell us what to pick up."
+
+**Form card:** `bg-background`, radius 24 / 32 / 32, padding 28 by 20 / 48 / 48, 24 between every item.
+1. Continue with Google (second button, full width)
+2. Line, "or" (16), line. Lines are 2px `border`.
+3. Fields. Login: Email, Password. Register: Full name, Email, Phone number, Password (at least 8 characters)
+4. Main button, full width
+5. Register only: "By registering you agree to our Terms and Conditions and Privacy Policy." 16/24 `muted-foreground`, centred
+6. "New to Bagit? Register" or "Already have an account? Login", 18/27 weight 600, centred
+
+**Messages**
+- Wrong login: problem notice at the top of the card: "That email and password don't match. Check both and try again."
+- Field errors: "This email is already registered. Login instead." and "This phone number is too short."
+- Registered: good notice: "You're registered. Taking you to your dashboard..."
+
+### Error pages
+
+Whole page `bg-hero`, navbar, no footer.
+
+| Page | Heading | Text | Main | Second |
+|---|---|---|---|---|
+| 404 | We can't find that page | The link may be old, or the address may have a typing mistake. | Go to Home | Explore Services |
+| 500 | Something broke on our side | It's nothing you did. Please try again in a few minutes. | Try again | Go to Home |
+| 401 | Please log in first | You need an account to see this page. Log in and we'll take you straight to it. | Login | Register |
+| 403 | This page isn't for your account | You're logged in, but your account can't open this page. | Go to Dashboard | Go to Home |
+
+- `heading-error`, intro below it, then buttons. Navbar to heading 24 / 40 / 88. Heading to intro 12 / 16 / 20. Intro to buttons 24 / 28 / 36.
+- Buttons: mobile stacked and full width with 12 gap; otherwise a row with 16 gap.
+- The bag has no folds and carries the number in `primary-foreground`, League Spartan 800, -4%, centred:
+
+| | mobile | md | xl |
+|---|---|---|---|
+| Bag width | 310 | 500 | 592 |
+| Bag position | centred, 510 from page top | centred, 500 from page top | right side, 140 from page top |
+| Number size | 116 | 190 | 220 |
+| Number, from the top of the bag | 186 | 300 | 360 |
+
+The bag is cut off at the bottom of the screen.
+
+### Privacy Policy and Terms
+
+- Top: `bg-hero`, `heading-plain`, intro. Navbar to heading 28 / 48 / 64, heading to intro 12 / 16 / 16, below the intro 40 / 56 / 72. Then the body, then the footer.
+- Body padding: top 56 / 72 / 96, bottom 72 / 88 / 112.
+- **xl:** "On this page" links left (360 wide, 18/40, weight 600), text right (720 wide). Below xl the links are hidden.
+- Blocks 48 apart. Heading 34/38, 700, -2%. Text 19/31 `muted-foreground`, 12 below.
+- Ask dh1 to paste the wording when you build these.
+
+### AI chat ("Ask Bagit")
+
+- **Button:** 68 circle, `bg-primary`, 4px ring in `background`, speech bubble 32x31.
+- **Panel:** 400x640 on md and xl, 32 from the right and bottom. On mobile it fills the screen with no radius or border.
+- Panel: radius 28, 2px `border`, `bg-background`.
+- **Header:** `bg-hero`, height 86. Bag, "Ask Bagit" (28/30, 800, -3%), "AI helper. It can get things wrong." (15), close icon.
+- **Start:** "What are you throwing away?" 34/36, 800, -3%. Text 17/26 `muted-foreground`. Four suggestions: height 48, radius 16, `bg-card`, 17 weight 600, 10 gap.
+  - Where does a pizza box go? · How is glass recycled? · How do I ask for a pickup? · How can I make less waste?
+- **Messages:** 17/25, padding 12 by 16, radius 20 with one 4 corner, 14 gap.
+  - Person: right side, `bg-primary text-primary-foreground`, bottom-right corner 4.
+  - Bagit: left side, `bg-card`, bottom-left corner 4, up to 296 wide. Links inside are bold and underlined.
+- **Thinking:** a Bagit message with three 10 dots at 100%, 60% and 30%.
+- **Error:** a Bagit message in `destructive-soft` with `destructive` text: "I couldn't answer that. Your question is still here, so you can try again." and a "Try again" link.
+- **Message box:** field 50 high, fully round, 2px `input` border, "Type your question". Send button 48 circle, `bg-primary`, up arrow.
+
+### Dashboards
+
+**Not designed yet.** Don't build their UI until a section is added here.
+
+## 6. Adding a page
+
+New sections come from the design chat, which reads FigCraft directly. Paste them into section 5 in this shape:
+
+```md
+### Page name
+Status: new | changed (date)
+Uses: shared parts from section 4
+
+**Section name** · background token, padding
+- Layout at mobile / md / xl: columns, gaps, widths
+- Text: size/line, weight, token
+- States: hover, empty, loading, error
+- Exact wording
+```
+
+Then add a line here.
+
+| Date | Change |
+|---|---|
+| 17 Dec 2026 | First version: all public pages, auth, errors, legal, AI chat |
