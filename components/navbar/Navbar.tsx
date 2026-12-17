@@ -2,6 +2,7 @@ import Logo from "@/components/shared/Logo";
 import NavLinks from "@/components/navbar/NavLinks";
 import ThemeToggle from "@/components/navbar/ThemeToggle";
 import AuthButtons from "@/components/navbar/AuthButtons";
+import MobileMenu from "@/components/navbar/MobileMenu";
 import { navLinks } from "@/lib/navlinks";
 
 export default function Navbar() {
@@ -20,7 +21,7 @@ export default function Navbar() {
                     <ThemeToggle />
                     <AuthButtons className="hidden items-center gap-6
                         xl:flex" />
-                    {/* TODO: menu button and open menu below xl */}
+                    <MobileMenu className="xl:hidden" />
                 </div>
             </nav>
         </header>

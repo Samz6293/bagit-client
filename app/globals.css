@@ -155,6 +155,12 @@
     md:text-[52px] md:leading-13.5 xl:text-[60px] xl:leading-15.5;
 }
 
+/* open menu links (below xl): 48/72, 80/108 at md */
+@utility heading-menu {
+  @apply font-heading font-extrabold text-5xl leading-18 tracking-heading
+    md:text-[80px] md:leading-27;
+}
+
 @utility content-box {
   @apply mx-auto max-w-6xl w-[90%];
 }
