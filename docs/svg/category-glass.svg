@@ -1,0 +1,5 @@
+<svg viewBox="0 0 120 124" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <path transform="translate(24 34)" d="M12 0L60 0C66.627 0 72 5.373 72 12L72 72C72 78.627 66.627 84 60 84L12 84C5.373 84 0 78.627 0 72L0 12C0 5.373 5.373 0 12 0Z" fill="#0F4A37"/>
+  <path transform="translate(32 8)" d="M0 0L56 0L56 18L0 18L0 0Z" fill="#0F4A37"/>
+  <path transform="translate(42 54)" d="M0 0L0 38" stroke="#FFC93C" stroke-width="8" stroke-linecap="round"/>
+</svg>
