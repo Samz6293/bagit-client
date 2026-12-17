@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Figtree, League_Spartan } from "next/font/google";
+import { ThemeProvider } from "next-themes";
 import "./globals.css";
 
 // body text (font-sans)
@@ -24,8 +25,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="en"
       className={`${figtree.variable} ${leagueSpartan.variable} h-full antialiased`}
+      suppressHydrationWarning
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col">
+        <ThemeProvider attribute="class" disableTransitionOnChange>
+          {children}
+        </ThemeProvider>
+      </body>
     </html>
   );
 }
