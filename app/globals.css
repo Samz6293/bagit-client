@@ -138,13 +138,13 @@
 
 /* heading utilities: docs/DESIGN.md, section 3 */
 @utility heading-hero {
-  @apply font-heading font-extrabold text-[68px] leading-16.5racking-[-0.04em]
-    md:text-[100px] md:leading-24-[124px] xl:leading-29.5;
+  @apply font-heading font-extrabold text-[68px] leading-16.5 tracking-[-0.04em]
+    md:text-[100px] md:leading-24 xl:text-[124px] xl:leading-29.5;
 }
 
 @utility heading-section {
   @apply font-heading font-extrabold text-[44px] leading-11.5 tracking-[-0.03em]
-    md:text-[52px] md:leading-13.5l:text-[60px] xl:leading-15.5;
+    md:text-[52px] md:leading-13.5 xl:text-[60px] xl:leading-15.5;
 }
 
 @utility content-box {
