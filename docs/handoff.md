@@ -18,7 +18,7 @@ Section 3 of this file replaces the folder layout in the skill. Everything else 
 
 If `docs/requirements.md` is missing, ask for it. Don't guess requirements.
 
-## 2. Where things stand (17 Dec 2026)
+## 2. Where things stand (18 Dec 2026)
 
 | Part | State |
 |---|---|
@@ -26,12 +26,11 @@ If `docs/requirements.md` is missing, ask for it. Don't guess requirements.
 | Public pages, auth pages, error pages, legal pages, AI chat | Designed: desktop, tablet, mobile, light and dark |
 | **Three dashboards** | **Not designed.** Don't invent them; dh1 will bring designs |
 | Frontend folder structure | Approved |
-| Server folder structure | Proposed, not yet approved |
-| Code | Nothing written yet |
+| Server folder structure | Approved |
+| Client code | Theme, Navbar, Footer and home page built. Home is on `feature/home`, waiting for the real categories fetch |
+| Server code | Base, `GET /categories` (active only) and the seed script written, waiting for dh1's review |
 
 Build order: theme setup → Navbar → Footer → home sections → other public pages → auth → dashboards → polish → README.
-
-The first branch is `feature/theme-setup`.
 
 ## 3. Structure
 
@@ -67,7 +66,7 @@ proxy.ts          redirects by login and role
 - Create a folder only when its feature is built.
 - `proxy.ts` only redirects. The real role check is on the server.
 
-Proposed server: `index.js`, `database/`, `models/`, `routes/`, `controllers/`, `middleware/` (`verifyToken`, `verifyRole`). Confirm with dh1 before starting it.
+Server: `index.js`, `database/`, `models/`, `routes/`, `controllers/`, `middleware/` (`verifyToken`, `verifyRole`).
 
 ## 4. Design values
 
@@ -107,11 +106,11 @@ Made:
 - **One source for categories:** every list of categories, including the footer's "We take", comes from `getActiveCategories()`. Never write category names by hand (18 Dec 2026).
 - **Two extra category fields:** `becomes` and `impact`, both optional, shown in "Why recycling matters". The Admin category form needs an input for each; a category missing either is left out of that section (18 Dec 2026).
 - **Home categories before the server:** `lib/api/categories.ts` returns temporary data behind a `TODO:`, so `feature/home` can't merge until the real fetch replaces it (18 Dec 2026).
+- **Category prices:** Plastic $0.50, Paper $0.40, Glass $0.20, Metal $0.90 per kg. The design's Categories page shows other prices for Glass and Metal; ignore those (18 Dec 2026).
 
 Open. Ask dh1 when you reach them:
 - Stripe or SSLCommerz.
 - Colours for the remaining status tags.
-- The server structure in section 3.
 
 ## 7. Design updates
 
