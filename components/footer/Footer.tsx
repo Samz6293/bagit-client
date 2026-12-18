@@ -1,8 +1,12 @@
 import Link from "next/link";
 import Logo from "@/components/shared/Logo";
-import { footerColumns, legalLinks } from "@/lib/navlinks";
+import { getActiveCategories } from "@/lib/api/categories";
+import { getFooterColumns, legalLinks } from "@/lib/navlinks";
 
-export default function Footer() {
+// TODO: wrap in <Suspense> when the real fetch replaces the mock
+export default async function Footer() {
+    const footerColumns = getFooterColumns(await getActiveCategories());
+
     return (
         <footer className="bg-band text-band-muted pt-14
             md:pt-16 xl:pt-20">

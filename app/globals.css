@@ -210,7 +210,7 @@
   @apply text-[17px] leading-6.25;
 }
 
-/* hero intro: 18/28, 20/31 at md, 22/33 at xl */
+/* hero intro, also used for text in Why recycling matters: 18/28, 20/31 at md, 22/33 at xl */
 @utility hero-intro {
   @apply text-lg leading-7
     md:text-xl md:leading-7.75 xl:text-[22px] xl:leading-8.25;

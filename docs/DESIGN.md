@@ -159,7 +159,7 @@ Dialog shade: `#06140F` at 60%, both themes.
 - **md:** top padding 64. Logo block, then the four columns in one row 44 below it, spread across the full width (`justify-between`, at least 20 apart).
 - **mobile:** top padding 56. Columns in a 2x2 grid, 20 across (minimum), 32 down. Each column is as wide as its content (`grid-cols-fit-2`), so the email fits at 320; links use `wrap-anywhere` so it breaks rather than overflows below that.
 - Bottom row: 40 / 48 / 64 below the columns, 1px `band-border` on top, 28 padding, text 16 `band-muted`. Copyright left, legal links right. On mobile they stack. Space under it 32 / 36 / 40.
-- Columns: Pages (Home, About Us, Services, Categories), We take (Plastic, Paper, Glass, Metal), Follow (Facebook, Instagram, X, YouTube), Contact (hello@bagit.example, +00 000 000 000).
+- Columns: Pages (Home, About Us, Services, Categories), We take (the active categories), Follow (Facebook, Instagram, X, YouTube), Contact (hello@bagit.example, +00 000 000 000).
 
 ### Tags
 Fully round, bold text.
@@ -215,10 +215,11 @@ Not decided yet: Approved, Collected, Awaiting payment, Paid, Rejected, and the 
 - Heading to list 32 / 48 / 48. 1 column, 3 from md. Gap 32 / 28 / 48.
 - Title 30/33 · 28/31 · 36/38. Text 19/29, 12 below.
 
-**Where it goes** · `bg-band`, standard padding
-- Heading in `sun`. Heading to list 32 / 48 / 48.
-- Each row has a 1px `band-border` line on top and about 26 padding above and below.
-- Name in `band-foreground`, text in `band-muted`.
+**Why recycling matters** · `bg-card`, standard padding. Replaced "Where it goes" (18 Dec 2026).
+- Heading in `foreground`. Intro 22 below it, `muted-foreground`, max width full / 560 / 640, 18/28 · 20/30 · 22/32.
+- Intro to list 32 / 48 / 48.
+- Each row has a 1px `border` line on top and 22 / 26 / 26 padding above and below.
+- Rows come from the categories: name, then `becomes` and `impact`, each on its own line. Name in `primary`, text in `muted-foreground`.
 - **mobile:** stacked, name 34/38, text 18/28, 6 gap.
 - **md:** name 38/42 in a 190 column, 40 gap, text 20/30.
 - **xl:** name 44/48 in a 320 column, 40 gap, text 22/32.

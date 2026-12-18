@@ -104,6 +104,8 @@ Made:
 - The Admin adds and manages recycling centers. The brief doesn't say who does.
 - Both light and dark themes.
 - **Category pictures:** every card shows the Admin's uploaded image, on a `picture` area that stays light in both themes (18 Dec 2026).
+- **One source for categories:** every list of categories, including the footer's "We take", comes from `getActiveCategories()`. Never write category names by hand (18 Dec 2026).
+- **Two extra category fields:** `becomes` and `impact`, both optional, shown in "Why recycling matters". The Admin category form needs an input for each; a category missing either is left out of that section (18 Dec 2026).
 - **Home categories before the server:** `lib/api/categories.ts` returns temporary data behind a `TODO:`, so `feature/home` can't merge until the real fetch replaces it (18 Dec 2026).
 
 Open. Ask dh1 when you reach them:

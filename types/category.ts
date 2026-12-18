@@ -5,4 +5,6 @@ export interface Category {
     description: string
     image: string
     pricePerKg: number
+    becomes?: string    // what it's recycled into
+    impact?: string     // why that helps
 }
