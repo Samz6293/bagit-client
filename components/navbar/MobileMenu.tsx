@@ -23,7 +23,7 @@ export default function MobileMenu({ className }: { className?: string }) {
         <Sheet open={open} onOpenChange={setOpen}>
             <SheetTrigger aria-label="Open menu" className={`cursor-pointer ${className}
                 hover:opacity-70`}>
-                <Menu size={26} strokeWidth={2.2} />
+                <Menu size={38} strokeWidth={3} absoluteStrokeWidth className="-m-1.5" />
             </SheetTrigger>
 
             {/* bottom-0 stretches the top sheet to the full screen */}
@@ -40,7 +40,7 @@ export default function MobileMenu({ className }: { className?: string }) {
                             <ThemeToggle />
                             <SheetClose aria-label="Close menu" className="cursor-pointer
                                 hover:opacity-70">
-                                <X size={26} strokeWidth={2.2} />
+                                <X size={40} strokeWidth={3} absoluteStrokeWidth className="-m-2.5" />
                             </SheetClose>
                         </div>
                     </div>

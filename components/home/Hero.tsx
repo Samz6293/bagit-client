@@ -30,8 +30,8 @@ export default function Hero() {
                     </Link>
                 </div>
 
-                {/* bag */}
-                <div className="flex justify-center h-75 mt-4
+                {/* bag: items-start keeps its full height, so the section cuts it off instead of shrinking it */}
+                <div className="flex items-start justify-center h-75 mt-4
                     md:absolute md:top-63 md:-right-17 md:h-auto md:mt-0 xl:top-33.5 xl:-right-20">
                     <HeroBag className="shrink-0 w-87.5
                         md:w-107.5 xl:w-145" />

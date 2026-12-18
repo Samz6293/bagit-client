@@ -12,9 +12,9 @@ export default function CategoryCard({ category }: { category: Category }) {
 
             {/* name, description, link */}
             <div className="flex flex-1 flex-col items-start gap-2 pt-5.5 px-6 pb-6.5">
-                <h3 className="text-3xl">{category.name}</h3>
+                <h3 className="text-3xl leading-7">{category.name}</h3>
                 <p className="card-text text-muted-foreground">{category.description}</p>
-                <Link href="/waste-categories" className="card-text font-bold underline
+                <Link href="/waste-categories" className="card-text leading-5 font-bold underline
                     hover:opacity-70">
                     Learn More
                 </Link>

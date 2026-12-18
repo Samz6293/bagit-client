@@ -15,8 +15,11 @@ export default function ThemeToggle() {
             className="cursor-pointer
                 hover:opacity-70">
             {/* moon in light, sun in dark: CSS picks the icon, so server and browser HTML match */}
-            <Moon size={26} strokeWidth={2.2} className="dark:hidden" />
-            <Sun size={26} strokeWidth={2.2} className="hidden
+            {/* lucide leaves empty space inside its icons: the sizes make the drawing 26, the negative margin hides the space */}
+            {/* absoluteStrokeWidth keeps the line at 2.2px whatever the size */}
+            <Moon size={34} strokeWidth={2.2} absoluteStrokeWidth className="-m-1
+                dark:hidden" />
+            <Sun size={31} strokeWidth={2.2} absoluteStrokeWidth className="hidden -m-0.5
                 dark:block" />
         </button>
     )

@@ -55,8 +55,8 @@ export default function HowItWorks() {
 
                             {/* title + text */}
                             <div className="flex flex-col gap-2">
-                                <h3 className="text-3xl">{step.title}</h3>
-                                <p className="text-lg text-muted-foreground">{step.text}</p>
+                                <h3 className="text-3xl leading-6.5">{step.title}</h3>
+                                <p className="text-lg leading-6.75 text-muted-foreground">{step.text}</p>
                             </div>
                         </li>
                     )}

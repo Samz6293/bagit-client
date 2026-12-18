@@ -55,7 +55,7 @@ export default function CostCalculator({ className, categories }: { className?: 
             {/* sum + price */}
             <div className="flex flex-wrap items-center gap-x-4 gap-y-2" aria-live="polite">
                 {/* &nbsp; keeps "$0.40 per kg" together when the sum wraps on phones */}
-                <p className="flex-1 text-lg text-muted-foreground">
+                <p className="flex-1 text-lg leading-5.5 text-muted-foreground">
                     {kg} kg at {formatPrice(category.pricePerKg)}&nbsp;per&nbsp;kg
                 </p>
                 <p className="price-total">{formatPrice(kg * category.pricePerKg)}</p>
