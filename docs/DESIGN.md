@@ -51,6 +51,7 @@ Use token names only. Dark mode swaps the values, so components almost never nee
 | `band-border` | `#2E6B54` | `#33705A` | lines on band |
 | `success` | `#14784A` | `#CFEBD8` | success notice, Completed tag |
 | `success-foreground` | `#FFFFFF` | `#143A2D` | text on success |
+| `picture` | `#CFEBD8` | `#CFEBD8` | category picture area; stays light so uploaded images show in dark mode |
 | `destructive-soft` | `#FCE6E3` | `#4F211C` | error notice, Cancelled tag |
 
 Dialog shade: `#06140F` at 60%, both themes.
@@ -365,3 +366,4 @@ Then add a line here.
 | 17 Dec 2026 | First version: all public pages, auth, errors, legal, AI chat |
 | 17 Dec 2026 | Navbar: underline on hover and on the current page (dh1, in code) |
 | 18 Dec 2026 | Footer: mobile 2x2 columns sized to their content so the email fits at 320; md columns spread across the full width (dh1, in code) |
+| 18 Dec 2026 | What we take: picture area uses `picture` (light in both themes) instead of `secondary`, because category images are uploads (dh1, in code) |

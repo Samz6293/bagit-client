@@ -103,9 +103,10 @@ Tag colours are in `docs/DESIGN.md`, section 4 (Tags). The statuses without a co
 Made:
 - The Admin adds and manages recycling centers. The brief doesn't say who does.
 - Both light and dark themes.
+- **Category pictures:** every card shows the Admin's uploaded image, on a `picture` area that stays light in both themes (18 Dec 2026).
+- **Home categories before the server:** `lib/api/categories.ts` returns temporary data behind a `TODO:`, so `feature/home` can't merge until the real fetch replaces it (18 Dec 2026).
 
 Open. Ask dh1 when you reach them:
-- **Category pictures.** Categories must come from MongoDB with an image the Admin uploads, but the designed illustrations change colour with the theme, which an uploaded image can't. Possible answer: use the illustration for the four known categories and the uploaded image for any other.
 - Stripe or SSLCommerz.
 - Colours for the remaining status tags.
 - The server structure in section 3.

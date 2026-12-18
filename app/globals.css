@@ -55,6 +55,8 @@
   --color-band-foreground: var(--band-foreground);
   --color-band-muted: var(--band-muted);
   --color-band-border: var(--band-border);
+  --color-picture: var(--picture);
+  --radius-card-sm: 1.5rem;     /* small card: 24 */
   --tracking-display: -0.04em;  /* hero, page headings, logo */
   --tracking-heading: -0.03em;  /* section headings */
   --tracking-title: -0.02em;    /* card titles */
@@ -86,6 +88,7 @@
   --band-foreground: #FFFFFF;
   --band-muted: #CFEBD8;
   --band-border: #2E6B54;
+  --picture: #CFEBD8;
   --chart-1: oklch(0.87 0 0);
   --chart-2: oklch(0.556 0 0);
   --chart-3: oklch(0.439 0 0);
@@ -127,6 +130,7 @@
   --band-foreground: #F2F7F1;
   --band-muted: #A9C4B6;
   --band-border: #33705A;
+  --picture: #CFEBD8;  /* stays light: uploaded images can't change colour with the theme */
   --chart-1: oklch(0.87 0 0);
   --chart-2: oklch(0.556 0 0);
   --chart-3: oklch(0.439 0 0);
@@ -174,6 +178,17 @@
 @utility heading-menu {
   @apply font-heading font-extrabold text-5xl leading-18 tracking-heading
     md:text-[80px] md:leading-27;
+}
+
+/* standard section padding: 64 / 84 / 104 top and bottom */
+@utility section-y {
+  @apply py-16
+    md:py-21 xl:py-26;
+}
+
+/* body text in cards: 17/25 */
+@utility card-text {
+  @apply text-[17px] leading-6.25;
 }
 
 /* hero intro: 18/28, 20/31 at md, 22/33 at xl */

@@ -1,0 +1,24 @@
+import Image from "next/image";
+import Link from "next/link";
+import { Category } from "@/types/category";
+
+export default function CategoryCard({ category }: { category: Category }) {
+    return (
+        <div className="flex flex-col bg-card rounded-card-sm overflow-hidden">
+            {/* picture: the Admin's uploaded image, centred */}
+            <div className="flex items-center justify-center h-47.5 bg-picture">
+                <Image src={category.image} alt={category.name} width={120} height={124} className="object-contain w-30 h-31" />
+            </div>
+
+            {/* name, description, link */}
+            <div className="flex flex-1 flex-col items-start gap-2 pt-5.5 px-6 pb-6.5">
+                <h3 className="text-3xl">{category.name}</h3>
+                <p className="card-text text-muted-foreground">{category.description}</p>
+                <Link href="/waste-categories" className="card-text font-bold underline
+                    hover:opacity-70">
+                    Learn More
+                </Link>
+            </div>
+        </div>
+    )
+}
