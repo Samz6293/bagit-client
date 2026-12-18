@@ -1,4 +1,5 @@
 import Hero from "@/components/home/Hero";
+import HowItWorks from "@/components/home/HowItWorks";
 import WhatWeTake from "@/components/home/WhatWeTake";
 
 export default function Home() {
@@ -6,6 +7,7 @@ export default function Home() {
         <>
             <Hero />
             <WhatWeTake />
+            <HowItWorks />
         </>
     )
 }
