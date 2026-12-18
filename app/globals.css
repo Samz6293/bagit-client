@@ -57,6 +57,7 @@
   --color-band-border: var(--band-border);
   --color-picture: var(--picture);
   --radius-card-sm: 1.5rem;     /* small card: 24 */
+  --radius-panel: 2rem;         /* big panel: 32 */
   --tracking-display: -0.04em;  /* hero, page headings, logo */
   --tracking-heading: -0.03em;  /* section headings */
   --tracking-title: -0.02em;    /* card titles */
@@ -184,6 +185,18 @@
 @utility section-y {
   @apply py-16
     md:py-21 xl:py-26;
+}
+
+/* larger section padding: 72 / 88 / 112 top and bottom */
+@utility section-y-lg {
+  @apply py-18
+    md:py-22 xl:py-28;
+}
+
+/* calculator total: 48/50, 56/56 from md */
+@utility price-total {
+  @apply font-heading font-extrabold text-5xl leading-12.5 tracking-heading
+    md:text-[56px] md:leading-14;
 }
 
 /* body text in cards: 17/25 */
