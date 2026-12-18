@@ -155,8 +155,8 @@ Dialog shade: `#06140F` at 60%, both themes.
 ### Footer
 - `bg-band`. Logo in `sun`. Column titles 18 bold `band-foreground`. Links 18/34 `band-muted`. Sentence 18/28 `band-muted`.
 - **xl:** top padding 80. Logo and sentence (503 wide) on the left, four columns on the right, 64 between columns.
-- **md:** top padding 64. Logo block, then the four columns in one row 44 below it.
-- **mobile:** top padding 56. Columns in a 2x2 grid, 20 across, 32 down.
+- **md:** top padding 64. Logo block, then the four columns in one row 44 below it, spread across the full width (`justify-between`, at least 20 apart).
+- **mobile:** top padding 56. Columns in a 2x2 grid, 20 across (minimum), 32 down. Each column is as wide as its content (`grid-cols-fit-2`), so the email fits at 320; links use `wrap-anywhere` so it breaks rather than overflows below that.
 - Bottom row: 40 / 48 / 64 below the columns, 1px `band-border` on top, 28 padding, text 16 `band-muted`. Copyright left, legal links right. On mobile they stack. Space under it 32 / 36 / 40.
 - Columns: Pages (Home, About Us, Services, Categories), We take (Plastic, Paper, Glass, Metal), Follow (Facebook, Instagram, X, YouTube), Contact (hello@bagit.example, +00 000 000 000).
 
@@ -364,3 +364,4 @@ Then add a line here.
 |---|---|
 | 17 Dec 2026 | First version: all public pages, auth, errors, legal, AI chat |
 | 17 Dec 2026 | Navbar: underline on hover and on the current page (dh1, in code) |
+| 18 Dec 2026 | Footer: mobile 2x2 columns sized to their content so the email fits at 320; md columns spread across the full width (dh1, in code) |

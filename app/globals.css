@@ -50,6 +50,11 @@
 
   /* Bagit extras */
   --color-hero: var(--hero);
+  --color-sun: var(--sun);
+  --color-band: var(--band);
+  --color-band-foreground: var(--band-foreground);
+  --color-band-muted: var(--band-muted);
+  --color-band-border: var(--band-border);
   --tracking-display: -0.04em;  /* hero, page headings, logo */
   --tracking-heading: -0.03em;  /* section headings */
   --tracking-title: -0.02em;    /* card titles */
@@ -76,6 +81,11 @@
   --input: #B9D6C4;
   --ring: #0F4A37;
   --hero: #FFC93C;
+  --sun: #FFC93C;
+  --band: #0F4A37;
+  --band-foreground: #FFFFFF;
+  --band-muted: #CFEBD8;
+  --band-border: #2E6B54;
   --chart-1: oklch(0.87 0 0);
   --chart-2: oklch(0.556 0 0);
   --chart-3: oklch(0.439 0 0);
@@ -112,6 +122,11 @@
   --input: #2E5C4A;
   --ring: #FFC93C;
   --hero: #143A2D;
+  --sun: #FFC93C;
+  --band: #1C4B3A;
+  --band-foreground: #F2F7F1;
+  --band-muted: #A9C4B6;
+  --band-border: #33705A;
   --chart-1: oklch(0.87 0 0);
   --chart-2: oklch(0.556 0 0);
   --chart-3: oklch(0.439 0 0);
@@ -159,6 +174,12 @@
 @utility heading-menu {
   @apply font-heading font-extrabold text-5xl leading-18 tracking-heading
     md:text-[80px] md:leading-27;
+}
+
+/* footer columns on mobile: two columns, each as wide as its widest link,
+   so the email gets the room it needs instead of half the screen */
+@utility grid-cols-fit-2 {
+  grid-template-columns: repeat(2, auto);
 }
 
 @utility content-box {
