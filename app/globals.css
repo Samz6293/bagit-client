@@ -199,6 +199,12 @@
     md:text-[56px] md:leading-14;
 }
 
+/* big name at the start of a row: 36/38, 36/42 at md, 44/48 at xl */
+@utility row-name {
+  @apply text-4xl leading-9.5 tracking-heading
+    md:leading-10.5 xl:text-[44px] xl:leading-12;
+}
+
 /* body text in cards: 17/25 */
 @utility card-text {
   @apply text-[17px] leading-6.25;
