@@ -7,7 +7,7 @@ import { navLinks } from "@/lib/navlinks";
 
 export default function Navbar() {
     return (
-        <header className="bg-hero">
+        <header className="sticky top-0 z-40 bg-hero">
             <nav className="content-box flex items-center justify-between h-19
                 md:h-21 xl:h-23">
                 {/* logo + links */}

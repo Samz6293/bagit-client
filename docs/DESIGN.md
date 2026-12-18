@@ -123,7 +123,7 @@ Dialog shade: `#06140F` at 60%, both themes.
 - Problem: `destructive-soft` with `destructive`. Good: `success` with `success-foreground`.
 
 ### Navbar
-- Height 76 / 84 / 92. Sits on the `hero` colour and has no background of its own.
+- Height 76 / 84 / 92. Sticky: stays at the top while scrolling, with its own `hero` background (added in code, 18 Dec 2026).
 - Logo: bag 34x41, 10 gap, "Bagit" 38/38, League Spartan 800, -4%, all `primary`.
 - **xl:** logo · links (18, weight 600, 36 gap) · theme icon, Login (bold text), Register (main button), 24 gap.
 - **Link states** (added in code, not in the design file): 2px underline, 8 below the text, on hover and on the current page.
