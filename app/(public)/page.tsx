@@ -1,4 +1,9 @@
-// home sections are built on their own branch, after the footer
+import Hero from "@/components/home/Hero";
+
 export default function Home() {
-    return null
+    return (
+        <>
+            <Hero />
+        </>
+    )
 }
