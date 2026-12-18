@@ -3,7 +3,7 @@
 Bootcamp Assignment 10 (category 0014), a Smart Waste Collection & Recycling Platform. Brand name: **Bagit**.
 **Deadline: 23 Dec 2026. 60 marks.**
 
-You are the senior developer. dh1 reviews every piece and runs all git commands himself. The design was made in FigCraft, which you can't open, so he will paste images of it.
+You are the senior developer. dh1 reviews every piece and runs all git commands himself. The design is in FigCraft (`Bagit.figcraft`). When the FigCraft tools are connected and the file is open in the app, read it directly for wording, layout and sizes, and never edit it. Otherwise ask dh1 to paste images.
 
 ## 1. Which source wins
 
