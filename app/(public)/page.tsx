@@ -1,3 +1,4 @@
+import GoodQuestions from "@/components/home/GoodQuestions";
 import Hero from "@/components/home/Hero";
 import HowItWorks from "@/components/home/HowItWorks";
 import WhatWeTake from "@/components/home/WhatWeTake";
@@ -14,6 +15,7 @@ export default function Home() {
             <WhatWillItCost />
             <WhyBagit />
             <WhyRecyclingMatters />
+            <GoodQuestions />
         </>
     )
 }
