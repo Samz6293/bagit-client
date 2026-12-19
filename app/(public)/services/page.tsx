@@ -3,6 +3,7 @@ import { Suspense } from "react";
 import PickupIncludes from "@/components/services/PickupIncludes";
 import ServiceCards from "@/components/services/ServiceCards";
 import ServiceCardsSkeleton from "@/components/services/ServiceCardsSkeleton";
+import Banner from "@/components/shared/Banner";
 import PageTop from "@/components/shared/PageTop";
 
 export const metadata: Metadata = {
@@ -24,6 +25,7 @@ export default function Services() {
             </section>
 
             <PickupIncludes />
+            <Banner />
         </>
     )
 }

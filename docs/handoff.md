@@ -27,7 +27,7 @@ If `docs/requirements.md` is missing, ask for it. Don't guess requirements.
 | Three dashboards | Designed in FigCraft, page "Dashboards". Not written into `docs/DESIGN.md` yet |
 | Frontend folder structure | Approved |
 | Server folder structure | Approved |
-| Client code | Theme, Navbar, Footer and home page built. Home reads categories from the server. Categories page built on `feature/waste-categories` |
+| Client code | Theme, Navbar, Footer and home page built. Home reads categories from the server. Categories page built. Services page built on `feature/services` |
 | Server code | Base, `GET /categories` (active only) and the seed script work on dh1's MongoDB |
 
 Build order: theme setup → Navbar → Footer → home sections → other public pages → auth → dashboards → polish → README.
