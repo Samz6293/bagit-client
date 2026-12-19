@@ -235,6 +235,12 @@
     md:text-[21px] md:leading-8 xl:text-2xl xl:leading-9;
 }
 
+/* story on the About page: 20/32, 24/37 at md, 28/42 at xl */
+@utility story-text {
+  @apply text-xl leading-8
+    md:text-2xl md:leading-9.25 xl:text-[28px] xl:leading-10.5;
+}
+
 /* category name on the Categories page: 42/44 */
 @utility category-name {
   @apply font-heading font-bold text-[42px] leading-11 tracking-heading;
