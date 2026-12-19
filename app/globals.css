@@ -177,6 +177,12 @@
     md:text-[72px] md:leading-17.5 xl:text-[100px] xl:leading-24.5;
 }
 
+/* plain page heading, used on the legal pages: 52/52, 84/84 at md, 100/98 at xl */
+@utility heading-plain {
+  @apply font-heading font-extrabold text-[52px] leading-13 tracking-heading
+    md:text-[84px] md:leading-21 xl:text-[100px] xl:leading-24.5;
+}
+
 @utility heading-section {
   @apply font-heading font-extrabold text-[44px] leading-11.5 tracking-heading
     md:text-[52px] md:leading-13.5 xl:text-[60px] xl:leading-15.5;
