@@ -245,6 +245,11 @@ Page top: "What we do for you" / "Pick what you need gone. We collect it, weigh 
 
 Then Banner.
 
+**Server down / no active category** (replaces the cards)
+- The same card as on the Categories page. "Every pickup includes" stays, the Banner is hidden.
+- Server down: "We can't load our services" / "Our server isn't answering. It's nothing you did. Please try again in a few minutes." Try again (main), Go to Home (second).
+- None active: "Nothing to collect just yet" / "We're not taking any waste types right now. New services will show up here as they're added." Go to Home (main).
+
 ### Categories
 
 Page top: "What goes in the bag?" / "Find your waste type, see examples and check the price per kg."
@@ -376,3 +381,4 @@ Then add a line here.
 | 17 Dec 2026 | Navbar: underline on hover and on the current page (dh1, in code) |
 | 18 Dec 2026 | Footer: mobile 2x2 columns sized to their content so the email fits at 320; md columns spread across the full width (dh1, in code) |
 | 18 Dec 2026 | What we take: picture area uses `picture` (light in both themes) instead of `secondary`, because category images are uploads (dh1, in code) |
+| 19 Dec 2026 | Services: server down and no active category |

@@ -3,6 +3,7 @@ import { Suspense } from "react";
 import PickupIncludes from "@/components/services/PickupIncludes";
 import ServiceCards from "@/components/services/ServiceCards";
 import ServiceCardsSkeleton from "@/components/services/ServiceCardsSkeleton";
+import ServicesBanner from "@/components/services/ServicesBanner";
 import Banner from "@/components/shared/Banner";
 import PageTop from "@/components/shared/PageTop";
 
@@ -25,7 +26,10 @@ export default function Services() {
             </section>
 
             <PickupIncludes />
-            <Banner />
+            {/* the fallback is the banner itself, so the footer doesn't jump on a normal visit */}
+            <Suspense fallback={<Banner />}>
+                <ServicesBanner />
+            </Suspense>
         </>
     )
 }
