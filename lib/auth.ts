@@ -2,6 +2,7 @@ import { betterAuth } from "better-auth";
 import { APIError, createAuthMiddleware } from "better-auth/api";
 import { mongodbAdapter } from "@better-auth/mongo-adapter";
 import { MongoClient } from "mongodb";
+import { minPasswordLength, nameError, phoneError } from "@/lib/validate";
 
 if (!process.env.MONGODB_URI) throw new Error("MONGODB_URI is missing from .env.local");
 
@@ -13,7 +14,7 @@ export const auth = betterAuth({
 
     emailAndPassword: {
         enabled: true,
-        minPasswordLength: 8,
+        minPasswordLength,
     },
 
     socialProviders: {
@@ -45,12 +46,9 @@ export const auth = betterAuth({
         before: createAuthMiddleware(async (ctx) => {
             if (ctx.path !== "/sign-up/email") return;
 
-            const name = String(ctx.body?.name ?? "").trim();
-            if (!name) throw new APIError("BAD_REQUEST", { message: "Please enter your full name." });
-
-            // count only the digits, so "+880 1712-345678" is fine
-            const digits = String(ctx.body?.phone ?? "").replace(/\D/g, "");
-            if (digits.length < 7) throw new APIError("BAD_REQUEST", { message: "This phone number is too short." });
+            // the same checks the register form does, because the form can be skipped
+            const message = nameError(String(ctx.body?.name ?? "")) || phoneError(String(ctx.body?.phone ?? ""));
+            if (message) throw new APIError("BAD_REQUEST", { message });
         }),
     },
 });

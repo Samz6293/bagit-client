@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { buttonVariants } from "@/components/ui/button";
-import HeroBag from "@/components/home/HeroBag";
+import HeroBag from "@/components/shared/HeroBag";
 
 // heights and the bag's top are the design's numbers minus the navbar (76 / 84 / 92),
 // because the navbar sits above this section in the layout

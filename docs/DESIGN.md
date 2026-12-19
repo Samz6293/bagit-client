@@ -116,7 +116,8 @@ Dialog shade: `shade`, `#06140F` at 60%, both themes. `components/ui/dialog.tsx`
 - Label 18 bold, 10 below it the input.
 - Input: height 60, side padding 22, radius 14, 2px `input` border, `bg-background`, text 20 semi-bold.
 - **Password:** "Show" on the right, 16 bold, underlined.
-- **Error:** border turns `destructive`; message 10 below, 16/24, weight 600, `destructive`.
+- **Error:** border turns `destructive`; message 6 below, 16/24, weight 600, `destructive`.
+- **Message line:** always there, even when empty, so the form doesn't move when a message appears. Fields are 12 apart because of it. Keep messages short enough for one line on a phone (19 Dec 2026).
 
 ### Notice
 - Radius 14, padding 16 by 20, text 18/27, weight 600.
@@ -293,7 +294,7 @@ The whole page is `bg-hero`. No footer.
 - Space from navbar to words 24 / 56 / 40. Heading to intro 8 / 16 / 24.
 - `heading-plain`. Login: "Welcome back" / "Ask for a pickup, or see how your last one is going." Register: "Let's clear that pile" / "Make an account, then tell us what to pick up."
 
-**Form card:** `bg-background`, radius 24 / 32 / 32, padding 28 by 20 / 48 / 48, 24 between every item.
+**Form card:** `bg-background`, radius 24 / 32 / 32, padding 28 by 20 / 48 / 48, 24 between every item (12 between the fields and the main button, see Field).
 1. Continue with Google (second button, full width)
 2. Line, "or" (16), line. Lines are 2px `border`.
 3. Fields. Login: Email, Password. Register: Full name, Email, Phone number, Password (at least 8 characters)
@@ -303,7 +304,7 @@ The whole page is `bg-hero`. No footer.
 
 **Messages**
 - Wrong login: problem notice at the top of the card: "That email and password don't match. Check both and try again."
-- Field errors: "This email is already registered. Login instead." and "This phone number is too short."
+- Field errors: "Already in use. Login instead.", "This isn’t a phone number." and "This phone number is too short."
 - Registered: good notice: "You're registered. Taking you to your dashboard..."
 
 ### Error pages
@@ -382,3 +383,4 @@ Then add a line here.
 | 18 Dec 2026 | Footer: mobile 2x2 columns sized to their content so the email fits at 320; md columns spread across the full width (dh1, in code) |
 | 18 Dec 2026 | What we take: picture area uses `picture` (light in both themes) instead of `secondary`, because category images are uploads (dh1, in code) |
 | 19 Dec 2026 | Services: server down and no active category |
+| 19 Dec 2026 | Fields: space for the error message is always there, and messages are shorter (dh1, in code) |

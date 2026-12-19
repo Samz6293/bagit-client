@@ -56,6 +56,9 @@
   --color-band-muted: var(--band-muted);
   --color-band-border: var(--band-border);
   --color-picture: var(--picture);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-destructive-soft: var(--destructive-soft);
   --color-shade: #06140F;       /* behind an open dialog, same in both themes */
   --radius-card-sm: 1.5rem;     /* small card: 24 */
   --radius-card: 1.75rem;       /* card: 28 */
@@ -92,6 +95,9 @@
   --band-muted: #CFEBD8;
   --band-border: #2E6B54;
   --picture: #CFEBD8;
+  --success: #14784A;
+  --success-foreground: #FFFFFF;
+  --destructive-soft: #FCE6E3;
   --chart-1: oklch(0.87 0 0);
   --chart-2: oklch(0.556 0 0);
   --chart-3: oklch(0.439 0 0);
@@ -134,6 +140,9 @@
   --band-muted: #A9C4B6;
   --band-border: #33705A;
   --picture: #CFEBD8;  /* stays light: uploaded images can't change colour with the theme */
+  --success: #CFEBD8;
+  --success-foreground: #143A2D;
+  --destructive-soft: #4F211C;
   --chart-1: oklch(0.87 0 0);
   --chart-2: oklch(0.556 0 0);
   --chart-3: oklch(0.439 0 0);
@@ -177,7 +186,7 @@
     md:text-[72px] md:leading-17.5 xl:text-[100px] xl:leading-24.5;
 }
 
-/* plain page heading, used on the legal pages: 52/52, 84/84 at md, 100/98 at xl */
+/* plain page heading, used on the legal, Login and Register pages: 52/52, 84/84 at md, 100/98 at xl */
 @utility heading-plain {
   @apply font-heading font-extrabold text-[52px] leading-13 tracking-heading
     md:text-[84px] md:leading-21 xl:text-[100px] xl:leading-24.5;
