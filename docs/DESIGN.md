@@ -197,7 +197,7 @@ Not decided yet: Approved, Collected, Awaiting payment, Paid, Rejected, and the 
 **What we take** · `bg-background`, standard padding
 - Heading to cards 32 / 44 / 44. Grid 1 / 2 / 4 columns, gap 16 / 20 / 24.
 - Card: radius 24, `bg-card`. Picture area 190 high.
-- Text padding 22 top, 24 sides, 26 bottom, 8 gap. Title 30. Text 17/25. "Learn More" 17 bold underlined.
+- Text padding 22 top, 24 sides, 26 bottom, 8 gap. Title 30. Text 17/25. The text is the category's examples, not its description (19 Dec 2026). "Learn More" 17 bold underlined.
 
 **How it works** · `bg-card`, standard padding
 - Heading to steps 32 / 56 / 56.
@@ -252,10 +252,10 @@ Page top: "What goes in the bag?" / "Find your waste type, see examples and chec
 **List** · top padding 48 / 64 / 88, bottom 64 / 88 / 112. Radius 28, `bg-card`.
 - **xl:** full-width rows, 24 gap, height 240. Picture area 240 wide · text (36 padding) · price and button (260 wide, centred vertically, 18 gap).
 - **md:** 2 columns, 20 gap. **mobile:** 1 column, 16 gap. Both use the tall card: picture area 180 high, text padding 26 by 24, then price, then button with 16 gap. Bottom padding 28.
-- Name 42/44, -3%. Description 19/29 `muted-foreground`. Examples 18/27 weight 600 `foreground`. "Learn More" 18 bold underlined. 12 gap.
+- Name 42/44, -3%. Description 19/29 `muted-foreground`. Examples 18/27 weight 600 `foreground`. "Details" 18 bold underlined (the design file says "Learn More"; changed to match the brief, 19 Dec 2026). 12 gap.
 - Price: League Spartan 800, 46/46, -3%. "per kg" 18 weight 600 `muted-foreground`, 8 gap.
 
-**Category details** (opens from Learn More)
+**Category details** (opens from Details)
 - **xl:** centred dialog, 560 wide, radius 28, `bg-background`. The same 560 dialog on md.
 - **mobile:** slides up from the bottom, full width, only the top corners rounded (28).
 - Picture area 180 high, `bg-secondary`. Close button: 44 circle, `bg-background`, 20 from the top and right.

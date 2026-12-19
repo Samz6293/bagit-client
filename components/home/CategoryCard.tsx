@@ -10,10 +10,14 @@ export default function CategoryCard({ category }: { category: Category }) {
                 <Image src={category.image} alt={category.name} width={120} height={124} className="object-contain w-30 h-31" />
             </div>
 
-            {/* name, description, link */}
+            {/* name, examples, link */}
             <div className="flex flex-1 flex-col items-start gap-2 pt-5.5 px-6 pb-6.5">
                 <h3 className="text-3xl leading-7">{category.name}</h3>
-                <p className="card-text text-muted-foreground">{category.description}</p>
+                {/* the items are the short description here; the Categories page shows the full one */}
+                <p className="card-text text-muted-foreground
+                    first-letter:uppercase">
+                    {category.examples.join(", ").toLowerCase()}.
+                </p>
                 <Link href="/waste-categories" className="card-text leading-5 font-bold underline
                     hover:opacity-70">
                     Learn More

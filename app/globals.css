@@ -57,6 +57,7 @@
   --color-band-border: var(--band-border);
   --color-picture: var(--picture);
   --radius-card-sm: 1.5rem;     /* small card: 24 */
+  --radius-card: 1.75rem;       /* card: 28 */
   --radius-panel: 2rem;         /* big panel: 32 */
   --tracking-display: -0.04em;  /* hero, page headings, logo */
   --tracking-heading: -0.03em;  /* section headings */
@@ -170,6 +171,11 @@
     md:text-[100px] md:leading-24 xl:text-[124px] xl:leading-29.5;
 }
 
+@utility heading-page {
+  @apply font-heading font-extrabold text-[56px] leading-13.75 tracking-display
+    md:text-[72px] md:leading-17.5 xl:text-[100px] xl:leading-24.5;
+}
+
 @utility heading-section {
   @apply font-heading font-extrabold text-[44px] leading-11.5 tracking-heading
     md:text-[52px] md:leading-13.5 xl:text-[60px] xl:leading-15.5;
@@ -214,6 +220,22 @@
 @utility hero-intro {
   @apply text-lg leading-7
     md:text-xl md:leading-7.75 xl:text-[22px] xl:leading-8.25;
+}
+
+/* intro under heading-page: 18/28, 21/32 at md, 24/36 at xl */
+@utility page-intro {
+  @apply text-lg leading-7
+    md:text-[21px] md:leading-8 xl:text-2xl xl:leading-9;
+}
+
+/* category name on the Categories page: 42/44 */
+@utility category-name {
+  @apply font-heading font-bold text-[42px] leading-11 tracking-heading;
+}
+
+/* price per kg on the Categories page: 46/46 */
+@utility price-kg {
+  @apply font-heading font-extrabold text-[46px] leading-11.5 tracking-heading;
 }
 
 /* footer columns on mobile: two columns, each as wide as its widest link,
