@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
+import PickupIncludes from "@/components/services/PickupIncludes";
 import ServiceCards from "@/components/services/ServiceCards";
 import ServiceCardsSkeleton from "@/components/services/ServiceCardsSkeleton";
 import PageTop from "@/components/shared/PageTop";
@@ -21,6 +22,8 @@ export default function Services() {
                     </Suspense>
                 </div>
             </section>
+
+            <PickupIncludes />
         </>
     )
 }
