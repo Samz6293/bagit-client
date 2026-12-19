@@ -11,7 +11,7 @@ export default function CategoryListSkeleton() {
                     <Skeleton className="h-45 rounded-none
                         xl:w-60 xl:h-auto" />
 
-                    {/* name, description, examples */}
+                    {/* name, description, examples, Details */}
                     <div className="flex flex-1 flex-col gap-3 pt-6.5 px-6 pb-2
                         xl:py-9 xl:pl-9">
                         <Skeleton className="h-11 w-1/2" />
@@ -19,6 +19,7 @@ export default function CategoryListSkeleton() {
                             xl:h-7.25" />
                         <Skeleton className="h-13.5
                             xl:h-6.75" />
+                        <Skeleton className="h-5.5 w-16" />
                     </div>
 
                     {/* price + button */}

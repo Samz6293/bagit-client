@@ -54,7 +54,7 @@ Use token names only. Dark mode swaps the values, so components almost never nee
 | `picture` | `#CFEBD8` | `#CFEBD8` | category picture area; stays light so uploaded images show in dark mode |
 | `destructive-soft` | `#FCE6E3` | `#4F211C` | error notice, Cancelled tag |
 
-Dialog shade: `#06140F` at 60%, both themes.
+Dialog shade: `shade`, `#06140F` at 60%, both themes. `components/ui/dialog.tsx` already has the shade, shape and close button below, for every dialog.
 
 **Rules**
 - Yellow is never text on a light background.
@@ -255,12 +255,20 @@ Page top: "What goes in the bag?" / "Find your waste type, see examples and chec
 - Name 42/44, -3%. Description 19/29 `muted-foreground`. Examples 18/27 weight 600 `foreground`. "Details" 18 bold underlined (the design file says "Learn More"; changed to match the brief, 19 Dec 2026). 12 gap.
 - Price: League Spartan 800, 46/46, -3%. "per kg" 18 weight 600 `muted-foreground`, 8 gap.
 
+**Server down / no active category** (replaces the list)
+- One card, radius 28, `bg-card`. Mobile: picture area 300 high on top. From md: one row, 360 high, picture area 260 wide (360 on xl).
+- Picture area `bg-secondary`, bag 240. Server down: full bag in `primary` with a `primary-foreground` "!". None active: dashed outline of the bag in `primary`.
+- Text padding 28 by 24 / 32 by 36 / 40 by 64, centred vertically, 16 gap. Heading 42/44 · 46/46 · 56/56, 700, -3%. Text 20/30 `muted-foreground`.
+- Buttons 16 further down, 16 gap: stacked and full width on mobile, one row from md.
+- Server down: "We can't load the list" / "Our server isn't answering. It's nothing you did. Please try again in a few minutes." Try again (main), Go to Home (second).
+- None active: "Nothing to bag just yet" / "We're not taking any waste types right now. New ones will show up here as soon as they're added." Go to Home (main).
+
 **Category details** (opens from Details)
 - **xl:** centred dialog, 560 wide, radius 28, `bg-background`. The same 560 dialog on md.
 - **mobile:** slides up from the bottom, full width, only the top corners rounded (28).
 - Picture area 180 high, `bg-secondary`. Close button: 44 circle, `bg-background`, 20 from the top and right.
 - Name 48/48 · 800, -3%. Text 18/28. "What we take" 18 bold. Bulleted examples 18/30. 14 gap. Side padding 20 on mobile, 32 otherwise.
-- Bottom row: price (44, mobile about 38) left, Request Pickup button right.
+- Bottom row: price (44, mobile 36) left, Request Pickup button right. On phones too narrow for both, the button goes below the price.
 
 ### About
 
@@ -342,7 +350,7 @@ The bag is cut off at the bottom of the screen.
 
 ### Dashboards
 
-**Not designed yet.** Don't build their UI until a section is added here.
+Designed in FigCraft, page "Dashboards" (seen 19 Dec 2026). The specs aren't written here yet: read the file before building, and add a section per page.
 
 ## 6. Adding a page
 

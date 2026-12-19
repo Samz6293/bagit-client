@@ -56,6 +56,7 @@
   --color-band-muted: var(--band-muted);
   --color-band-border: var(--band-border);
   --color-picture: var(--picture);
+  --color-shade: #06140F;       /* behind an open dialog, same in both themes */
   --radius-card-sm: 1.5rem;     /* small card: 24 */
   --radius-card: 1.75rem;       /* card: 28 */
   --radius-panel: 2rem;         /* big panel: 32 */
@@ -233,9 +234,21 @@
   @apply font-heading font-bold text-[42px] leading-11 tracking-heading;
 }
 
+/* heading of the server down / no categories message: 42/44, 46/46 at md, 56/56 at xl */
+@utility message-title {
+  @apply font-heading font-bold text-[42px] leading-11 tracking-heading
+    md:text-[46px] md:leading-11.5 xl:text-[56px] xl:leading-14;
+}
+
 /* price per kg on the Categories page: 46/46 */
 @utility price-kg {
   @apply font-heading font-extrabold text-[46px] leading-11.5 tracking-heading;
+}
+
+/* price in the category details: 36/38, 44/44 from md */
+@utility price-details {
+  @apply font-heading font-extrabold text-4xl leading-9.5 tracking-heading
+    md:text-[44px] md:leading-11;
 }
 
 /* footer columns on mobile: two columns, each as wide as its widest link,

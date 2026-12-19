@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import CategoryDetails from "@/components/categories/CategoryDetails";
 import { buttonVariants } from "@/components/ui/button";
 import { formatPrice } from "@/lib/price";
 import { Category } from "@/types/category";
@@ -23,7 +24,7 @@ export default function CategoryRow({ category }: { category: Category }) {
                 <p className="text-lg leading-6.75 font-semibold">
                     For example: {category.examples.join(", ").toLowerCase()}.
                 </p>
-                {/* TODO: Details button that opens the category details */}
+                <CategoryDetails category={category} />
             </div>
 
             {/* price + button */}
