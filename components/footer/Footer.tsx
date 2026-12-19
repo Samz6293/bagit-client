@@ -1,12 +1,11 @@
 import Link from "next/link";
+import { Suspense } from "react";
+import FooterLinks from "@/components/footer/FooterLinks";
+import WeTakeLinks from "@/components/footer/WeTakeLinks";
 import Logo from "@/components/shared/Logo";
-import { getActiveCategories } from "@/lib/api/categories";
-import { getFooterColumns, legalLinks } from "@/lib/navlinks";
+import { contactColumns, legalLinks, pagesColumn } from "@/lib/navlinks";
 
-// TODO: wrap in <Suspense> when the real fetch replaces the mock
-export default async function Footer() {
-    const footerColumns = getFooterColumns(await getActiveCategories());
-
+export default function Footer() {
     return (
         <footer className="bg-band text-band-muted pt-14
             md:pt-16 xl:pt-20">
@@ -24,21 +23,12 @@ export default async function Footer() {
                     {/* 2x2 on mobile, one row spread across the width from md, packed to the right on xl */}
                     <div className="grid grid-cols-fit-2 justify-between gap-x-5 gap-y-8
                         md:flex xl:justify-start xl:gap-16">
-                        {footerColumns.map((column) =>
-                            <div key={column.title}>
-                                <h4 className="text-band-foreground text-lg leading-5.5 font-bold">{column.title}</h4>
-                                <ul className="mt-3">
-                                    {column.links.map((link) =>
-                                        <li key={link.label}>
-                                            {/* wrap-anywhere: below ~300px the email may break, instead of pushing the page sideways */}
-                                            <Link href={link.href} className="text-lg leading-8.5 wrap-anywhere
-                                                hover:text-band-foreground">
-                                                {link.label}
-                                            </Link>
-                                        </li>
-                                    )}
-                                </ul>
-                            </div>
+                        <FooterLinks column={pagesColumn} />
+                        <Suspense>
+                            <WeTakeLinks />
+                        </Suspense>
+                        {contactColumns.map((column) =>
+                            <FooterLinks key={column.title} column={column} />
                         )}
                     </div>
                 </div>

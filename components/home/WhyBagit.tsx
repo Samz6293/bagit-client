@@ -13,11 +13,9 @@ const reasons = [
     },
 ];
 
-// no top padding: the section above has the same background, so its bottom padding is the gap
 export default function WhyBagit() {
     return (
-        <section className="pb-18
-            md:pb-22 xl:pb-28">
+        <section className="section-y-lg">
             <div className="content-box">
                 <h2 className="heading-section">Why Bagit</h2>
 

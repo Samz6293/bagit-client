@@ -1,15 +1,16 @@
 import CostCalculator from "@/components/home/CostCalculator";
 import { getActiveCategories } from "@/lib/api/categories";
 
-// TODO: wrap in <Suspense> with a CostCalculatorSkeleton when the real fetch replaces the mock
+// no bottom padding: the section below has the same background, so its top padding is the gap
 export default async function WhatWillItCost() {
     const categories = await getActiveCategories();
 
     // nothing to calculate without a category
-    if (categories.length === 0) return null;
+    if (!categories || categories.length === 0) return null;
 
     return (
-        <section className="section-y-lg">
+        <section className="pt-18
+            md:pt-22 xl:pt-28">
             <div className="content-box flex flex-col gap-8
                 md:gap-10 xl:flex-row xl:items-center xl:justify-between">
                 {/* heading + text */}

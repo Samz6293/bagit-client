@@ -1,4 +1,3 @@
-import { Category } from "@/types/category";
 import { FooterColumn, NavLink } from "@/types/nav";
 
 // public pages: used by the navbar, the open menu and the footer's Pages column
@@ -9,13 +8,11 @@ export const navLinks: NavLink[] = [
     { label: "Categories", href: "/waste-categories" },
 ];
 
-// footer columns: a function, because "We take" lists the categories from the database
-export const getFooterColumns = (categories: Category[]): FooterColumn[] => [
-    { title: "Pages", links: navLinks },
-    {
-        title: "We take",
-        links: categories.map((category) => ({ label: category.name, href: "/waste-categories" })),
-    },
+// footer columns; "We take" is in WeTakeLinks.tsx, because it comes from the database
+export const pagesColumn: FooterColumn = { title: "Pages", links: navLinks };
+
+// the columns after "We take"
+export const contactColumns: FooterColumn[] = [
     {
         title: "Follow",
         links: [

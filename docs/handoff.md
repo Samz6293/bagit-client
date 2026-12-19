@@ -27,8 +27,8 @@ If `docs/requirements.md` is missing, ask for it. Don't guess requirements.
 | **Three dashboards** | **Not designed.** Don't invent them; dh1 will bring designs |
 | Frontend folder structure | Approved |
 | Server folder structure | Approved |
-| Client code | Theme, Navbar, Footer and home page built. Home is on `feature/home`, waiting for the real categories fetch |
-| Server code | Base, `GET /categories` (active only) and the seed script written, waiting for dh1's review |
+| Client code | Theme, Navbar, Footer and home page built. Home reads categories from the server |
+| Server code | Base, `GET /categories` (active only) and the seed script work on dh1's MongoDB |
 
 Build order: theme setup → Navbar → Footer → home sections → other public pages → auth → dashboards → polish → README.
 
@@ -105,7 +105,8 @@ Made:
 - **Category pictures:** every card shows the Admin's uploaded image, on a `picture` area that stays light in both themes (18 Dec 2026).
 - **One source for categories:** every list of categories, including the footer's "We take", comes from `getActiveCategories()`. Never write category names by hand (18 Dec 2026).
 - **Two extra category fields:** `becomes` and `impact`, both optional, shown in "Why recycling matters". The Admin category form needs an input for each; a category missing either is left out of that section (18 Dec 2026).
-- **Home categories before the server:** `lib/api/categories.ts` returns temporary data behind a `TODO:`, so `feature/home` can't merge until the real fetch replaces it (18 Dec 2026).
+- **Categories with no data:** `getActiveCategories()` returns `null` when the server can't answer and `[]` when nothing is active. "What we take" shows a different message for each; the calculator, "Why recycling matters" and the footer's "We take" hide (19 Dec 2026).
+- **Seeded categories are temporary:** `npm run seed` in the server fills them in until `/admin/categories` works. Keep `public/categories/` until the Admin has uploaded real images; uploaded images also need their host added to `next.config.ts` (19 Dec 2026).
 - **Category prices:** Plastic $0.50, Paper $0.40, Glass $0.20, Metal $0.90 per kg. The design's Categories page shows other prices for Glass and Metal; ignore those (18 Dec 2026).
 
 Open. Ask dh1 when you reach them:

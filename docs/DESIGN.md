@@ -211,7 +211,7 @@ Not decided yet: Approved, Collected, Awaiting payment, Paid, Rejected, and the 
 - Calculator: radius 32, `bg-card`, padding 24 / 40 / 40, 26 between rows.
 - Rows: "Waste type" (select), "Weight in kg" (input), then the sum (18, `muted-foreground`) left and the price right (League Spartan 800, 48/50 · 56/56 · 56/56, -3%).
 
-**Why Bagit** · `bg-background`, **no top padding**, bottom padding 72 / 88 / 112
+**Why Bagit** · `bg-background`, top and bottom padding 72 / 88 / 112. The calculator above has no bottom padding, so the gap still holds when it is hidden
 - Heading to list 32 / 48 / 48. 1 column, 3 from md. Gap 32 / 28 / 48.
 - Title 30/33 · 28/31 · 36/38. Text 19/29, 12 below.
 
