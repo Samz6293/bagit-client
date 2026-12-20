@@ -4,4 +4,8 @@ export const dashboardPaths = {
     admin: "/admin/dashboard",
 };
 
-export const profilePath = "/dashboard/profile";
+export const profilePaths = {
+    customer: "/dashboard/profile",
+    operator: "/operator/profile",
+    admin: "/admin/profile",
+};

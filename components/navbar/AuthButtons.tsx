@@ -3,12 +3,13 @@ import Link from "next/link";
 import { buttonVariants } from "@/components/ui/button";
 import ProfileMenu from "@/components/navbar/ProfileMenu";
 import { authClient } from "@/lib/auth-client";
+import { profilePaths } from "@/lib/roles";
 
 // logged out: Login + Register (from xl, the open menu has them below that). Logged in: the profile menu.
 export default function AuthButtons() {
     const { data: session, isPending } = authClient.useSession();
 
-    if (session) return <ProfileMenu name={session.user.name} />;
+    if (session) return <ProfileMenu name={session.user.name} profileHref={profilePaths[session.user.role ?? "customer"]} />;
 
     return (
         // invisible until we know who this is: a logged-in user never sees Login flash, and the space is kept

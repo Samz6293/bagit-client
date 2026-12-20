@@ -5,10 +5,9 @@ import { ChevronDown } from "lucide-react";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import UserAvatar from "@/components/shared/UserAvatar";
 import { logout } from "@/lib/api/auth";
-import { profilePath } from "@/lib/roles";
 
 // logged in: the circle (plus name and arrow at xl) opens Profile and Logout
-export default function ProfileMenu({ name }: { name: string }) {
+export default function ProfileMenu({ name, profileHref }: { name: string, profileHref: string }) {
     const router = useRouter();
     const firstName = name.split(" ")[0];
 
@@ -33,7 +32,7 @@ export default function ProfileMenu({ name }: { name: string }) {
 
             <DropdownMenuContent align="end" sideOffset={8}>
                 {/* render makes the item a real link, with the menu item's look and keyboard keys */}
-                <DropdownMenuItem render={<Link href={profilePath} />}>Profile</DropdownMenuItem>
+                <DropdownMenuItem render={<Link href={profileHref} />}>Profile</DropdownMenuItem>
                 <DropdownMenuItem onClick={handleLogout}>Logout</DropdownMenuItem>
             </DropdownMenuContent>
         </DropdownMenu>

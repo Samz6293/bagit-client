@@ -11,7 +11,7 @@ import ThemeToggle from "@/components/navbar/ThemeToggle";
 import { logout } from "@/lib/api/auth";
 import { authClient } from "@/lib/auth-client";
 import { navLinks } from "@/lib/navlinks";
-import { dashboardPaths, profilePath } from "@/lib/roles";
+import { dashboardPaths, profilePaths } from "@/lib/roles";
 
 // menu button + full-screen menu, below xl
 export default function MobileMenu({ className }: { className?: string }) {
@@ -87,7 +87,7 @@ export default function MobileMenu({ className }: { className?: string }) {
                             md:flex-row md:gap-4">
                             {session ?
                                 <>
-                                    <Link href={profilePath} onClick={handleClose} className={`${buttonVariants()} w-full
+                                    <Link href={profilePaths[session.user.role ?? "customer"]} onClick={handleClose} className={`${buttonVariants()} w-full
                                         md:flex-1`}>
                                         Profile
                                     </Link>
