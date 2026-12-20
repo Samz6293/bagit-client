@@ -365,7 +365,82 @@ The bag is cut off at the bottom of the screen.
 
 ### Dashboards
 
-Designed in FigCraft, page "Dashboards" (seen 19 Dec 2026). The specs aren't written here yet: read the file before building, and add a section per page.
+Designed in FigCraft, page "Dashboards" (seen 19 Dec 2026). Only the parts and pages below are written here yet: read the file before building any other dashboard page, and add a section for it.
+
+### Dashboard parts
+
+Status: new (20 Dec 2026). Used by the profile pages and the operator popups below.
+
+**Sidebar links**
+- Link: height 46, fully round, side padding 18, 18 weight 600, 6 between links. Current page: `bg-primary text-primary-foreground`, weight 700.
+- Profile is the last main link for all three roles, above the space that pushes Go to Home and Logout to the bottom. The same order in the sidebar that opens on small screens.
+
+**Page head**
+- Heading 52/52, League Spartan 800, -4%. Intro 20/30 `muted-foreground`, 8 below.
+- Page padding: top 28 / 36 / 36, sides 20 / 40 / 32. Page head to content 24.
+
+**Dashboard field** (smaller than Field in section 4)
+- Label 17/22 bold, 8 below it the input: height 56, radius 14, 2px `input` border, `bg-background`, text 18/24 weight 600, text starts 20 from the edge.
+- Can't be changed: `bg-card`, and the label says "(can’t be changed)".
+- Error: border and message in `destructive`, message 16/22 weight 600, 8 below. The design file only adds the message's space when there is an error; in code, keep the space always there like Field, so nothing moves.
+- Photo: the same size, 2px dashed `foreground` border (7 line, 6 gap), `bg-card`, "Add a photo" 17 bold, centred.
+
+**Popup**
+- 560 wide, radius 28, 1.5px `border`, `bg-background`, padding 28, 20 between items. Centred over the shade. On mobile the full width, 20 from each edge, and it scrolls when it is taller than the screen.
+- Title 34/36, 700, -3%. Close icon 18, line 2.6, on the right.
+- Fields: 2 columns from md, 1 on mobile. Gap 14 across, 16 down.
+- Stop button (Turn Off, Delete): the main button's shape, `bg-destructive-soft text-destructive`. 12 between buttons.
+
+### Profile (Customer, Operator, Admin)
+
+Status: new for Operator and Admin, changed for Customer (20 Dec 2026)
+Routes: `/dashboard/profile`, `/operator/profile`, `/admin/profile`
+Uses: Dashboard parts, main and second button, Toast
+
+**Page head:** "Your profile", then:
+- Customer: "Keep this right so we can find you."
+- Operator: "Customers see your name and number, so keep them right."
+- Admin: "Keep your details up to date."
+
+**Form card** · `bg-background`, 1.5px `border`, radius 24, padding 24, 24 between photo, fields and button
+- **Photo row:** 96 circle, `bg-primary`, first letter 42 bold `primary-foreground`. "Change Photo" (second button) 20 to the right. "JPG or PNG, up to 2 MB" 17 `muted-foreground`, 20 after it; on mobile it goes below, with 16 gap.
+- **Fields:** gap 16 across, 20 down. The last field in a row stretches to fill it.
+
+| | mobile | md | xl |
+|---|---|---|---|
+| Customer | 1 column | Name, Email · Phone, Address | Name, Email, Phone · Address full width |
+| Operator, Admin | 1 column | Name, Email · Phone full width | Name, Email, Phone |
+
+- Labels: "Full name", "Email (can’t be changed)", "Phone number", and for the Customer "Address". The phone number is required for an Operator. For an Admin it is optional, and the label is "Phone number (optional)".
+- "Save Changes" (main button), as wide as its text.
+
+**States**
+- Customer without a phone number (joined with Google): the field is empty, with "Add your number so we can call you about your pickups." 8 below it, 17/25 `muted-foreground`.
+- Saved: toast "Your profile is saved".
+- Not saved: toast "That didn’t save / Your changes are still here." with "Try Again".
+
+### Operator popups (Admin)
+
+Status: changed (20 Dec 2026). Open from `/admin/operators`.
+Uses: Dashboard parts, Toast
+
+**Add an operator**
+- Full name, Email · Phone number, Temporary password · Photo (optional), full width.
+- "Give Leo the password yourself. We don’t email it." 17/25 `muted-foreground`, with the name typed above. Then "Add Operator" (main button).
+- Email already has an account: the Email field's error is "Someone already uses this email."
+- Added: toast "Leo Grant is added / They can login now." (the design file says "He")
+
+**Operator details**
+- Name as the title, then the Active or Inactive tag: height 33, side padding 14, 16 bold.
+- Three number cards, 10 gap: Jobs, Completed, Collected. Radius 20, `bg-card`, label 16/20 weight 600 `muted-foreground`, number 34/36 bold.
+- Email and Phone number: label 16/22 `muted-foreground`, value 18/25 weight 600.
+- Their jobs, one row each with a 1.5px `border` line on top: number 18 bold, customer and date 16 `muted-foreground`, status 18 bold on the right.
+- "Edit Details" (main button) and "Turn Off" (stop button).
+- Not drawn, built from the same parts: an inactive operator has "Turn On" instead of "Turn Off"; an operator with no jobs has "Delete", which opens the same popup as deleting an area.
+
+**Edit operator** (from Edit Details)
+- Title "Edit Omar Aziz". Full name, Email (can’t be changed) · Phone number, Photo (optional). No password. "Save Changes" (main button).
+- Not drawn: when there already is a photo, show it with "Change Photo" instead of "Add a photo".
 
 ## 6. Adding a page
 
@@ -394,3 +469,4 @@ Then add a line here.
 | 19 Dec 2026 | Services: server down and no active category |
 | 20 Dec 2026 | Login and Register: toasts and field messages instead of notices, so the form never moves (dh1, in code) |
 | 19 Dec 2026 | Fields: space for the error message is always there, and messages are shorter (dh1, in code) |
+| 20 Dec 2026 | Dashboard parts, Profile for all three roles, and the operator popups. Turn On, Delete and the existing photo in the edit popup are not drawn |

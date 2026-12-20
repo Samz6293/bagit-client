@@ -24,10 +24,10 @@ If `docs/requirements.md` is missing, ask for it. Don't guess requirements.
 |---|---|
 | Brand | Approved |
 | Public pages, auth pages, error pages, legal pages, AI chat | Designed: desktop, tablet, mobile, light and dark |
-| Three dashboards | Designed in FigCraft, page "Dashboards". Not written into `docs/DESIGN.md` yet |
+| Three dashboards | Designed in FigCraft, page "Dashboards". In `docs/DESIGN.md` so far: shared dashboard parts, the Profile pages and the operator popups |
 | Frontend folder structure | Approved |
 | Server folder structure | Approved |
-| Client code | Theme, Navbar, Footer and home page built. Home reads categories from the server. Categories and Services pages built. About, Privacy and Terms built. On `feature/auth`: Better Auth set up, Register and Login built; the logged-in navbar, JWT and roles are next |
+| Client code | Theme, Navbar, Footer and home page built. Home reads categories from the server. Categories and Services pages built. About, Privacy and Terms built. On `feature/auth`: Better Auth set up, Register, Login and the logged-in navbar built; JWT and roles are next |
 | Server code | Base, `GET /categories` (active only) and the seed script work on dh1's MongoDB |
 
 Build order: theme setup → Navbar → Footer → home sections → other public pages → auth → dashboards → polish → README.
@@ -42,8 +42,8 @@ app/
   (auth)/         login, register
   (dashboard)/    one sidebar layout shared by all three roles
     dashboard/    customer: overview, request-pickup, requests, requests/[id], payments, profile
-    operator/     dashboard, requests, requests/[id], recycling
-    admin/        dashboard, requests, categories, operators, areas, centers
+    operator/     dashboard, requests, requests/[id], recycling, profile
+    admin/        dashboard, requests, categories, operators, areas, centers, profile
   api/auth/[...all]/route.ts    Better Auth
   unauthorized/   not logged in
   access-denied/  wrong role
@@ -110,6 +110,8 @@ Made:
 - **Seeded categories are temporary:** `npm run seed` in the server fills them in until `/admin/categories` works. Keep `public/categories/` until the Admin has uploaded real images; uploaded images also need their host added to `next.config.ts` (19 Dec 2026).
 - **Category prices:** Plastic $0.50, Paper $0.40, Glass $0.20, Metal $0.90 per kg. The design's Categories page shows other prices for Glass and Metal; ignore those (18 Dec 2026).
 - **Payment gateway:** Stripe (20 Dec 2026).
+- **Operators:** only the Admin creates them, with the "Add an operator" form, which always asks for a phone number. No way for a customer to apply or be turned into one (20 Dec 2026).
+- **Profile pages:** every role has its own: `/dashboard/profile`, `/operator/profile`, `/admin/profile`. No change password, the brief doesn't ask for it (20 Dec 2026).
 - **Toasts:** added with each feature, not at the end (20 Dec 2026).
 
 Open. Ask dh1 when you reach them:
