@@ -1,5 +1,6 @@
 import { betterAuth } from "better-auth";
 import { APIError, createAuthMiddleware } from "better-auth/api";
+import { jwt } from "better-auth/plugins";
 import { mongodbAdapter } from "@better-auth/mongo-adapter";
 import { MongoClient } from "mongodb";
 import { minPasswordLength, nameError, phoneError } from "@/lib/validate";
@@ -51,4 +52,14 @@ export const auth = betterAuth({
             if (message) throw new APIError("BAD_REQUEST", { message });
         }),
     },
+
+    plugins: [
+        // signs the token our Express server checks; it lasts 15 minutes
+        jwt({
+            jwt: {
+                // what goes inside, besides the user's id, which is always there as "sub"
+                definePayload: ({ user }) => ({ role: user.role }),
+            },
+        }),
+    ],
 });

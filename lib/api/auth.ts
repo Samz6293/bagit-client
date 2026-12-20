@@ -1,6 +1,14 @@
 import { toast } from "sonner";
 import { authClient } from "@/lib/auth-client";
 
+// the header every private request to our server needs: headers: await authHeader()
+// logged out: no header, so the server answers 401
+export async function authHeader(): Promise<Record<string, string>> {
+    const { data } = await authClient.token();
+    if (!data) return {};
+    return { Authorization: `Bearer ${data.token}` };
+}
+
 // used by the profile menu and the open menu
 export async function logout() {
     try {
