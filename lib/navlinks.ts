@@ -1,3 +1,4 @@
+import { getAreaRole } from "@/lib/roles";
 import { FooterColumn, NavLink } from "@/types/nav";
 
 // public pages: used by the navbar, the open menu and the footer's Pages column
@@ -36,3 +37,35 @@ export const legalLinks: NavLink[] = [
     { label: "Privacy Policy", href: "/privacy" },
     { label: "Terms and Conditions", href: "/terms" },
 ];
+
+// sidebar links of each dashboard; Overview stays first
+export const dashboardLinks = {
+    customer: [
+        { label: "Overview", href: "/dashboard" },
+        { label: "Request Pickup", href: "/dashboard/request-pickup" },
+        { label: "My Requests", href: "/dashboard/requests" },
+        { label: "Payments", href: "/dashboard/payments" },
+        { label: "Profile", href: "/dashboard/profile" },
+    ],
+    operator: [
+        { label: "Overview", href: "/operator/dashboard" },
+        { label: "My Jobs", href: "/operator/requests" },
+        { label: "Recycling", href: "/operator/recycling" },
+        { label: "Profile", href: "/operator/profile" },
+    ],
+    admin: [
+        { label: "Overview", href: "/admin/dashboard" },
+        { label: "Requests", href: "/admin/requests" },
+        { label: "Categories", href: "/admin/categories" },
+        { label: "Operators", href: "/admin/operators" },
+        { label: "Areas", href: "/admin/areas" },
+        { label: "Recycling Centers", href: "/admin/centers" },
+        { label: "Profile", href: "/admin/profile" },
+    ],
+};
+
+// the sidebar link of the open page; /dashboard/requests/123 still belongs to My Requests
+// findLast searches from the end, because every customer page also starts with Overview's "/dashboard"
+export function getActiveLink(pathname: string) {
+    return dashboardLinks[getAreaRole(pathname)].findLast((link) => pathname.startsWith(link.href));
+}

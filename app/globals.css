@@ -215,6 +215,16 @@
     md:text-[80px] md:leading-27;
 }
 
+/* heading of every dashboard page: 52/52 */
+@utility heading-dashboard {
+  @apply font-heading font-extrabold text-[52px] leading-13 tracking-display;
+}
+
+/* one row in the dashboard sidebar: 46 high, fully round */
+@utility sidebar-link {
+  @apply flex items-center shrink-0 h-11.5 px-4.5 rounded-full text-lg;
+}
+
 /* standard section padding: 64 / 84 / 104 top and bottom */
 @utility section-y {
   @apply py-16

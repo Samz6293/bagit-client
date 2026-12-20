@@ -367,6 +367,18 @@ The bag is cut off at the bottom of the screen.
 
 Designed in FigCraft, page "Dashboards" (seen 19 Dec 2026). Only the parts and pages below are written here yet: read the file before building any other dashboard page, and add a section for it.
 
+### Dashboard layout
+
+Status: built (20 Dec 2026). Shared by every dashboard page, all three roles.
+
+- **Sidebar, xl:** 256 wide, `bg-hero`, padding 22 top, 20 sides, 24 bottom. Logo to links 38. Sticky and as tall as the screen, so Logout stays in view (added in code; the design draws it as long as the page).
+- **Sidebar, below xl:** opens from the menu button and slides in from the right, 300 wide, over the shade. Close icon 18, 30 from the top, 20 from the right (40 from md).
+- **Bar, xl:** height 84, `bg-background`, 1px `border` line below, side padding 32. Left: the page's name, 18 weight 600 `muted-foreground`: "Customer dashboard" on the overview, the sidebar link's name on other pages. Right: theme, bell, profile.
+- **Bar, below xl:** height 76 / 84, `bg-hero`, side padding 20 / 40. Logo, then theme, bell, profile circle, menu. Sticky, like the navbar.
+- The bell is added with notifications.
+- **Page:** bottom padding 48 / 64 / 64, 20 / 24 / 24 between sections. Uses the full width, no maximum.
+- **Overview heads:** "Hi Sara", then Customer: "Here’s what’s happening with your waste." Operator: "Here are your jobs and how much you’ve collected." Admin: "Here’s how Bagit is doing."
+
 ### Dashboard parts
 
 Status: new (20 Dec 2026). Used by the profile pages and the operator popups below.
@@ -470,3 +482,4 @@ Then add a line here.
 | 20 Dec 2026 | Login and Register: toasts and field messages instead of notices, so the form never moves (dh1, in code) |
 | 19 Dec 2026 | Fields: space for the error message is always there, and messages are shorter (dh1, in code) |
 | 20 Dec 2026 | Dashboard parts, Profile for all three roles, and the operator popups. Turn On, Delete and the existing photo in the edit popup are not drawn |
+| 20 Dec 2026 | Dashboard layout: sidebar stays in view while scrolling (in code) |

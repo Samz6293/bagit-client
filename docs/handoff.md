@@ -27,8 +27,8 @@ If `docs/requirements.md` is missing, ask for it. Don't guess requirements.
 | Three dashboards | Designed in FigCraft, page "Dashboards". In `docs/DESIGN.md` so far: shared dashboard parts, the Profile pages and the operator popups |
 | Frontend folder structure | Approved |
 | Server folder structure | Approved |
-| Client code | Theme, Navbar, Footer and home page built. Home reads categories from the server. Categories and Services pages built. About, Privacy and Terms built. On `feature/auth`: Better Auth set up, Register, Login and the logged-in navbar built; JWT and roles are next |
-| Server code | Base, `GET /categories` (active only) and the seed script work on dh1's MongoDB |
+| Client code | Theme, Navbar, Footer and home page built. Home reads categories from the server. Categories and Services pages built. About, Privacy and Terms built. Auth done and merged: Register, Login, JWT, roles, `proxy.ts`, 401 and 403 pages. On `feature/dashboard-layout`: sidebar, top bar and the three overview pages with only a heading |
+| Server code | Base, `GET /categories` (active only) and the seed script work on dh1's MongoDB. `verifyToken` and `verifyRole` built, no route uses them yet |
 
 Build order: theme setup → Navbar → Footer → home sections → other public pages → auth → dashboards → polish → README.
 
