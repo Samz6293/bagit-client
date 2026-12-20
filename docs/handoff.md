@@ -110,6 +110,7 @@ Made:
 - **Seeded categories are temporary:** `npm run seed` in the server fills them in until `/admin/categories` works. Keep `public/categories/` until the Admin has uploaded real images; uploaded images also need their host added to `next.config.ts` (19 Dec 2026).
 - **Category prices:** Plastic $0.50, Paper $0.40, Glass $0.20, Metal $0.90 per kg. The design's Categories page shows other prices for Glass and Metal; ignore those (18 Dec 2026).
 - **Payment gateway:** Stripe (20 Dec 2026).
+- **Database:** the server keeps the plain `mongodb` driver, not Mongoose, even though the brief lists Mongoose (20 Dec 2026).
 - **Operators:** only the Admin creates them, with the "Add an operator" form, which always asks for a phone number. No way for a customer to apply or be turned into one (20 Dec 2026).
 - **Profile pages:** every role has its own: `/dashboard/profile`, `/operator/profile`, `/admin/profile`. No change password, the brief doesn't ask for it (20 Dec 2026).
 - **Toasts:** added with each feature, not at the end (20 Dec 2026).
