@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 
@@ -9,6 +9,11 @@ import { Label } from "@/components/ui/label";
 export default function FormField({ label, name, type = "text", autoComplete, placeholder, error, isWrong = false }: { label: string, name: string, type?: string, autoComplete?: string, placeholder?: string, error?: string, isWrong?: boolean }) {
     const [isShown, setIsShown] = useState(false);
     const isPassword = type === "password";
+
+    // on leaving the page, hide the password again (Next.js remembers "Show" too)
+    useEffect(() => {
+        return () => setIsShown(false);
+    }, []);
 
     return (
         <div>

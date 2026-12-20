@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { LoaderCircle } from "lucide-react";
@@ -18,6 +18,20 @@ export default function RegisterForm() {
     const router = useRouter();
     const [errors, setErrors] = useState(noErrors);
     const [loading, setLoading] = useState(false);
+    const [isRegistered, setIsRegistered] = useState(false);
+    const formRef = useRef<HTMLFormElement>(null);
+
+    // only after registering: someone who opens the Terms halfway comes back to what they typed
+    useEffect(() => {
+        if (!isRegistered) return;
+        const form = formRef.current;
+
+        return () => {
+            form?.reset();
+            setIsRegistered(false);
+            setLoading(false);
+        };
+    }, [isRegistered]);
 
     const handleSubmit = async (e: React.SubmitEvent<HTMLFormElement>) => {
         e.preventDefault();
@@ -42,6 +56,7 @@ export default function RegisterForm() {
             const { error } = await authClient.signUp.email({ name, email, phone, password });
 
             if (!error) {
+                setIsRegistered(true);
                 toast.success("You’re registered", { description: "Taking you to your dashboard…" });
                 // forget the redirects Next.js remembered from before login, or private links would still open Login
                 router.refresh();
@@ -68,7 +83,7 @@ export default function RegisterForm() {
 
             {/* noValidate: our own messages instead of the browser's */}
             {/* gap-3, not gap-6: every field already has an empty line under it for its message */}
-            <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-3">
+            <form ref={formRef} onSubmit={handleSubmit} noValidate className="flex flex-col gap-3">
                 <FormField label="Full name" name="name" autoComplete="name" placeholder="Sara Ahmed" error={errors.name} />
                 <FormField label="Email" name="email" type="email" autoComplete="email" placeholder="sara@example.com" error={errors.email} />
                 <FormField label="Phone number" name="phone" type="tel" autoComplete="tel" placeholder="+00 000 000 000" error={errors.phone} />

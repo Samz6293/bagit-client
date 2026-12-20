@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { LoaderCircle } from "lucide-react";
 import { toast } from "sonner";
@@ -18,6 +18,18 @@ export default function LoginForm() {
     const [errors, setErrors] = useState(noErrors);
     const [isWrongLogin, setIsWrongLogin] = useState(false);
     const [loading, setLoading] = useState(false);
+    const formRef = useRef<HTMLFormElement>(null);
+
+    useEffect(() => {
+        const form = formRef.current;
+
+        return () => {
+            form?.reset();
+            setErrors(noErrors);
+            setIsWrongLogin(false);
+            setLoading(false);
+        };
+    }, []);
 
     const handleSubmit = async (e: React.SubmitEvent<HTMLFormElement>) => {
         e.preventDefault();
@@ -66,7 +78,7 @@ export default function LoginForm() {
             md:p-12 md:rounded-panel xl:w-130">
             <GoogleButton />
 
-            <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-3">
+            <form ref={formRef} onSubmit={handleSubmit} noValidate className="flex flex-col gap-3">
                 <FormField label="Email" name="email" type="email" autoComplete="email" placeholder="sara@example.com" error={errors.email} isWrong={isWrongLogin} />
                 <FormField label="Password" name="password" type="password" autoComplete="current-password" error={errors.password} isWrong={isWrongLogin} />
 
