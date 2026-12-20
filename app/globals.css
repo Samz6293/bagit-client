@@ -284,6 +284,15 @@
   grid-template-columns: repeat(2, auto);
 }
 
+/* gap between the navbar's icons: 20 on phones from 400 wide, 24 at xl;
+   shrinks to 8 at 280, so the logo, theme, profile and menu icons still fit */
+@utility navbar-gap {
+  gap: clamp(0.5rem, 10vw - 1.25rem, 1.25rem);
+  @variant xl {
+    gap: 1.5rem;
+  }
+}
+
 @utility content-box {
   @apply mx-auto max-w-6xl w-[90%];
 }

@@ -3,3 +3,5 @@ export const dashboardPaths = {
     operator: "/operator/dashboard",
     admin: "/admin/dashboard",
 };
+
+export const profilePath = "/dashboard/profile";

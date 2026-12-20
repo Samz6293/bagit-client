@@ -12,15 +12,13 @@ export default function Navbar() {
                 md:h-21 xl:h-23">
                 {/* logo + links */}
                 <Logo />
-                <NavLinks className="hidden gap-9
+                <NavLinks className="hidden
                     xl:flex" links={navLinks} />
 
                 {/* theme + auth (menu button below xl) */}
-                <div className="flex items-center gap-5
-                    xl:gap-6">
+                <div className="navbar-gap flex items-center">
                     <ThemeToggle />
-                    <AuthButtons className="hidden items-center gap-6
-                        xl:flex" />
+                    <AuthButtons />
                     <MobileMenu className="xl:hidden" />
                 </div>
             </nav>

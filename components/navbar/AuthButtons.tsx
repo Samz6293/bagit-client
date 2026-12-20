@@ -1,10 +1,20 @@
+"use client";
 import Link from "next/link";
 import { buttonVariants } from "@/components/ui/button";
+import ProfileMenu from "@/components/navbar/ProfileMenu";
+import { authClient } from "@/lib/auth-client";
 
-// logged out: Login + Register. The logged-in avatar and menu come with the auth branch.
-export default function AuthButtons({ className }: { className?: string }) {
+// logged out: Login + Register (from xl, the open menu has them below that). Logged in: the profile menu.
+export default function AuthButtons() {
+    const { data: session, isPending } = authClient.useSession();
+
+    if (session) return <ProfileMenu name={session.user.name} />;
+
     return (
-        <div className={className}>
+        // invisible until we know who this is: a logged-in user never sees Login flash, and the space is kept
+        <div className={`hidden items-center gap-6
+            ${isPending && "invisible"}
+            xl:flex`}>
             <Link href="/login" className="text-lg font-bold underline-offset-8 decoration-2
                 hover:underline">
                 Login
