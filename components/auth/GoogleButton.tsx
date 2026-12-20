@@ -9,12 +9,12 @@ import { authClient } from "@/lib/auth-client";
 export default function GoogleButton() {
     const [loading, setLoading] = useState(false);
 
-    // sends the browser to Google, which sends it back to callbackURL,
+    // sends the browser to Google, which sends it back to callbackURL: our proxy then opens the right page for their role
     // or to errorCallbackURL with ?error=... (GoogleError.tsx shows that message)
     const handleGoogle = async () => {
         setLoading(true);
         try {
-            const { error } = await authClient.signIn.social({ provider: "google", callbackURL: "/dashboard", errorCallbackURL: "/login" });
+            const { error } = await authClient.signIn.social({ provider: "google", callbackURL: `/login${window.location.search}`, errorCallbackURL: "/login" });
             if (!error) return;
             toast.error("We couldn’t open Google", { description: "Please try again, or use your email." });
         }

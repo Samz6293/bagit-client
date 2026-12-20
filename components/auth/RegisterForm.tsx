@@ -5,10 +5,11 @@ import { useRouter } from "next/navigation";
 import { LoaderCircle } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
+import AuthLink from "@/components/auth/AuthLink";
 import GoogleButton from "@/components/auth/GoogleButton";
 import FormField from "@/components/shared/FormField";
 import { authClient } from "@/lib/auth-client";
-import { dashboardPaths } from "@/lib/roles";
+import { getPathAfterLogin } from "@/lib/roles";
 import { emailError, minPasswordLength, nameError, passwordError, phoneError } from "@/lib/validate";
 
 const noErrors = { name: "", email: "", phone: "", password: "" };
@@ -42,7 +43,9 @@ export default function RegisterForm() {
 
             if (!error) {
                 toast.success("You’re registered", { description: "Taking you to your dashboard…" });
-                router.push(dashboardPaths.customer);
+                // forget the redirects Next.js remembered from before login, or private links would still open Login
+                router.refresh();
+                router.push(getPathAfterLogin("customer", window.location.search));
                 return;
             }
 
@@ -82,7 +85,7 @@ export default function RegisterForm() {
                 By registering you agree to our <Link href="/terms" className="underline">Terms and Conditions</Link> and <Link href="/privacy" className="underline">Privacy Policy</Link>.
             </p>
             <p className="text-lg leading-6.75 font-semibold text-center">
-                Already have an account? <Link href="/login" className="underline">Login</Link>
+                Already have an account? <AuthLink href="/login" className="underline">Login</AuthLink>
             </p>
         </div>
     )

@@ -1,14 +1,14 @@
 "use client";
 import { useState } from "react";
-import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { LoaderCircle } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
+import AuthLink from "@/components/auth/AuthLink";
 import GoogleButton from "@/components/auth/GoogleButton";
 import FormField from "@/components/shared/FormField";
 import { authClient } from "@/lib/auth-client";
-import { dashboardPaths } from "@/lib/roles";
+import { getPathAfterLogin } from "@/lib/roles";
 import { emailError, loginPasswordError } from "@/lib/validate";
 
 const noErrors = { email: "", password: "" };
@@ -42,7 +42,9 @@ export default function LoginForm() {
 
             if (data) {
                 toast.success(`Welcome back, ${data.user.name.split(" ")[0]}`);
-                router.push(dashboardPaths[data.user.role ?? "customer"]);
+                // forget the redirects Next.js remembered from before login, or private links would still open Login
+                router.refresh();
+                router.push(getPathAfterLogin(data.user.role ?? "customer", window.location.search));
                 return;
             }
 
@@ -76,7 +78,7 @@ export default function LoginForm() {
 
             {/* register link */}
             <p className="text-lg leading-6.75 font-semibold text-center">
-                New to Bagit? <Link href="/register" className="underline">Register</Link>
+                New to Bagit? <AuthLink href="/register" className="underline">Register</AuthLink>
             </p>
         </div>
     )

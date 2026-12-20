@@ -192,6 +192,12 @@
     md:text-[84px] md:leading-21 xl:text-[100px] xl:leading-24.5;
 }
 
+/* error page heading: 52/52, 84/84 at md, 88/88 at xl */
+@utility heading-error {
+  @apply font-heading font-extrabold text-[52px] leading-13 tracking-heading
+    md:text-[84px] md:leading-21 xl:text-[88px] xl:leading-22;
+}
+
 @utility heading-section {
   @apply font-heading font-extrabold text-[44px] leading-11.5 tracking-heading
     md:text-[52px] md:leading-13.5 xl:text-[60px] xl:leading-15.5;
