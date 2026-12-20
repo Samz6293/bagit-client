@@ -18,7 +18,7 @@ Section 3 of this file replaces the folder layout in the skill. Everything else 
 
 If `docs/requirements.md` is missing, ask for it. Don't guess requirements.
 
-## 2. Where things stand (18 Dec 2026)
+## 2. Where things stand (20 Dec 2026)
 
 | Part | State |
 |---|---|
@@ -27,7 +27,7 @@ If `docs/requirements.md` is missing, ask for it. Don't guess requirements.
 | Three dashboards | Designed in FigCraft, page "Dashboards". Not written into `docs/DESIGN.md` yet |
 | Frontend folder structure | Approved |
 | Server folder structure | Approved |
-| Client code | Theme, Navbar, Footer and home page built. Home reads categories from the server. Categories and Services pages built. About page built on `feature/about` |
+| Client code | Theme, Navbar, Footer and home page built. Home reads categories from the server. Categories and Services pages built. About, Privacy and Terms built. On `feature/auth`: Better Auth set up, Register and Login built; the logged-in navbar, JWT and roles are next |
 | Server code | Base, `GET /categories` (active only) and the seed script work on dh1's MongoDB |
 
 Build order: theme setup → Navbar → Footer → home sections → other public pages → auth → dashboards → polish → README.
@@ -109,9 +109,10 @@ Made:
 - **Description and examples:** the home cards show `examples` as their short description; the Categories page shows `description`, then `examples`. A description says what kind of waste it is, never a list of items (19 Dec 2026).
 - **Seeded categories are temporary:** `npm run seed` in the server fills them in until `/admin/categories` works. Keep `public/categories/` until the Admin has uploaded real images; uploaded images also need their host added to `next.config.ts` (19 Dec 2026).
 - **Category prices:** Plastic $0.50, Paper $0.40, Glass $0.20, Metal $0.90 per kg. The design's Categories page shows other prices for Glass and Metal; ignore those (18 Dec 2026).
+- **Payment gateway:** Stripe (20 Dec 2026).
+- **Toasts:** added with each feature, not at the end (20 Dec 2026).
 
 Open. Ask dh1 when you reach them:
-- Stripe or SSLCommerz.
 - Colours for the remaining status tags.
 
 ## 7. Design updates

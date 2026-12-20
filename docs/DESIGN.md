@@ -120,8 +120,17 @@ Dialog shade: `shade`, `#06140F` at 60%, both themes. `components/ui/dialog.tsx`
 - **Message line:** always there, even when empty, so the form doesn't move when a message appears. Fields are 12 apart because of it. Keep messages short enough for one line on a phone (19 Dec 2026).
 
 ### Notice
+Not used on Login and Register: those use toasts (20 Dec 2026).
 - Radius 14, padding 16 by 20, text 18/27, weight 600.
 - Problem: `destructive-soft` with `destructive`. Good: `success` with `success-foreground`.
+
+### Toast (`components/ui/sonner.tsx`)
+- 400 wide, bottom centre, 32 from the bottom. On phones full width, 20 from the edges.
+- Radius 18, padding 16, 18 on the right, 14 between icon, words and close.
+- Icon: 36 circle. Title 18/24 bold. Text 16/23, 2 below. Close icon 13, line 2.5.
+- Done: `success` with `success-foreground`, check icon. Problem: `destructive-soft` with `destructive`, "!" icon.
+- News (`sun`, bell) and Busy (`card` with a `border` line, spinner) are in the design file; add them when first needed.
+- Use a toast for what happened to the whole action, a field message for what's wrong with one field.
 
 ### Navbar
 - Height 76 / 84 / 92. Sticky: stays at the top while scrolling, with its own `hero` background (added in code, 18 Dec 2026).
@@ -295,7 +304,7 @@ The whole page is `bg-hero`. No footer.
 - `heading-plain`. Login: "Welcome back" / "Ask for a pickup, or see how your last one is going." Register: "Let's clear that pile" / "Make an account, then tell us what to pick up."
 
 **Form card:** `bg-background`, radius 24 / 32 / 32, padding 28 by 20 / 48 / 48, 24 between every item (12 between the fields and the main button, see Field).
-1. Continue with Google (second button, full width)
+1. Continue with Google (second button, full width), with Google's logo, 20, in its own colours (dh1, 20 Dec 2026)
 2. Line, "or" (16), line. Lines are 2px `border`.
 3. Fields. Login: Email, Password. Register: Full name, Email, Phone number, Password (at least 8 characters)
 4. Main button, full width
@@ -303,9 +312,9 @@ The whole page is `bg-hero`. No footer.
 6. "New to Bagit? Register" or "Already have an account? Login", 18/27 weight 600, centred
 
 **Messages**
-- Wrong login: problem notice at the top of the card: "That email and password don't match. Check both and try again."
+- Wrong login: both fields turn red with no text under them, and a toast: "Wrong email or password / Check both and try again." Never show which of the two was wrong (dh1, 20 Dec 2026)
 - Field errors: "Already in use. Login instead.", "This isn’t a phone number." and "This phone number is too short."
-- Registered: good notice: "You're registered. Taking you to your dashboard..."
+- Toasts: "Welcome back, Sara" · "You're registered / Taking you to your dashboard…" · "We couldn't log you in", "We couldn't register you" and "We couldn't open Google" with what to do next · Google cancelled, failed, or the email already has a password
 
 ### Error pages
 
@@ -383,4 +392,5 @@ Then add a line here.
 | 18 Dec 2026 | Footer: mobile 2x2 columns sized to their content so the email fits at 320; md columns spread across the full width (dh1, in code) |
 | 18 Dec 2026 | What we take: picture area uses `picture` (light in both themes) instead of `secondary`, because category images are uploads (dh1, in code) |
 | 19 Dec 2026 | Services: server down and no active category |
+| 20 Dec 2026 | Login and Register: toasts and field messages instead of notices, so the form never moves (dh1, in code) |
 | 19 Dec 2026 | Fields: space for the error message is always there, and messages are shorter (dh1, in code) |

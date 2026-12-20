@@ -1,35 +1,35 @@
 "use client";
 import { useState } from "react";
+import Image from "next/image";
+import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
-import Notice from "@/components/shared/Notice";
 import { authClient } from "@/lib/auth-client";
 
 // Google's button + the "or" line under it, the same on Login and Register
 export default function GoogleButton() {
     const [loading, setLoading] = useState(false);
-    const [isProblem, setIsProblem] = useState(false);
 
-    // sends the browser to Google, which sends it back to callbackURL
-    // TODO: show a message when Google login fails or is cancelled (needs the Login page)
+    // sends the browser to Google, which sends it back to callbackURL,
+    // or to errorCallbackURL with ?error=... (GoogleError.tsx shows that message)
     const handleGoogle = async () => {
         setLoading(true);
-        setIsProblem(false);
         try {
-            const { error } = await authClient.signIn.social({ provider: "google", callbackURL: "/dashboard" });
+            const { error } = await authClient.signIn.social({ provider: "google", callbackURL: "/dashboard", errorCallbackURL: "/login" });
             if (!error) return;
+            toast.error("We couldn’t open Google", { description: "Please try again, or use your email." });
         }
         catch {
-            // no connection: handled below, the same as an error
+            toast.error("We couldn’t open Google", { description: "Check your connection and try again." });
         }
-        setIsProblem(true);
         setLoading(false);
     };
 
     return (
         <>
-            {isProblem && <Notice isProblem>We couldn’t reach Google. Please try again.</Notice>}
-
-            <Button variant="outline" onClick={handleGoogle} disabled={loading} className="w-full">
+            <Button variant="outline" onClick={handleGoogle} disabled={loading} className="w-full px-3">
+                {/* alt is empty because the text already says Google */}
+                {/* min-w-0 lets the logo shrink away when the button is too narrow for both, on 280 phones */}
+                <Image src="/google.svg" alt="" width={20} height={20} className="min-w-0" />
                 Continue with Google
             </Button>
 

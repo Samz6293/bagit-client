@@ -3,11 +3,12 @@ import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { LoaderCircle } from "lucide-react";
+import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import GoogleButton from "@/components/auth/GoogleButton";
 import FormField from "@/components/shared/FormField";
-import Notice from "@/components/shared/Notice";
 import { authClient } from "@/lib/auth-client";
+import { dashboardPaths } from "@/lib/roles";
 import { emailError, minPasswordLength, nameError, passwordError, phoneError } from "@/lib/validate";
 
 const noErrors = { name: "", email: "", phone: "", password: "" };
@@ -15,9 +16,7 @@ const noErrors = { name: "", email: "", phone: "", password: "" };
 export default function RegisterForm() {
     const router = useRouter();
     const [errors, setErrors] = useState(noErrors);
-    const [problem, setProblem] = useState("");
     const [loading, setLoading] = useState(false);
-    const [isRegistered, setIsRegistered] = useState(false);
 
     const handleSubmit = async (e: React.SubmitEvent<HTMLFormElement>) => {
         e.preventDefault();
@@ -31,7 +30,6 @@ export default function RegisterForm() {
         // show every message at once, and move to the first wrong field
         const found = { name: nameError(name), email: emailError(email), phone: phoneError(phone), password: passwordError(password) };
         setErrors(found);
-        setProblem("");
         const firstWrong = Object.entries(found).find(([, message]) => message);
         if (firstWrong) {
             form.querySelector<HTMLInputElement>(`#${firstWrong[0]}`)?.focus();
@@ -43,8 +41,8 @@ export default function RegisterForm() {
             const { error } = await authClient.signUp.email({ name, email, phone, password });
 
             if (!error) {
-                setIsRegistered(true);
-                router.push("/dashboard");
+                toast.success("You’re registered", { description: "Taking you to your dashboard…" });
+                router.push(dashboardPaths.customer);
                 return;
             }
 
@@ -52,10 +50,10 @@ export default function RegisterForm() {
                 setErrors({ ...noErrors, email: "Already in use. Login instead." });
                 form.querySelector<HTMLInputElement>("#email")?.focus();
             }
-            else setProblem(error.message || "We couldn't register you. Please try again.");
+            else toast.error("We couldn’t register you", { description: error.message || "Please try again." });
         }
         catch {
-            setProblem("We couldn't reach the server. Check your connection and try again.");
+            toast.error("We couldn’t register you", { description: "Check your connection and try again." });
         }
         setLoading(false);
     };
@@ -72,10 +70,6 @@ export default function RegisterForm() {
                 <FormField label="Email" name="email" type="email" autoComplete="email" placeholder="sara@example.com" error={errors.email} />
                 <FormField label="Phone number" name="phone" type="tel" autoComplete="tel" placeholder="+00 000 000 000" error={errors.phone} />
                 <FormField label={`Password (at least ${minPasswordLength} characters)`} name="password" type="password" autoComplete="new-password" error={errors.password} />
-
-                {/* next to the button, so it's on screen when it appears */}
-                {problem && <Notice isProblem>{problem}</Notice>}
-                {isRegistered && <Notice>You’re registered. Taking you to your dashboard…</Notice>}
 
                 <Button type="submit" disabled={loading} className="w-full">
                     {loading && <LoaderCircle className="animate-spin" />}

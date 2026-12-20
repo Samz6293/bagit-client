@@ -1,44 +1,34 @@
 "use client"
 
-import { useTheme } from "next-themes"
 import { Toaster as Sonner, type ToasterProps } from "sonner"
-import { CircleCheckIcon, InfoIcon, TriangleAlertIcon, OctagonXIcon, Loader2Icon } from "lucide-react"
+import { CheckIcon, XIcon } from "lucide-react"
 
+// Bagit: unstyled drops Sonner's own look, so the colours come from our tokens and follow the theme
 const Toaster = ({ ...props }: ToasterProps) => {
-  const { theme = "system" } = useTheme()
-
   return (
     <Sonner
-      theme={theme as ToasterProps["theme"]}
-      className="toaster group"
+      position="bottom-center"
+      offset={32}
+      mobileOffset={20}
+      closeButton
       icons={{
-        success: (
-          <CircleCheckIcon className="size-4" />
-        ),
-        info: (
-          <InfoIcon className="size-4" />
-        ),
-        warning: (
-          <TriangleAlertIcon className="size-4" />
-        ),
-        error: (
-          <OctagonXIcon className="size-4" />
-        ),
-        loading: (
-          <Loader2Icon className="size-4 animate-spin" />
-        ),
+        success: <CheckIcon className="size-5" strokeWidth={3.5} />,
+        error: <span className="text-2xl leading-none font-extrabold">!</span>,
+        close: <XIcon className="size-5" strokeWidth={3} />,
       }}
-      style={
-        {
-          "--normal-bg": "var(--popover)",
-          "--normal-text": "var(--popover-foreground)",
-          "--normal-border": "var(--border)",
-          "--border-radius": "var(--radius)",
-        } as React.CSSProperties
-      }
+      style={{ "--width": "400px" } as React.CSSProperties}
       toastOptions={{
+        unstyled: true,
         classNames: {
-          toast: "cn-toast",
+          toast: "flex w-full items-center gap-3.5 rounded-2xl py-4 pr-4.5 pl-4 font-sans",
+          content: "flex flex-1 flex-col gap-0.5",
+          title: "text-lg leading-6 font-bold",
+          description: "text-base leading-5.75 font-medium",
+          icon: "flex size-9 shrink-0 items-center justify-center rounded-full",
+          // Sonner puts the close button first; order-last moves it to the right
+          closeButton: "order-last shrink-0 cursor-pointer hover:opacity-70",
+          success: "bg-success text-success-foreground [&_[data-icon]]:bg-success-foreground [&_[data-icon]]:text-success",
+          error: "bg-destructive-soft text-destructive [&_[data-icon]]:bg-destructive [&_[data-icon]]:text-destructive-soft",
         },
       }}
       {...props}

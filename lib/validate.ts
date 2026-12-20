@@ -25,3 +25,7 @@ export function phoneError(phone: string) {
 export function passwordError(password: string) {
     return password.length < minPasswordLength ? `Use at least ${minPasswordLength} characters.` : "";
 }
+
+export function loginPasswordError(password: string) {
+    return password ? "" : "Enter your password.";
+}
