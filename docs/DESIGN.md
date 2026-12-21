@@ -454,6 +454,64 @@ Uses: Dashboard parts, Toast
 - Title "Edit Omar Aziz". Full name, Email (can’t be changed) · Phone number, Photo (optional). No password. "Save Changes" (main button).
 - Not drawn: when there already is a photo, show it with "Change Photo" instead of "Add a photo".
 
+### Admin list pages (Areas, Categories, Operators, Centers, Requests)
+
+Status: new (22 Dec 2026). Read from "Admin / Areas"; the other Admin lists use the same parts.
+Uses: Dashboard parts, main and second button, Toast
+
+**Page head with button:** the Page head, with the main button on the right, centred on it, 20 gap. When there isn't room, the button wraps below the words (16 gap), as wide as its text.
+
+**List card** · `bg-background`, 1.5px `border`, radius 24, padding 24 on top and sides, 8 at the bottom
+- **Filters:** labels "Search", "Status", "Sort by". Same field as the Dashboard field, but the text starts 18 from the edge. Gap 12. 24 below them.
+  - md and xl: one row, three equal columns.
+  - mobile: Search full width, then Status and Sort by side by side.
+- **Row:** 1px `border` line on top, padding 16 top and bottom, gap 14.
+  - First column: name 18/24 bold `foreground`, then two lines 17/23 weight 500 `muted-foreground`, 3 apart.
+  - Second column: two lines 17/23 weight 500, the first `foreground`, the second `muted-foreground`, 3 apart.
+  - Then the tag, right-aligned, then "Edit": 16/24 bold, underlined, `foreground`.
+  - md and xl: everything in one row, the first column takes the free space.
+  - mobile: the first column full width, then the second column with the tag on its right, then Edit below, all 10 apart.
+- **Count line:** 1px `border` line on top, padding 16 top, 12 bottom. "1 to 5 of 5" 17/24 weight 500 `muted-foreground`. The design has page buttons, hidden while everything fits on one page; not built until a list needs them.
+
+**Tags in lists:** height 33, side padding 14, 16 bold, fully round.
+- Active: `success` with `success-foreground`. Inactive: `secondary` with `secondary-foreground`.
+
+**Nothing found** (filters match nothing) · centred, padding 40 top and bottom, 14 between items
+- "Nothing matches that", League Spartan 32/34 bold. A line 19/28 weight 500 `muted-foreground`. "Clear Filters" (second button).
+
+**Loading:** skeletons in `card`: the page head, then the list card with a filter bar and six rows (two lines on the left, a tag on the right).
+
+### Areas (Admin)
+
+Status: new (22 Dec 2026)
+Route: `/admin/areas`
+Uses: Admin list pages, Popup, Dashboard field, Toast
+
+**Page head:** "Areas", then "Where we collect. Customers can only pick active areas." Button: "Add Area".
+
+**Filters:** Search by name. Status: All, Active, Inactive. Sort by: Name (A to Z), Most requests.
+
+**Row:** name · city · short description | "318 requests" · "2,590 kg" (an unused area says "Never used" · "0 kg") | Active or Inactive tag | Edit.
+
+**Add or edit popup** (Popup from Dashboard parts)
+- Fields, the same in all three: Area name, City or district · Short description, full width · Status, full width.
+- Short description is a text box: height 104, padding 15 by 18, text 18/26 weight 600. Status is a select: Active, Inactive.
+- **Add:** title "Add an area". One button: "Add Area" (main).
+- **Edit, never used:** title "Edit Harbor" with the area's name. "Save Changes" (main) and "Delete Area" (stop).
+- **Edit, in use:** title "Edit North Side". Between the fields and the button, a note 17/25 weight 500 `muted-foreground`: "318 requests use this area, so it can’t be deleted. Set it to Inactive to stop new ones." (the area's own request count). One button: "Save Changes" (main), no Delete Area.
+
+**Delete popup** · the Popup, 18 between items
+- Title "Delete Harbor?". Text 19/28 weight 500 `muted-foreground`: "Nobody has used this area yet, so it’s safe to delete. You can’t undo this."
+- "Delete Area" (stop button) and "Keep It" (second button).
+
+**Toasts**
+All Done toasts, no Undo.
+- Added as Active: "Harbor is added / Customers can pick it now."
+- Added as Inactive: "Harbor is added / It stays hidden until you turn it on."
+- Saved: "Harbor is updated / Your changes are saved."
+- Deleted: "Harbor is deleted / Customers can’t pick it any more."
+- Not saved: "That didn’t save / Your changes are still here." with "Try Again" (the Everyone toast).
+
 ## 6. Adding a page
 
 New sections come from the design chat, which reads FigCraft directly. Paste them into section 5 in this shape:
