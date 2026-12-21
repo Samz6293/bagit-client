@@ -220,6 +220,21 @@
   @apply font-heading font-extrabold text-[52px] leading-13 tracking-display;
 }
 
+/* label of a dashboard field: 17/22 */
+@utility dashboard-label {
+  @apply text-[17px] leading-5.5;
+}
+
+/* first letter in the profile's photo circle: 42 */
+@utility profile-initial {
+  @apply text-[42px] leading-none;
+}
+
+/* the 1.5px line around dashboard cards and popups */
+@utility border-line {
+  border-width: 1.5px;
+}
+
 /* one row in the dashboard sidebar: 46 high, fully round */
 @utility sidebar-link {
   @apply flex items-center shrink-0 h-11.5 px-4.5 rounded-full text-lg;

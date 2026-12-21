@@ -57,7 +57,7 @@ export default function MobileMenu({ className }: { className?: string }) {
                         <Logo onClick={handleClose} />
                         <div className="navbar-gap flex items-center">
                             <ThemeToggle />
-                            {session && <UserAvatar name={session.user.name} />}
+                            {session && <UserAvatar name={session.user.name} image={session.user.image} />}
                             <SheetClose aria-label="Close menu" className="cursor-pointer
                                 hover:opacity-70">
                                 <X size={40} strokeWidth={3} absoluteStrokeWidth className="-m-2.5" />

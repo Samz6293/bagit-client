@@ -1,0 +1,25 @@
+import { Input } from "@/components/ui/input";
+
+// the dashboard's smaller field: label + input + one line for an error or a note
+// isLocked shows a value that can't be changed (the email): tinted, and readOnly so it can still be selected and copied
+// note is quiet help text in the message line; an error takes its place
+export default function DashboardField({ label, name, type = "text", autoComplete, defaultValue, error, note, isLocked = false, className }: { label: string, name: string, type?: string, autoComplete?: string, defaultValue?: string, error?: string, note?: string, isLocked?: boolean, className?: string }) {
+    return (
+        <div className={className}>
+            {/* a plain label: shadcn's Label sets text-lg, which wins over our smaller dashboard-label */}
+            <label htmlFor={name} className="dashboard-label block font-bold">{label}</label>
+
+            {/* aria-invalid turns the border red; aria-describedby links the message to the field */}
+            <Input id={name} name={name} type={type} autoComplete={autoComplete} defaultValue={defaultValue} readOnly={isLocked}
+                aria-invalid={!!error} aria-describedby={`${name}-message`}
+                className={`h-14 mt-2 px-4.5 text-lg leading-6
+                    ${isLocked && "bg-card"}`} />
+
+            {/* always here, even when empty: min-h-5.5 is one line, so the form doesn't move when a message appears */}
+            <p id={`${name}-message`} className={`min-h-5.5 mt-2
+                ${error ? "text-destructive leading-5.5 font-semibold" : "card-text text-muted-foreground"}`}>
+                {error || note}
+            </p>
+        </div>
+    )
+}

@@ -405,7 +405,7 @@ Status: new (20 Dec 2026). Used by the profile pages and the operator popups bel
 
 ### Profile (Customer, Operator, Admin)
 
-Status: new for Operator and Admin, changed for Customer (20 Dec 2026)
+Status: built (22 Dec 2026). Change Photo uploads to imgbb at once and saves without Save Changes, with the Busy toast while it uploads
 Routes: `/dashboard/profile`, `/operator/profile`, `/admin/profile`
 Uses: Dashboard parts, main and second button, Toast
 

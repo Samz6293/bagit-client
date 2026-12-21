@@ -7,7 +7,7 @@ import UserAvatar from "@/components/shared/UserAvatar";
 import { logout } from "@/lib/api/auth";
 
 // logged in: the circle (plus name and arrow at xl) opens Profile and Logout
-export default function ProfileMenu({ name, profileHref }: { name: string, profileHref: string }) {
+export default function ProfileMenu({ name, image, profileHref }: { name: string, image?: string | null, profileHref: string }) {
     const router = useRouter();
     const firstName = name.split(" ")[0];
 
@@ -20,7 +20,7 @@ export default function ProfileMenu({ name, profileHref }: { name: string, profi
         <DropdownMenu modal={false}>
             <DropdownMenuTrigger aria-label={`${firstName}, open profile menu`} className="flex items-center gap-2.5 text-lg font-bold cursor-pointer
                 hover:opacity-70">
-                <UserAvatar name={name} />
+                <UserAvatar name={name} image={image} />
                 <span className="hidden max-w-32 truncate
                     xl:block">
                     {firstName}

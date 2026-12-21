@@ -9,7 +9,7 @@ import { profilePaths } from "@/lib/roles";
 export default function AuthButtons() {
     const { data: session, isPending } = authClient.useSession();
 
-    if (session) return <ProfileMenu name={session.user.name} profileHref={profilePaths[session.user.role ?? "customer"]} />;
+    if (session) return <ProfileMenu name={session.user.name} image={session.user.image} profileHref={profilePaths[session.user.role ?? "customer"]} />;
 
     return (
         // invisible until we know who this is: a logged-in user never sees Login flash, and the space is kept

@@ -1,11 +1,14 @@
 import { betterAuth } from "better-auth";
-import { APIError, createAuthMiddleware } from "better-auth/api";
+import { APIError, createAuthMiddleware, getSessionFromCtx } from "better-auth/api";
 import { jwt } from "better-auth/plugins";
 import { mongodbAdapter } from "@better-auth/mongo-adapter";
 import { MongoClient } from "mongodb";
-import { minPasswordLength, nameError, phoneError } from "@/lib/validate";
+import { minPasswordLength, nameError, optionalPhoneError, phoneError } from "@/lib/validate";
 
 if (!process.env.MONGODB_URI) throw new Error("MONGODB_URI is missing from .env.local");
+
+// where imgbb keeps uploaded photos: "https://i.ibb.co/abc123/sara.jpg"
+const imgbbAddress = "https://i.ibb.co/";
 
 const mongoClient = new MongoClient(process.env.MONGODB_URI);
 const db = mongoClient.db("bagit");
@@ -39,17 +42,39 @@ export const auth = betterAuth({
                 type: "string",
                 required: false,
             },
+            // only the customer's profile asks for it; empty until they add it
+            address: {
+                type: "string",
+                required: false,
+            },
         },
     },
 
     hooks: {
-        // runs before every auth request; only the register form needs these checks
+        // runs before every auth request; only Register and the profile's Save Changes need these checks
         before: createAuthMiddleware(async (ctx) => {
-            if (ctx.path !== "/sign-up/email") return;
-
             // the same checks the register form does, because the form can be skipped
-            const message = nameError(String(ctx.body?.name ?? "")) || phoneError(String(ctx.body?.phone ?? ""));
-            if (message) throw new APIError("BAD_REQUEST", { message });
+            if (ctx.path === "/sign-up/email") {
+                const message = nameError(String(ctx.body?.name ?? "")) || phoneError(String(ctx.body?.phone ?? ""));
+                if (message) throw new APIError("BAD_REQUEST", { message });
+            }
+
+            // the profile form's checks; an operator must keep a phone number, because customers call them
+            if (ctx.path === "/update-user") {
+                const session = await getSessionFromCtx(ctx);
+                const checkPhone = session?.user.role === "operator" ? phoneError : optionalPhoneError;
+
+                const name = ctx.body?.name;
+                const phone = ctx.body?.phone;
+                const message = (name !== undefined ? nameError(String(name)) : "") || (phone !== undefined ? checkPhone(String(phone)) : "");
+                if (message) throw new APIError("BAD_REQUEST", { message });
+
+                // a photo must come from our upload, which puts it on imgbb; next.config.ts only allows images from there
+                const image = ctx.body?.image;
+                if (image !== undefined && !String(image).startsWith(imgbbAddress)) {
+                    throw new APIError("BAD_REQUEST", { message: "Upload your photo with Change Photo." });
+                }
+            }
         }),
     },
 
