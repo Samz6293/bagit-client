@@ -1,7 +1,7 @@
 import { toast } from "sonner";
 import { authHeader } from "@/lib/api/auth";
 import { photoError } from "@/lib/validate";
-import { RequestInput } from "@/types/request";
+import { RequestInput, RequestListItem } from "@/types/request";
 
 const baseurl = process.env.NEXT_PUBLIC_SERVER_URL;
 
@@ -60,6 +60,19 @@ export async function uploadWastePhoto(photo: File): Promise<string | null> {
     }
     catch {
         toast.error("That photo didn’t upload", { id: toastId, description: "Check your connection and try again." });
+        return null;
+    }
+}
+
+// the logged-in customer's own requests, newest first, for My Requests; runs in the browser, because the token comes from the login there
+// null: the server didn't answer, or said no
+export async function getMyRequests(): Promise<RequestListItem[] | null> {
+    try {
+        const res = await fetch(`${baseurl}/requests/mine`, { headers: await authHeader() });
+        if (!res.ok) return null;
+        return await res.json();
+    }
+    catch {
         return null;
     }
 }

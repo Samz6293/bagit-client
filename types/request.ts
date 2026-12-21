@@ -24,3 +24,13 @@ export interface RequestInput {
     timeSlot: string        // "10 am to 12 pm"
     instructions: string
 }
+
+// one request in My Requests: only the fields GET /requests/mine sends
+export interface RequestListItem {
+    _id: string
+    requestNumber: string   // "BG-1042"
+    items: { name: string, estimatedWeight: number }[]
+    totalWeight?: number    // the kg the Operator weighed; missing until collection
+    status: RequestStatus
+    createdAt: string       // the date it was sent, as text: JSON has no dates
+}
