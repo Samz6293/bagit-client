@@ -172,16 +172,16 @@ Not used on Login and Register: those use toasts (20 Dec 2026).
 - Columns: Pages (Home, About Us, Services, Categories), We take (the active categories), Follow (Facebook, Instagram, X, YouTube), Contact (hello@bagit.example, +00 000 000 000).
 
 ### Tags
-Fully round, bold text.
+Fully round, bold text. In dashboards: height 33, side padding 14, 16 bold. Labels and colours live in `lib/status.ts`.
 
 | Status | Background | Text |
 |---|---|---|
-| Requested | `sun` | `sun-foreground` |
-| Scheduled | `secondary` | `secondary-foreground` |
-| Completed | `success` | `success-foreground` |
-| Cancelled | `destructive-soft` | `destructive` |
+| Requested, Awaiting payment | `sun` | `sun-foreground` |
+| Approved, Scheduled, Collected | `secondary` | `secondary-foreground` |
+| Paid, Completed | `success` | `success-foreground` |
+| Rejected, Cancelled | `destructive-soft` | `destructive` |
 
-Not decided yet: Approved, Collected, Awaiting payment, Paid, Rejected, and the tag size inside dashboards. Ask.
+Read from the Parts page, "Dashboard parts" (22 Dec 2026).
 
 ### Illustrations (`docs/svg/`)
 - `#0F4A37` → `fill-primary`. `#FFC93C` → `fill-hero` or `stroke-hero`. Chat bubble → `fill-primary-foreground`.

@@ -1,0 +1,15 @@
+import { RequestStatus } from "@/types/request";
+
+// the only place request statuses are written: their label and tag colours
+// the order is the order a request moves in, so the Status filter lists them the same way
+export const requestStatuses: { value: RequestStatus, label: string, tag: string }[] = [
+    { value: "REQUESTED", label: "Requested", tag: "bg-sun text-sun-foreground" },
+    { value: "APPROVED", label: "Approved", tag: "bg-secondary text-secondary-foreground" },
+    { value: "SCHEDULED", label: "Scheduled", tag: "bg-secondary text-secondary-foreground" },
+    { value: "COLLECTED", label: "Collected", tag: "bg-secondary text-secondary-foreground" },
+    { value: "AWAITING_PAYMENT", label: "Awaiting payment", tag: "bg-sun text-sun-foreground" },
+    { value: "PAID", label: "Paid", tag: "bg-success text-success-foreground" },
+    { value: "COMPLETED", label: "Completed", tag: "bg-success text-success-foreground" },
+    { value: "REJECTED", label: "Rejected", tag: "bg-destructive-soft text-destructive" },
+    { value: "CANCELLED", label: "Cancelled", tag: "bg-destructive-soft text-destructive" },
+];

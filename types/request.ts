@@ -1,3 +1,6 @@
+// every step a request can be at; labels and colours are in lib/status.ts
+export type RequestStatus = "REQUESTED" | "APPROVED" | "SCHEDULED" | "COLLECTED" | "AWAITING_PAYMENT" | "PAID" | "COMPLETED" | "REJECTED" | "CANCELLED"
+
 // one kind of waste while the customer fills in Request Pickup; the form keeps one per picked category
 // weight is text, the way the input holds it, until the form is sent
 export interface PickupLine {

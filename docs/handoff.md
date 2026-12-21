@@ -95,7 +95,7 @@ REQUESTED → APPROVED → SCHEDULED → COLLECTED → AWAITING_PAYMENT → PAID
 - Payment counts only after the server verifies it with the gateway, never from the success page.
 - Registering always creates a Customer. Only the Admin creates Operators.
 
-Tag colours are in `docs/DESIGN.md`, section 4 (Tags). The statuses without a colour there are still open; ask before choosing.
+Tag colours are in `docs/DESIGN.md`, section 4 (Tags), and in code only in `lib/status.ts`.
 
 ## 6. Decisions
 
@@ -123,8 +123,10 @@ Made:
 - **Pickup days and times:** tomorrow and the 13 days after it; five slots, 8 am to 6 pm, two hours each. The slots are written twice, in `lib/pickup.ts` and the server's `models/request.js`, so change both. The server allows one extra day at each end, because it runs on UTC and Bangladesh is 6 hours ahead (22 Dec 2026).
 - **Testing:** in the browser, as test users that look real, made through Register; their emails and the one test password are in `.env.test-accounts`, which git ignores. Test with `npm run build`, then `npx next start`, not `next dev`, which is too slow on this machine (22 Dec 2026).
 
+- **Status tags:** all nine colours come from the FigCraft Parts page (22 Dec 2026).
+
 Open. Ask dh1 when you reach them:
-- Colours for the remaining status tags.
+- Nothing yet.
 
 ## 7. Design updates
 

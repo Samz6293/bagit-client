@@ -51,6 +51,7 @@
   /* Bagit extras */
   --color-hero: var(--hero);
   --color-sun: var(--sun);
+  --color-sun-foreground: var(--sun-foreground);
   --color-band: var(--band);
   --color-band-foreground: var(--band-foreground);
   --color-band-muted: var(--band-muted);
@@ -92,6 +93,7 @@
   --ring: #0F4A37;
   --hero: #FFC93C;
   --sun: #FFC93C;
+  --sun-foreground: #0F4A37;
   --band: #0F4A37;
   --band-foreground: #FFFFFF;
   --band-muted: #CFEBD8;
@@ -137,6 +139,7 @@
   --ring: #FFC93C;
   --hero: #143A2D;
   --sun: #FFC93C;
+  --sun-foreground: #143A2D;
   --band: #1C4B3A;
   --band-foreground: #F2F7F1;
   --band-muted: #A9C4B6;
