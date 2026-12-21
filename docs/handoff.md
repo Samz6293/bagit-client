@@ -18,17 +18,17 @@ Section 3 of this file replaces the folder layout in the skill. Everything else 
 
 If `docs/requirements.md` is missing, ask for it. Don't guess requirements.
 
-## 2. Where things stand (20 Dec 2026)
+## 2. Where things stand (22 Dec 2026)
 
 | Part | State |
 |---|---|
 | Brand | Approved |
 | Public pages, auth pages, error pages, legal pages, AI chat | Designed: desktop, tablet, mobile, light and dark |
-| Three dashboards | Designed in FigCraft, page "Dashboards". In `docs/DESIGN.md` so far: shared dashboard parts, the Profile pages and the operator popups |
+| Three dashboards | Designed in FigCraft, page "Dashboards". In `docs/DESIGN.md` so far: shared dashboard parts, the Profile pages, the operator popups, the Admin list parts and Areas |
 | Frontend folder structure | Approved |
 | Server folder structure | Approved |
-| Client code | Theme, Navbar, Footer and home page built. Home reads categories from the server. Categories and Services pages built. About, Privacy and Terms built. Auth done and merged: Register, Login, JWT, roles, `proxy.ts`, 401 and 403 pages. On `feature/dashboard-layout`: sidebar, top bar and the three overview pages with only a heading |
-| Server code | Base, `GET /categories` (active only) and the seed script work on dh1's MongoDB. `verifyToken` and `verifyRole` built, no route uses them yet |
+| Client code | Theme, Navbar, Footer and home page built. Home reads categories from the server. Categories and Services pages built. About, Privacy and Terms built. Auth done and merged: Register, Login, JWT, roles, `proxy.ts`, 401 and 403 pages. Dashboard layout (sidebar, top bar, three overviews with only a heading), Profile pages for all three roles and the 404 page merged. On `feature/admin-areas`: `/admin/areas` with its list, add, edit and delete popups, and the shared Admin list parts (`ActiveTag`, `ListMessage`, `ListSkeleton`, `DashboardSelect`, `Popup`) |
+| Server code | Base, `GET /categories` (active only) and the seed script work on dh1's MongoDB. On `feature/admin-areas`: `/areas` routes (active list for everyone; list, add, edit, delete for the Admin), the first to use `verifyToken` and `verifyRole` |
 
 Build order: theme setup → Navbar → Footer → home sections → other public pages → auth → dashboards → polish → README.
 
@@ -114,6 +114,9 @@ Made:
 - **Operators:** only the Admin creates them, with the "Add an operator" form, which always asks for a phone number. No way for a customer to apply or be turned into one (20 Dec 2026).
 - **Profile pages:** every role has its own: `/dashboard/profile`, `/operator/profile`, `/admin/profile`. No change password, the brief doesn't ask for it (20 Dec 2026).
 - **Toasts:** added with each feature, not at the end (20 Dec 2026).
+- **Requests store `areaId` and `totalWeight`:** `areaId` is the area's `_id` as a string, `totalWeight` the kg the Operator weighed. The Admin's area counts and the delete check read them, so Request Pickup and weighing must save them under these names (22 Dec 2026).
+- **Area names are unique,** ignoring capitals; the server refuses a second "Harbor" (22 Dec 2026).
+- **Admin lists load in the browser** with `authHeader()`, and filter and sort there; after a save or delete they load again from the server (22 Dec 2026).
 
 Open. Ask dh1 when you reach them:
 - Colours for the remaining status tags.
