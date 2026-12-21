@@ -279,6 +279,11 @@
   @apply text-[32px] leading-8.5;
 }
 
+/* popup title: 34/36 */
+@utility popup-title {
+  @apply font-heading font-bold text-[34px] leading-9 tracking-heading;
+}
+
 /* text under it, and in popups: 19/28 */
 @utility list-message-text {
   @apply text-[19px] leading-7;

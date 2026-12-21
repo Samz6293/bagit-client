@@ -122,7 +122,8 @@ function DialogTitle({ className, ...props }: DialogPrimitive.Title.Props) {
     <DialogPrimitive.Title
       data-slot="dialog-title"
       className={cn(
-        "font-heading text-base leading-none font-medium",
+        // Bagit: no size or weight here; each title sets its own (Category details, the dashboard Popup)
+        "font-heading",
         className
       )}
       {...props}

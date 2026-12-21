@@ -1,19 +1,27 @@
 import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
 
 // the dashboard's smaller field: label + input + one line for an error or a note
 // isLocked shows a value that can't be changed (the email): tinted, and readOnly so it can still be selected and copied
+// isLong makes it a text box for a few lines (an area's short description)
 // note is quiet help text in the message line; an error takes its place
-export default function DashboardField({ label, name, type = "text", autoComplete, defaultValue, error, note, isLocked = false, className }: { label: string, name: string, type?: string, autoComplete?: string, defaultValue?: string, error?: string, note?: string, isLocked?: boolean, className?: string }) {
+export default function DashboardField({ label, name, type = "text", autoComplete, defaultValue, error, note, isLocked = false, isLong = false, className }: { label: string, name: string, type?: string, autoComplete?: string, defaultValue?: string, error?: string, note?: string, isLocked?: boolean, isLong?: boolean, className?: string }) {
     return (
         <div className={className}>
             {/* a plain label: shadcn's Label sets text-lg, which wins over our smaller dashboard-label */}
             <label htmlFor={name} className="dashboard-label block font-bold">{label}</label>
 
             {/* aria-invalid turns the border red; aria-describedby links the message to the field */}
-            <Input id={name} name={name} type={type} autoComplete={autoComplete} defaultValue={defaultValue} readOnly={isLocked}
-                aria-invalid={!!error} aria-describedby={`${name}-message`}
-                className={`h-14 mt-2 px-4.5 text-lg leading-6
-                    ${isLocked && "bg-card"}`} />
+            {isLong ?
+                <Textarea id={name} name={name} defaultValue={defaultValue}
+                    aria-invalid={!!error} aria-describedby={`${name}-message`}
+                    className="h-26 mt-2 px-4.5 py-3.5 text-lg leading-6.5" />
+                :
+                <Input id={name} name={name} type={type} autoComplete={autoComplete} defaultValue={defaultValue} readOnly={isLocked}
+                    aria-invalid={!!error} aria-describedby={`${name}-message`}
+                    className={`h-14 mt-2 px-4.5 text-lg leading-6
+                        ${isLocked && "bg-card"}`} />
+            }
 
             {/* always here, even when empty: min-h-5.5 is one line, so the form doesn't move when a message appears */}
             <p id={`${name}-message`} className={`min-h-5.5 mt-2

@@ -4,7 +4,7 @@ import { AreaWithCounts } from "@/types/area";
 // one area in the Admin's list
 // mobile: name block, then counts with the tag on their right, then Edit
 // md and up: one row, and the middle wrapper gets md:contents, so counts and tag become columns of the row itself
-export default function AreaRow({ area }: { area: AreaWithCounts }) {
+export default function AreaRow({ area, onEdit }: { area: AreaWithCounts, onEdit: () => void }) {
     return (
         <li className="flex flex-col gap-2.5 border-t py-4
             md:flex-row md:items-center md:gap-3.5">
@@ -33,8 +33,7 @@ export default function AreaRow({ area }: { area: AreaWithCounts }) {
                 </div>
             </div>
 
-            {/* TODO: open the edit popup */}
-            <button type="button" className="self-start text-base leading-6 font-bold underline cursor-pointer
+            <button type="button" onClick={onEdit} className="self-start text-base leading-6 font-bold underline cursor-pointer
                 md:self-center md:w-12 md:shrink-0 md:text-right xl:w-24">
                 Edit
             </button>

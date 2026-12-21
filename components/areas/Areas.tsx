@@ -2,7 +2,9 @@
 import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import AreaPopup from "@/components/areas/AreaPopup";
 import AreaRow from "@/components/areas/AreaRow";
+import DeleteAreaPopup from "@/components/areas/DeleteAreaPopup";
 import DashboardSelect from "@/components/dashboard/DashboardSelect";
 import ListMessage from "@/components/dashboard/ListMessage";
 import ListSkeleton from "@/components/dashboard/ListSkeleton";
@@ -22,13 +24,20 @@ const sortOptions = [
 ];
 
 // the whole /admin/areas page: it loads in the browser, because the server needs the Admin's token
-// the popups (next) will change this list, so the list lives here as state
+// the popups change this list, so the list lives here as state
 export default function Areas() {
     // undefined: still loading, null: didn't load
     const [areas, setAreas] = useState<AreaWithCounts[] | null>();
     const [search, setSearch] = useState("");
     const [status, setStatus] = useState("all");
     const [sort, setSort] = useState("name");
+
+    // the area the popups are about (null: adding a new one); it stays set while a popup closes, so the title doesn't change mid-fade
+    const [popupArea, setPopupArea] = useState<AreaWithCounts | null>(null);
+    const [isFormOpen, setIsFormOpen] = useState(false);
+    const [isDeleteOpen, setIsDeleteOpen] = useState(false);
+    // a new key on every open gives the form a fresh start: no old errors, status from this area
+    const [formKey, setFormKey] = useState(0);
 
     // load once when the page opens; setAreas runs in .then, after the answer comes, not during the effect itself
     useEffect(() => {
@@ -38,6 +47,25 @@ export default function Areas() {
     const handleTryAgain = async () => {
         setAreas(undefined);
         setAreas(await getAllAreas());
+    };
+
+    const handleOpenForm = (area: AreaWithCounts | null) => {
+        setPopupArea(area);
+        setFormKey((key) => key + 1);
+        setIsFormOpen(true);
+    };
+
+    // after a save or a delete: close the popups and load the list again, so the counts and order are the server's
+    const handleChanged = async () => {
+        setIsFormOpen(false);
+        setIsDeleteOpen(false);
+        setAreas(await getAllAreas());
+    };
+
+    // Delete Area in the edit popup swaps it for "Delete Harbor?"
+    const handleDeleteClick = () => {
+        setIsFormOpen(false);
+        setIsDeleteOpen(true);
     };
 
     const handleClearFilters = () => {
@@ -56,9 +84,8 @@ export default function Areas() {
 
     return (
         <>
-            {/* TODO: open the add popup */}
             <PageHead heading="Areas" intro="Where we collect. Customers can only pick active areas."
-                action={<Button>Add Area</Button>} />
+                action={<Button onClick={() => handleOpenForm(null)}>Add Area</Button>} />
 
             {areas === undefined ?
                 <ListSkeleton />
@@ -96,7 +123,7 @@ export default function Areas() {
                                 :
                                 <>
                                     <ul>
-                                        {shown.map((area) => <AreaRow key={area._id} area={area} />)}
+                                        {shown.map((area) => <AreaRow key={area._id} area={area} onEdit={() => handleOpenForm(area)} />)}
                                     </ul>
                                     <p className="row-text border-t pt-4 pb-3 text-muted-foreground">
                                         1 to {shown.length} of {shown.length}
@@ -107,6 +134,10 @@ export default function Areas() {
                     }
                 </div>
             }
+
+            <AreaPopup key={formKey} open={isFormOpen} onOpenChange={setIsFormOpen} area={popupArea}
+                onSaved={handleChanged} onDelete={handleDeleteClick} />
+            <DeleteAreaPopup open={isDeleteOpen} onOpenChange={setIsDeleteOpen} area={popupArea} onDeleted={handleChanged} />
         </>
     )
 }
