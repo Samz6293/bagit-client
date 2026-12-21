@@ -269,6 +269,21 @@
   @apply text-[17px] leading-6.25;
 }
 
+/* the smaller lines in a dashboard list row: 17/23 */
+@utility row-text {
+  @apply text-[17px] leading-5.75;
+}
+
+/* heading of a list's "Nothing matches that" message: 32/34 */
+@utility list-message-title {
+  @apply text-[32px] leading-8.5;
+}
+
+/* text under it, and in popups: 19/28 */
+@utility list-message-text {
+  @apply text-[19px] leading-7;
+}
+
 /* hero intro, also used for text in Why recycling matters: 18/28, 20/31 at md, 22/33 at xl */
 @utility hero-intro {
   @apply text-lg leading-7
