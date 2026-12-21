@@ -553,6 +553,29 @@ Uses: Dashboard parts, main and second button, Toast
 
 **Can’t be used (not drawn):** the server down card ("We can’t take requests right now"), and the empty card when no category or no area is active.
 
+### My Requests (Customer)
+
+Status: built (22 Dec 2026)
+Route: `/dashboard/requests`
+Uses: Admin list pages, Tags, main button
+
+**Page head with button:** "My requests", then "Every pickup you’ve asked for." Button: "Request Pickup", to `/dashboard/request-pickup`.
+
+**Filters:** Search by request number. Status: All, then the nine statuses in the order a request moves. Sort by: Newest, Oldest (by the day it was sent).
+
+**Row:** request number · the kinds of waste, joined with commas | the day it was sent · weight ("6 kg": the weighed kg once collected, until then the guesses added up) | status tag | "View Details", to `/dashboard/requests/[id]`. Column widths from md: 110, 166, 96.
+
+**Count line with page buttons** · 6 rows a page; the buttons only show when there is more than one page
+- Row with the count on the left and the buttons on the right, 12 gap, wraps when there isn’t room.
+- Page: 40 circle, 17 bold; the open page `bg-primary text-primary-foreground`. "Next" 17 bold, underlined, padding 8 left and 4 right. 8 between them.
+- Not drawn: "Previous", Next’s style mirrored, on every page after the first.
+
+**No requests yet** · takes the list card’s place, and the page head has no button
+- `bg-card`, radius 24, padding 56 top and bottom, 24 sides, 16 between items, centred.
+- The dashed empty bag, 240 by 240. "No requests yet" League Spartan 36/38 bold (`empty-title`). "Ask for a pickup and it will show up here." 19/28 weight 500 `muted-foreground`. "Request Pickup" (main button).
+
+**Didn’t load (not drawn):** the list card with "We couldn’t load your requests / Check your connection and try again." and "Try Again".
+
 ## 6. Adding a page
 
 New sections come from the design chat, which reads FigCraft directly. Paste them into section 5 in this shape:

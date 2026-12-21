@@ -304,6 +304,11 @@
   @apply font-heading font-bold text-[34px] leading-9 tracking-heading;
 }
 
+/* heading of an empty list's card, "No requests yet": 36/38 */
+@utility empty-title {
+  @apply font-heading font-bold text-[36px] leading-9.5;
+}
+
 /* text under it, and in popups: 19/28 */
 @utility list-message-text {
   @apply text-[19px] leading-7;

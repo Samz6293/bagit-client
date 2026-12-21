@@ -9,6 +9,7 @@ import ListPages from "@/components/dashboard/ListPages";
 import ListSkeleton from "@/components/dashboard/ListSkeleton";
 import PageHead from "@/components/dashboard/PageHead";
 import MyRequestRow from "@/components/requests/MyRequestRow";
+import NoRequests from "@/components/requests/NoRequests";
 import { getMyRequests } from "@/lib/api/requests";
 import { requestStatuses } from "@/lib/status";
 import { RequestListItem } from "@/types/request";
@@ -79,24 +80,25 @@ export default function MyRequests() {
     const shown = sort === "oldest" ? filtered.toReversed() : filtered;
     // the six rows of this page: page 2 is rows 7 to 12, so slice from 6 up to (not including) 12
     const pageRows = shown.slice((page - 1) * pageSize, page * pageSize);
+    // loaded, and the customer hasn't asked for anything yet
+    const isEmpty = requests?.length === 0;
 
     return (
         <>
+            {/* with no requests yet the button moves into the empty card, as in the design */}
             <PageHead heading="My requests" intro="Every pickup you’ve asked for."
-                action={<Link href="/dashboard/request-pickup" className={buttonVariants()}>Request Pickup</Link>} />
+                action={!isEmpty && <Link href="/dashboard/request-pickup" className={buttonVariants()}>Request Pickup</Link>} />
 
-            {requests === undefined ?
-                <ListSkeleton />
-                :
+            {requests === undefined && <ListSkeleton />}
+
+            {isEmpty && <NoRequests />}
+
+            {/* the list card: the list, or the message when it didn't load */}
+            {requests !== undefined && !isEmpty &&
                 <div className="bg-background border-line pt-6 px-6 pb-2 rounded-card-sm">
                     {requests === null &&
                         <ListMessage heading="We couldn’t load your requests" text="Check your connection and try again."
                             button={{ label: "Try Again", onClick: handleTryAgain }} />
-                    }
-
-                    {/* TODO: the "No requests yet" card with the empty bag, in place of the list card */}
-                    {requests?.length === 0 &&
-                        <ListMessage heading="No requests yet" text="Ask for a pickup and it will show up here." />
                     }
 
                     {requests && requests.length > 0 &&
