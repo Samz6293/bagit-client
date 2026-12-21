@@ -5,7 +5,9 @@ import { Textarea } from "@/components/ui/textarea";
 // isLocked shows a value that can't be changed (the email): tinted, and readOnly so it can still be selected and copied
 // isLong makes it a text box for a few lines (an area's short description)
 // note is quiet help text in the message line; an error takes its place
-export default function DashboardField({ label, name, type = "text", autoComplete, defaultValue, error, note, isLocked = false, isLong = false, className }: { label: string, name: string, type?: string, autoComplete?: string, defaultValue?: string, error?: string, note?: string, isLocked?: boolean, isLong?: boolean, className?: string }) {
+// value + onChange: for a form that shows what's typed somewhere else as you type (Request Pickup's summary); leave them out to use defaultValue
+// inputMode "decimal" gives phones the number keyboard with a dot
+export default function DashboardField({ label, name, type = "text", autoComplete, inputMode, defaultValue, value, onChange, error, note, isLocked = false, isLong = false, className }: { label: string, name: string, type?: string, autoComplete?: string, inputMode?: "text" | "decimal", defaultValue?: string, value?: string, onChange?: (value: string) => void, error?: string, note?: string, isLocked?: boolean, isLong?: boolean, className?: string }) {
     return (
         <div className={className}>
             {/* a plain label: shadcn's Label sets text-lg, which wins over our smaller dashboard-label */}
@@ -13,11 +15,12 @@ export default function DashboardField({ label, name, type = "text", autoComplet
 
             {/* aria-invalid turns the border red; aria-describedby links the message to the field */}
             {isLong ?
-                <Textarea id={name} name={name} defaultValue={defaultValue}
+                <Textarea id={name} name={name} defaultValue={defaultValue} value={value} onChange={(e) => onChange?.(e.target.value)}
                     aria-invalid={!!error} aria-describedby={`${name}-message`}
                     className="h-26 mt-2 px-4.5 py-3.5 text-lg leading-6.5" />
                 :
-                <Input id={name} name={name} type={type} autoComplete={autoComplete} defaultValue={defaultValue} readOnly={isLocked}
+                <Input id={name} name={name} type={type} autoComplete={autoComplete} inputMode={inputMode} defaultValue={defaultValue} readOnly={isLocked}
+                    value={value} onChange={(e) => onChange?.(e.target.value)}
                     aria-invalid={!!error} aria-describedby={`${name}-message`}
                     className={`h-14 mt-2 px-4.5 text-lg leading-6
                         ${isLocked && "bg-card"}`} />

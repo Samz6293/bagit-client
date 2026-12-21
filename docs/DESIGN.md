@@ -512,6 +512,47 @@ All Done toasts, no Undo.
 - Deleted: "Harbor is deleted / Customers can’t pick it any more."
 - Not saved: "That didn’t save / Your changes are still here." with "Try Again" (the Everyone toast).
 
+### Request Pickup (Customer)
+
+Status: built (22 Dec 2026)
+Route: `/dashboard/request-pickup`
+Uses: Dashboard parts, main and second button, Toast
+
+**Page head:** "Request a pickup", then "Tell us what you have and when to come."
+
+**Columns:** the three steps, 20 apart; at xl the summary card sits on the right, 320 wide, 20 gap. Below xl it goes under the steps.
+
+**Step card** · `bg-background`, 1.5px `border`, radius 24, padding 24, 20 between items
+- Head: 38 circle `bg-primary`, number 18/22 bold `primary-foreground`, 14 gap, title League Spartan 28/30 bold -2% (`step-title`).
+
+**1. "What are you throwing away?"** · cards 10 apart: 2 columns on mobile, 4 from md
+- Card: radius 18, `bg-card`. Picture 136 high on `picture`, the category image 120 by 124. Name 18/24 bold, then "$0.50 per kg" 16/22 weight 500 `muted-foreground`, padding 12 top, 14 sides and bottom, 2 between.
+- Picked: a 3px `foreground` line around it, and a 28 tick circle in `foreground` with a `background` tick, 12 from the top and 10 from the right.
+
+**2. "About how much?"** · "A guess is fine. We weigh it when we collect it." 18/26 weight 500 `muted-foreground`
+- One row per picked kind: "Plastic, in kg" · Photo (optional) · Description (optional), 12 gap. Mobile from 375: weight and photo side by side, the description full width below; under 375 one column.
+- Nothing picked yet (not drawn): the line reads "Pick what you’re throwing away first, then guess how much of each."
+- The photo uploads to imgbb as soon as it is picked, with the Busy toast, then shows its file name.
+
+**3. "Where and when?"** · 2 columns from md, 12 gap
+- Pickup address (filled in from the profile) · Area · Pickup date · Time · "Anything we should know? (optional)", a text box 104 high, full width.
+- Area, date and time are selects with a placeholder until picked: "Choose your area", "Choose a day" (tomorrow and the 13 days after), "Choose a time" (8 am to 10 am, 10 am to 12 pm, 12 pm to 2 pm, 2 pm to 4 pm, 4 pm to 6 pm).
+
+**Summary card "Check your request"** · `bg-card`, radius 24, padding 24, 16 between items; at xl it stays in view while the steps scroll
+- Pickup address (with the area) and When: label 16/22 weight 500 `muted-foreground`, value 18/25 weight 600, 2 apart. "Not chosen yet" until filled in.
+- One line per picked kind, 1px `border` line on top, padding 12: name 18/24 bold, "4 kg at $0.50 per kg" 16/22 `muted-foreground`, price 18/24 bold on the right. A weight that isn't a number yet reads "How many kg?".
+- "Estimated price" 18/24 bold and the total League Spartan 38/40 bold (`summary-total`), under a 1px `foreground` line, 14 above.
+- "You only pay after we’ve weighed it, so the final price may change." 16/23 `muted-foreground`, then "Send Request" (main button) full width, off while a photo uploads.
+
+**Checks** (shown together on Send Request, the first wrong field gets the focus): "Pick at least one kind of waste." · "Guess the weight in kg." / "Write it as a number, like 4 or 2.5." / "For more than 500 kg, please call us." · "Enter the pickup address." · "Choose your area." · "Choose a day." · "Choose a time."
+
+**Sent popup "It’s in the bag"** · the Popup box without its title row, padding 36 top, 28 sides, 32 bottom, 18 between items, centred
+- The bag with a tick, 148 by 178, `primary` with a `primary-foreground` tick. Title League Spartan 44/46 extrabold -4% (`sent-title`). "Your request number is BG-1042. We’ll tell you as soon as it’s approved." 19/28 weight 500 `muted-foreground`.
+- "See My Request" (main) and "Go to Overview" (second), 12 apart. Closing it empties the form.
+- Not sent: toast "That didn’t send" with the server's reason, or "Your request is still here." with "Try Again".
+
+**Can’t be used (not drawn):** the server down card ("We can’t take requests right now"), and the empty card when no category or no area is active.
+
 ## 6. Adding a page
 
 New sections come from the design chat, which reads FigCraft directly. Paste them into section 5 in this shape:

@@ -1,8 +1,21 @@
 import { toast } from "sonner";
 import { authHeader } from "@/lib/api/auth";
-import { AreaInput, AreaWithCounts } from "@/types/area";
+import { Area, AreaInput, AreaWithCounts } from "@/types/area";
 
 const baseurl = process.env.NEXT_PUBLIC_SERVER_URL;
+
+// active areas only, for Request Pickup's Area select; anyone can ask, so no token
+// null: server down, empty list: no active areas
+export async function getActiveAreas(): Promise<Area[] | null> {
+    try {
+        const res = await fetch(`${baseurl}/areas`);
+        if (!res.ok) return null;
+        return await res.json();
+    }
+    catch {
+        return null;
+    }
+}
 
 // every area with its counts, for the Admin's list; runs in the browser, because the token comes from the login there
 // null: the server didn't answer, or said no

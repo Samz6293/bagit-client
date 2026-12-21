@@ -63,6 +63,8 @@
   --radius-card-sm: 1.5rem;     /* small card: 24 */
   --radius-card: 1.75rem;       /* card: 28 */
   --radius-panel: 2rem;         /* big panel: 32 */
+  --radius-pick: 1.125rem;      /* waste card in Request Pickup: 18 */
+  --breakpoint-xs: 23.4375rem;  /* 375: phones wide enough for two small fields side by side */
   --tracking-display: -0.04em;  /* hero, page headings, logo */
   --tracking-heading: -0.03em;  /* section headings */
   --tracking-title: -0.02em;    /* card titles */
@@ -277,6 +279,21 @@
 /* heading of a list's "Nothing matches that" message: 32/34 */
 @utility list-message-title {
   @apply text-[32px] leading-8.5;
+}
+
+/* numbered step title in Request Pickup, and its summary's heading: 28/30 */
+@utility step-title {
+  @apply font-heading font-bold text-[28px] leading-7.5 tracking-title;
+}
+
+/* estimated price in Request Pickup's summary: 38/40 */
+@utility summary-total {
+  @apply font-heading font-bold text-[38px] leading-10 tracking-heading;
+}
+
+/* "It’s in the bag" popup title: 44/46 */
+@utility sent-title {
+  @apply font-heading font-extrabold text-[44px] leading-11.5 tracking-display;
 }
 
 /* popup title: 34/36 */

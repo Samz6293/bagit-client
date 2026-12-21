@@ -1,4 +1,4 @@
-// checks for the Login, Register and Profile forms; lib/auth.ts repeats them on the server
+// checks for the Login, Register, Profile and Request Pickup forms; the server repeats them
 // each one returns the message to show, or "" when the value is fine
 
 export const minPasswordLength = 8;
@@ -41,4 +41,15 @@ export function passwordError(password: string) {
 
 export function loginPasswordError(password: string) {
     return password ? "" : "Enter your password.";
+}
+
+// Request Pickup: the guessed weight of one kind, as typed ("4", "2.5"); the server allows up to 500 kg
+const maxWeight = 500;
+
+export function weightError(weight: string) {
+    if (!weight.trim()) return "Guess the weight in kg.";
+    // Number("") is 0 and Number("4 kg") is NaN, so both fail here
+    const kg = Number(weight);
+    if (!(kg > 0)) return "Write it as a number, like 4 or 2.5.";
+    return kg > maxWeight ? `For more than ${maxWeight} kg, please call us.` : "";
 }

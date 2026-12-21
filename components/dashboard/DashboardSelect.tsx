@@ -6,18 +6,20 @@ export interface SelectOption {
     label: string
 }
 
-// the dashboard's select: same label and size as DashboardField, without the message line
-// used by the list filters and the popups' Status
-export default function DashboardSelect({ label, id, value, onValueChange, options, className }: { label: string, id: string, value: string, onValueChange: (value: string) => void, options: SelectOption[], className?: string }) {
+// the dashboard's select: same label and size as DashboardField
+// used by the list filters, the popups' Status and Request Pickup
+// value null shows the placeholder until something is picked ("Choose your area")
+// error: give it (even "") to add DashboardField's message line, so the select lines up with fields beside it
+export default function DashboardSelect({ label, id, value, onValueChange, options, placeholder, error, className }: { label: string, id: string, value: string | null, onValueChange: (value: string) => void, options: SelectOption[], placeholder?: string, error?: string, className?: string }) {
     return (
         <div className={className}>
             <label htmlFor={id} className="dashboard-label block font-bold">{label}</label>
 
             {/* items tells the closed select which label to show for the picked value
-                a select always has a value here, so "?? value" only keeps TypeScript happy about Base UI's null */}
-            <Select value={value} onValueChange={(picked) => onValueChange(picked ?? value)} items={options}>
-                <SelectTrigger id={id} size="dashboard" className="w-full mt-2">
-                    <SelectValue />
+                Base UI can send null (nothing picked); our selects can't be emptied again, so null is skipped */}
+            <Select value={value} onValueChange={(picked) => picked !== null && onValueChange(picked)} items={options}>
+                <SelectTrigger id={id} size="dashboard" aria-invalid={!!error} aria-describedby={error !== undefined ? `${id}-message` : undefined} className="w-full mt-2">
+                    <SelectValue placeholder={placeholder} />
                 </SelectTrigger>
                 <SelectContent>
                     {options.map((option) =>
@@ -25,6 +27,11 @@ export default function DashboardSelect({ label, id, value, onValueChange, optio
                     )}
                 </SelectContent>
             </Select>
+
+            {/* the same always-there message line as DashboardField */}
+            {error !== undefined &&
+                <p id={`${id}-message`} className="min-h-5.5 mt-2 text-destructive leading-5.5 font-semibold">{error}</p>
+            }
         </div>
     )
 }
