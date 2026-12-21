@@ -51,8 +51,11 @@ export const auth = betterAuth({
     },
 
     hooks: {
-        // runs before every auth request; only Register and the profile's Save Changes need these checks
+        // runs before every auth request, auth.api.getSession included; the form checks are only for Register and the profile's Save Changes
         before: createAuthMiddleware(async (ctx) => {
+            // if the first connection failed, the driver keeps the closed one forever; this makes a new one (does nothing when connected)
+            await mongoClient.connect();
+
             // the same checks the register form does, because the form can be skipped
             if (ctx.path === "/sign-up/email") {
                 const message = nameError(String(ctx.body?.name ?? "")) || phoneError(String(ctx.body?.phone ?? ""));
