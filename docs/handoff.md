@@ -24,11 +24,11 @@ If `docs/requirements.md` is missing, ask for it. Don't guess requirements.
 |---|---|
 | Brand | Approved |
 | Public pages, auth pages, error pages, legal pages, AI chat | Designed: desktop, tablet, mobile, light and dark |
-| Three dashboards | Designed in FigCraft, page "Dashboards". In `docs/DESIGN.md` so far: shared dashboard parts, the Profile pages, the operator popups, the Admin list parts and Areas |
+| Three dashboards | Designed in FigCraft, page "Dashboards". In `docs/DESIGN.md` so far: shared dashboard parts, the Profile pages, the operator popups, the Admin list parts, Areas and Request Pickup |
 | Frontend folder structure | Approved |
 | Server folder structure | Approved |
-| Client code | Theme, Navbar, Footer and home page built. Home reads categories from the server. Categories and Services pages built. About, Privacy and Terms built. Auth done and merged: Register, Login, JWT, roles, `proxy.ts`, 401 and 403 pages. Dashboard layout (sidebar, top bar, three overviews with only a heading), Profile pages for all three roles and the 404 page merged. On `feature/admin-areas`: `/admin/areas` with its list, add, edit and delete popups, and the shared Admin list parts (`ActiveTag`, `ListMessage`, `ListSkeleton`, `DashboardSelect`, `Popup`) |
-| Server code | Base, `GET /categories` (active only) and the seed script work on dh1's MongoDB. On `feature/admin-areas`: `/areas` routes (active list for everyone; list, add, edit, delete for the Admin), the first to use `verifyToken` and `verifyRole` |
+| Client code | Theme, Navbar, Footer and home page built. Home reads categories from the server. Categories and Services pages built. About, Privacy and Terms built. Auth done and merged: Register, Login, JWT, roles, `proxy.ts`, 401 and 403 pages. Dashboard layout (sidebar, top bar, three overviews with only a heading), Profile pages for all three roles, the 404 page, `/admin/areas` with its popups and the shared Admin list parts (`ActiveTag`, `ListMessage`, `ListSkeleton`, `DashboardSelect`, `Popup`) merged. On `feature/request-pickup`: `/dashboard/request-pickup` with its three steps, summary card, photo upload and "It’s in the bag" popup (`components/requests/`). Its See My Request link goes to `/dashboard/requests/[id]`, not built yet |
+| Server code | Base, `GET /categories` (active only), the seed script, and the `/areas` routes (active list for everyone; list, add, edit, delete for the Admin, behind `verifyToken` and `verifyRole`) merged. On `feature/request-pickup`: `POST /requests` for customers. dh1's database has one test request, BG-1001 |
 
 Build order: theme setup → Navbar → Footer → home sections → other public pages → auth → dashboards → polish → README.
 
@@ -117,6 +117,11 @@ Made:
 - **Requests store `areaId` and `totalWeight`:** `areaId` is the area's `_id` as a string, `totalWeight` the kg the Operator weighed. The Admin's area counts and the delete check read them, so Request Pickup and weighing must save them under these names (22 Dec 2026).
 - **Area names are unique,** ignoring capitals; the server refuses a second "Harbor" (22 Dec 2026).
 - **Admin lists load in the browser** with `authHeader()`, and filter and sort there; after a save or delete they load again from the server (22 Dec 2026).
+
+- **Pickup requests** (22 Dec 2026): the server takes the prices from the categories, never from the form, and saves each item's name and price as they were then. It also saves the customer's name, email and phone from Better Auth's `user` collection, `estimatedFee`, `areaName`, and a `history` list (`{ status, at }`) that every status change adds to, for the timeline.
+- **Request numbers** are `BG-` plus 1000 plus a count from the `counters` collection (`{ _id: "requests", count }`), raised with `findOneAndUpdate` and `$inc` so two requests never share one: BG-1001, BG-1002… (22 Dec 2026).
+- **Pickup days and times:** tomorrow and the 13 days after it; five slots, 8 am to 6 pm, two hours each. The slots are written twice, in `lib/pickup.ts` and the server's `models/request.js`, so change both. The server allows one extra day at each end, because it runs on UTC and Bangladesh is 6 hours ahead (22 Dec 2026).
+- **Testing:** in the browser, as test users that look real, made through Register; their emails and the one test password are in `.env.test-accounts`, which git ignores. Test with `npm run build`, then `npx next start`, not `next dev`, which is too slow on this machine (22 Dec 2026).
 
 Open. Ask dh1 when you reach them:
 - Colours for the remaining status tags.
