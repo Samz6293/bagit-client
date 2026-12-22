@@ -30,3 +30,20 @@ export interface AdminStats {
     byStatus: { status: RequestStatus, count: number }[]
     newest: { _id: string, requestNumber: string, customerName: string, createdAt: string, status: RequestStatus, kg: number }[]
 }
+
+// everything the Operator's overview shows, as GET /stats/operator sends it: their own jobs only
+export interface OperatorStats {
+    totals: {
+        assigned: number        // every job but the cancelled ones
+        new: number             // APPROVED, waiting for a date
+        scheduled: number
+        collected: number       // collected and not completed yet
+        completed: number
+        collectedKg: number
+    }
+    months: string[]            // the last six, oldest first
+    pickupsByMonth: number[]    // by the day each was collected
+    wasteByMonth: number[]
+    byCategory: KgRow[]
+    latest: { _id: string, requestNumber: string, customerName: string, address: string, pickupDate: string, status: RequestStatus, kg: number }[]
+}

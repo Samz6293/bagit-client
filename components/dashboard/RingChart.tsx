@@ -10,7 +10,9 @@ const colours = {
 // a ring split into coloured parts, a big number in the middle, and a legend with every part's value
 // parts: in a fixed order, so each colour always means the same thing; colour is 1 to 5, one of the chart colours above
 // note: a quiet line under the legend ("210 kg is still waiting to be sorted.")
-export default function RingChart({ title, total, unit, parts, note }: { title: string, total: string, unit: string, parts: { label: string, value: number, shown: string, colour: keyof typeof colours }[], note?: string }) {
+// isNarrow: the card is a third of the row at xl (the Operator's overview), so the legend goes back under the ring there
+// className: the parent decides the width
+export default function RingChart({ title, total, unit, parts, note, isNarrow = false, className }: { title: string, total: string, unit: string, parts: { label: string, value: number, shown: string, colour: keyof typeof colours }[], note?: string, isNarrow?: boolean, className?: string }) {
     const sum = parts.reduce((all, part) => all + part.value, 0);
     // a circle of radius 15.9 is 100 long around, so each part's length is its percent
     const radius = 15.9155;
@@ -26,11 +28,12 @@ export default function RingChart({ title, total, unit, parts, note }: { title: 
     }));
 
     return (
-        <section className="flex flex-col gap-5 bg-background border-line p-6 rounded-card-sm">
+        <section className={`flex flex-col gap-5 bg-background border-line p-6 rounded-card-sm ${className}`}>
             <h2 className="step-title">{title}</h2>
 
-            <div className="flex flex-col items-center gap-6
-                sm:flex-row">
+            <div className={`flex flex-col items-center gap-6
+                ${isNarrow && "xl:flex-col"}
+                sm:flex-row`}>
                 {/* the ring; -rotate-90 starts the first part at the top instead of on the right */}
                 <div className="relative shrink-0 size-44">
                     {/* the ring's outside edge is 15.9 + half the 5 stroke = 18.4 from the centre, so the box reaches 1 past 0 and 36 on each side, or the edge is cut off */}

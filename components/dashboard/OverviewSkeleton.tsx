@@ -1,9 +1,10 @@
 import { Skeleton } from "@/components/ui/skeleton";
 
-const cards = [1, 2, 3, 4, 5, 6, 7, 8, 9];
+// shown while an overview loads: the number cards (nine for the Admin, six for an Operator), then two chart cards
+export default function OverviewSkeleton({ cardCount = 9 }: { cardCount?: number }) {
+    // [1, 2, … cardCount], one block per number card
+    const cards = Array.from({ length: cardCount }, (_, index) => index + 1);
 
-// shown while the Admin's overview loads: the number cards, then two chart cards
-export default function OverviewSkeleton() {
     return (
         <div className="flex flex-col gap-5">
             <div className="grid grid-cols-2 gap-2.5
