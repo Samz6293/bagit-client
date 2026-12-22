@@ -60,9 +60,9 @@ export default function AdminOverviewBody({ stats }: { stats: AdminStats }) {
                 </div>
             }
 
-            {/* the nine number cards: two a row on phones, three from md */}
-            <div className="grid grid-cols-2 gap-2.5
-                md:grid-cols-3 md:gap-3">
+            {/* the nine number cards: one a row below 375, two on phones, three from md */}
+            <div className="grid grid-cols-1 gap-2.5
+                xs:grid-cols-2 md:grid-cols-3 md:gap-3">
                 {cards.map((card) => <StatCard key={card.label} label={card.label} value={card.value} />)}
             </div>
 

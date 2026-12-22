@@ -22,7 +22,8 @@ export default function LatestJobs({ jobs, className }: { jobs: OperatorStats["l
                             {/* mobile: number with the tag on its right, then name and address, then date and kg; md: one row */}
                             <Link href={`/operator/requests/${job._id}`} className="flex flex-wrap items-center gap-x-4 gap-y-1 py-3.5
                                 hover:bg-card">
-                                <div className="flex flex-col flex-1 gap-0.5 min-w-0">
+                                {/* min-w-24: the number never breaks; on a narrow phone the tag drops under it instead */}
+                                <div className="flex flex-col flex-1 gap-0.5 min-w-24">
                                     <span className="text-base font-bold">{job.requestNumber}</span>
                                     <span className="text-sm font-medium text-muted-foreground wrap-anywhere">{job.customerName}, {job.address}</span>
                                 </div>

@@ -749,6 +749,20 @@ Uses: Dashboard parts, Page head with button, Tags, Popup, main, second and stop
 - The server down bag (filled, with "!"), 240 by 240. "We can’t load this request". "Our server isn’t answering. It’s nothing you did. Please try again in a few minutes."
 - "Try Again" (main button) and "Go to My Requests" (second button), 16 apart, 12 apart when they wrap.
 
+### Customer overview
+
+Status: built (22 Dec 2026), from "Customer / Overview"
+Route: `/dashboard`
+Uses: Page head with button, the Operator overview's banner, number cards and ring, Tags
+
+- Head "Hi Sara", "Here’s what’s happening with your waste.", "Request Pickup" to Request Pickup.
+- **Banner** (only when a request waits for payment, the oldest one): "BG-1031 is ready to pay", "We weighed your bags at 8 kg. The final price is $4.30.", "Pay Now" opens Stripe like Request Details' Pay button ("Opening Stripe…" while it waits).
+- **Number cards:** Total requests, Pending requests (Requested or Approved), Scheduled pickups, Completed pickups, Waste collected, Total paid (verified payments only).
+- **Recent requests** (five, newest first, cancelled too; "See all" to My Requests; each row opens the request): number · kinds | day sent · kg | tag. Below 375 the tag drops under the number instead of breaking it.
+- **Request status:** the ring with the number of requests in the middle; only the statuses they have, in the order a request moves, each in its tag family's chart colour (`chart` in `lib/status.ts`): Requested `chart-2`, Approved/Scheduled/Collected `chart-3`, Awaiting payment `chart-4`, Paid/Completed `chart-1`, Rejected/Cancelled `chart-5`. Side by side from xl, the list two thirds.
+- None yet (not drawn): zeros, "No requests yet. Ask for a pickup and it shows up here.", and an empty ring. Loading: six card skeletons. Didn't load: "We couldn’t load your numbers" with Try Again.
+- Every overview's number cards are one a row below 375 (`xs`), so "$26.90" never splits.
+
 ### Operator overview
 
 Status: built (22 Dec 2026), from "Operator / Overview"

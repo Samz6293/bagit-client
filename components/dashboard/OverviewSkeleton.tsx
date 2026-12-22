@@ -7,8 +7,8 @@ export default function OverviewSkeleton({ cardCount = 9 }: { cardCount?: number
 
     return (
         <div className="flex flex-col gap-5">
-            <div className="grid grid-cols-2 gap-2.5
-                md:grid-cols-3 md:gap-3">
+            <div className="grid grid-cols-1 gap-2.5
+                xs:grid-cols-2 md:grid-cols-3 md:gap-3">
                 {cards.map((card) => <Skeleton key={card} className="h-29.5 rounded-card-sm" />)}
             </div>
             <div className="grid grid-cols-1 gap-5

@@ -1,5 +1,5 @@
 import { authHeader } from "@/lib/api/auth";
-import { AdminStats, OperatorStats } from "@/types/stats";
+import { AdminStats, CustomerStats, OperatorStats } from "@/types/stats";
 
 const baseurl = process.env.NEXT_PUBLIC_SERVER_URL;
 
@@ -20,6 +20,18 @@ export async function getAdminStats(): Promise<AdminStats | null> {
 export async function getOperatorStats(): Promise<OperatorStats | null> {
     try {
         const res = await fetch(`${baseurl}/stats/operator`, { headers: await authHeader() });
+        if (!res.ok) return null;
+        return await res.json();
+    }
+    catch {
+        return null;
+    }
+}
+
+// the Customer's overview numbers, from their own requests; null: the server didn't answer, or said no
+export async function getCustomerStats(): Promise<CustomerStats | null> {
+    try {
+        const res = await fetch(`${baseurl}/stats/customer`, { headers: await authHeader() });
         if (!res.ok) return null;
         return await res.json();
     }

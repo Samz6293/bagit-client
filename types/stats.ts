@@ -47,3 +47,18 @@ export interface OperatorStats {
     byCategory: KgRow[]
     latest: { _id: string, requestNumber: string, customerName: string, address: string, pickupDate: string, status: RequestStatus, kg: number }[]
 }
+
+// everything the Customer's overview shows, as GET /stats/customer sends it: their own requests only
+export interface CustomerStats {
+    totals: {
+        requests: number
+        pending: number         // REQUESTED or APPROVED: no pickup date yet
+        scheduled: number
+        completed: number
+        collectedKg: number
+        paid: number            // money Stripe confirmed only
+    }
+    byStatus: { status: RequestStatus, count: number }[]
+    recent: { _id: string, requestNumber: string, kinds: string[], createdAt: string, status: RequestStatus, kg: number }[]
+    toPay: { _id: string, requestNumber: string, finalFee: number, kg: number } | null   // the oldest one waiting for a payment
+}
