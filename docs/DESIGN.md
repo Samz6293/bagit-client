@@ -576,6 +576,83 @@ Uses: Admin list pages, Tags, main button
 
 **Didn’t load (not drawn):** the list card with "We couldn’t load your requests / Check your connection and try again." and "Try Again".
 
+### Request Details (Customer)
+
+Status: new (22 Dec 2026). Read from "Customer / Request details" (can cancel, ready to pay, completed, rejected, cancelled, cancelled with no date, loading, not found, didn’t load, toasts) and "Customer / Popups".
+Route: `/dashboard/requests/[id]`
+Uses: Dashboard parts, Page head with button, Tags, Popup, main, second and stop buttons, Toast
+
+**Page head with button:** the request number as the heading, then "Glass, requested on 15 Dec 2026" (the kinds of waste with "and" before the last and commas before that: "Plastic and Metal", "Plastic, Paper and Glass". Names as the categories spell them; the design's "metal" and "Plastic, Paper" are drawn wrong). The button depends on the status:
+- `REQUESTED`, `APPROVED`, `SCHEDULED`: "Cancel Request" (second button), opens the cancel popup.
+- `AWAITING_PAYMENT`: "Pay $4.30" (main button) with the final price.
+- `REJECTED`, `CANCELLED`: "Request Again" (second button), to `/dashboard/request-pickup`.
+- Any other status: no button.
+
+**Tags:** the status tag, then the payment tag, 10 apart, 24 below the head. Payment tags, the same shape as status tags: Unpaid `secondary`, Pending `sun`, Paid `success`, Failed `destructive-soft` with `destructive`. A cancelled request keeps its "Unpaid" tag.
+
+**"Date was set"** below means the Operator has set a date: the request reached `SCHEDULED`. The note on the page, the cancel popup and the toasts all change with it.
+
+**Columns:** 20 apart. At xl the cards on the left take the free space and Progress sits on the right, 300 wide. Below xl, Progress goes under the cards, full width. Cards 20 apart.
+
+**Card** · `bg-background`, 1.5px `border`, radius 24, padding 24. Heading League Spartan 28/30 bold -2% (`step-title`).
+
+**"Why we said no"** (only when `REJECTED`, first card) · `bg-destructive-soft`, no border, 10 between items. Heading and the Admin's reason (18/27 weight 500) both `destructive`.
+
+**"You cancelled this pickup"** (only when `CANCELLED`, first card) · `bg-card`, no border, 10 between items. Heading `foreground`, text 18/27 weight 500 `muted-foreground`:
+- Date was set: "We won’t come on 19 Dec, and there’s nothing to pay."
+- No date: "We won’t come for this one, and there’s nothing to pay."
+
+**"Weight and price"** · 14 between the heading and the lines
+- One line per kind: 1px `border` line on top, padding 12 top and bottom, 12 gap. Name 18/24 bold, then 2 below a line 16/22 weight 500 `muted-foreground`; the price 18/24 bold on the right.
+  - Not weighed yet: "You guessed 4 kg, at $0.30 per kg." and the estimated price.
+  - Weighed: "You guessed 9 kg. We weighed 10 kg, at $0.40 per kg." and the final price.
+- Weighed only: one more line, "Estimated price" with "From your guess" and the estimated total.
+- Total: 1px `foreground` line on top, padding 14 top. "Estimated price", or "Final price" once weighed, 18/24 bold; the amount League Spartan 38/40 bold (`summary-total`) on the right.
+
+**"Pickup"** · 18 below the heading; four facts, 2 columns from md, 1 on mobile, gap 20 across and 16 down
+- Each fact: label 16/22 weight 500 `muted-foreground`, value 18/25 weight 600, 2 apart (the summary card's style).
+- "Pickup address": the address and the area: "22 Park Street, North Side".
+- Date: "Pickup date" once the date was set; "Was planned for" when cancelled after that; "You asked for" before it, when rejected, and when cancelled before it. Value "19 Dec 2026, 10 am to 12 pm".
+- "Your operator": "Omar Aziz, +00 000 000 106", or "Nobody yet". When cancelled, the name only: "Omar Aziz".
+- Note: "Operator’s note" once the Operator has written one, otherwise "Your note" with the customer's own. With neither, "Your note" says "None".
+
+**"What got recycled"** (not when `REJECTED` or `CANCELLED`) · 12 below the heading
+- Before sorting: "You’ll see this here once your waste is sorted." 18/26 weight 500 `muted-foreground`.
+- Sorted: two lines in the "Weight and price" line style: "Recycled" · "Paper, at City Paper Mill" (the kinds and the center) · "9 kg", and "Not recycled" · the Operator's reason · "1 kg".
+
+**"Progress"** · `bg-card`, no border, radius 24, padding 24, 16 between items
+- One step per status in the order a request moves. `REJECTED` and `CANCELLED` show only the steps that happened, then Rejected or Cancelled, and no Next steps.
+- Step: 28 circle, 14 gap, then the title 18/24 and, 2 down, a line 16/22 weight 500 `muted-foreground`.
+  - Done: circle `success` with a `success-foreground` tick (line 2.6). Title bold. Line: the day it happened.
+  - Now (the request's status): circle `sun` with a 10 dot in `sun-foreground`. Title bold. Line: "We’ll come on 19 Dec" when `SCHEDULED`, the day it happened when `REJECTED` or `CANCELLED`, otherwise "Now".
+  - Next: 2.5px `border` circle, title weight 600 `muted-foreground`, no line.
+- `COMPLETED` is all Done.
+
+**Cancel popup** · the Popup, 18 between items
+- Title "Cancel BG-1038?". Text 19/28 weight 500 `muted-foreground`:
+  - Date was set: "We won’t come on 19 Dec. You can always ask for a new pickup."
+  - No date: "We won’t come for this one. You can always ask for a new pickup."
+- "Cancel Request" (stop button) and "Keep It" (second button), 12 apart.
+
+**Toasts** · the Toast parts, 400 wide
+- Cancelled (Done, no Undo): "BG-1038 is cancelled" / "We won’t come on 19 Dec." or, no date, "We won’t come for this one."
+- Didn’t cancel (Problem, with "Try Again"): "That didn’t cancel" / "We’re still coming on 19 Dec." or, no date, "Your request is still open."
+- Too late (Problem, no Try Again), when the server says it has been collected: "It’s too late to cancel" / "We’ve already collected BG-1038."
+- Pay button, built with Payments (Problem, with "Try Again"): "The payment page didn’t open" / "You haven’t been charged."
+
+**Loading** · no words, only `card` blocks in the page's own layout
+- Head: a 220 by 44 block, 14 below it a 280 by 20 block (radius 12); on the right a 180 by 60 button block (fully round). Below md the button block goes under, 16 apart.
+- Two tag blocks, 105 and 81 by 33, 10 apart.
+- Columns as above: three card blocks 224, 213 and 118 high, 20 apart, then the Progress block, 300 by 446 at xl and full width below. Radius 24.
+
+**Not found** (a wrong id, or someone else's request) · no page head; one card in its place
+- `bg-card`, radius 24, padding 56 top and bottom, 24 sides, 16 between items, centred, the "No requests yet" card's style.
+- The dashed empty bag, 240 by 240. "We can’t find that request" League Spartan 36/38 bold (`empty-title`). "The link may be old, or the number may have a typing mistake." 19/28 weight 500 `muted-foreground`. "Go to My Requests" (main button), to `/dashboard/requests`.
+
+**Didn’t load** (the server didn’t answer) · the same card
+- The server down bag (filled, with "!"), 240 by 240. "We can’t load this request". "Our server isn’t answering. It’s nothing you did. Please try again in a few minutes."
+- "Try Again" (main button) and "Go to My Requests" (second button), 16 apart, 12 apart when they wrap.
+
 ## 6. Adding a page
 
 New sections come from the design chat, which reads FigCraft directly. Paste them into section 5 in this shape:
@@ -605,3 +682,4 @@ Then add a line here.
 | 19 Dec 2026 | Fields: space for the error message is always there, and messages are shorter (dh1, in code) |
 | 20 Dec 2026 | Dashboard parts, Profile for all three roles, and the operator popups. Turn On, Delete and the existing photo in the edit popup are not drawn |
 | 20 Dec 2026 | Dashboard layout: sidebar stays in view while scrolling (in code) |
+| 22 Dec 2026 | Request Details for customers: every state, the cancel popup and the toasts |
