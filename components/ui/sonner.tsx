@@ -1,7 +1,7 @@
 "use client"
 
 import { Toaster as Sonner, type ToasterProps } from "sonner"
-import { CheckIcon, LoaderCircleIcon, XIcon } from "lucide-react"
+import { BellIcon, CheckIcon, LoaderCircleIcon, XIcon } from "lucide-react"
 
 // Bagit: unstyled drops Sonner's own look, so the colours come from our tokens and follow the theme
 const Toaster = ({ ...props }: ToasterProps) => {
@@ -14,6 +14,7 @@ const Toaster = ({ ...props }: ToasterProps) => {
       icons={{
         success: <CheckIcon className="size-5" strokeWidth={3.5} />,
         error: <span className="text-2xl leading-none font-extrabold">!</span>,
+        info: <BellIcon className="size-5" strokeWidth={2.6} />,
         close: <XIcon className="size-5" strokeWidth={3} />,
         loading: <LoaderCircleIcon className="size-6.5 animate-spin" strokeWidth={3} />,
       }}
@@ -33,6 +34,8 @@ const Toaster = ({ ...props }: ToasterProps) => {
           success: "bg-success text-success-foreground [&_[data-icon]]:bg-success-foreground [&_[data-icon]]:text-success",
           // Busy: toast.loading(), for work that takes a moment, like uploading a photo
           loading: "border-line border-border bg-card text-foreground",
+          // News: toast.info(), for something to know that isn't a problem, like leaving Stripe without paying
+          info: "bg-sun text-sun-foreground [&_[data-icon]]:bg-sun-foreground [&_[data-icon]]:text-sun",
           error: "bg-destructive-soft text-destructive [&_[data-icon]]:bg-destructive [&_[data-icon]]:text-destructive-soft",
         },
       }}

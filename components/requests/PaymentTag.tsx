@@ -1,8 +1,10 @@
 import { paymentStatuses } from "@/lib/status";
+import { PaymentRecordStatus } from "@/types/payment";
 import { PaymentStatus } from "@/types/request";
 
 // a request's payment status as a tag, next to its StatusTag on Request Details; the same shape
-export default function PaymentTag({ status }: { status: PaymentStatus }) {
+// also one payment's status in Payments, which uses the same Paid and Failed
+export default function PaymentTag({ status }: { status: PaymentStatus | PaymentRecordStatus }) {
     // same as StatusTag: an unknown status shows its raw name instead of a wrong label
     const item = paymentStatuses.find((item) => item.value === status);
 
