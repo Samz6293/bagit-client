@@ -452,6 +452,31 @@ Uses: Admin list pages, Operator popups, Toast
 - Edit with a photo already there: the photo box says "Change Photo".
 - A turned-off operator who tries to login gets "Your account is turned off. Ask the Admin to turn it on."
 
+### Requests (Admin)
+
+Status: built (22 Dec 2026)
+Route: `/admin/requests`
+Uses: Admin list pages, Popup, Dashboard field, Tags, Toast
+
+**Page head:** "Requests", then "Every pickup, from every customer." No button.
+
+**Filters:** Search by request number or customer name. Status: All and every status. Payment: All and every payment status. Sort by: Newest, Oldest. Mobile: Search, then Status and Payment, then Sort by. md: Search (two columns wide), Status, Payment, then Sort by full width. xl: all four in a row. Six a page.
+
+**Row:** number · customer · "Payment: unpaid" | pickup date · kg (weighed once collected, the guesses before) | status tag | "Review" for Requested, "Open" for every other.
+
+**Request popup:** one popup, changed by status
+- Requested: title "Review BG-1042", no tags. Customer, Phone number · Pickup address (with the area), Asked for. The kinds, then Estimated price. "Who should collect it?" (active operators only). "Approve and Assign" (main) and "Reject" (stop).
+- Approved, Scheduled: title "BG-1038", status and payment tags. Same facts, the date labelled "Pickup date". "Operator" select with theirs picked. "Save Operator" (main, off until a different one is picked) and "Cancel Request" (stop).
+- Collected and after: tags, Customer, Operator · Pickup address, Collected. The weighed kinds and Final price, then Recycled and Not recycled once sorted. No buttons.
+- Rejected, Cancelled: tags and the facts; a rejected one adds "Why it was turned down" with the reason.
+
+**Reject popup:** "Reject BG-1042?", "Sara will see your reason, so keep it clear and kind.", Reason (text box), "Reject Request" (stop) and "Go Back" (second, back to Review).
+
+**Not drawn, decided in code** (22 Dec 2026)
+- Cancel Request asks first, with the customer's cancel popup: "Cancel BG-1038?", "Sara will see it’s cancelled, and the operator loses the job. You can’t undo this.", "Cancel Request" and "Keep It".
+- Under the select: "Choose who collects it." when nothing is picked; "Omar Aziz is turned off. Choose someone else." when theirs was turned off; "There’s no active operator. Add one in Operators first." when there's nobody.
+- Toasts: approved or moved: "Omar will collect BG-1042 / It’s in their jobs now." (the design's "We’ve told him and Sara." waits for notifications). Rejected: "BG-1042 is turned down / Sara will see your reason." Cancelled: "BG-1038 is cancelled / Sara will see it’s cancelled." The request moved on meanwhile: "That didn’t save" with the server's reason, and the list loads again.
+
 ### Operator popups (Admin)
 
 Status: changed (20 Dec 2026). Open from `/admin/operators`.
@@ -705,3 +730,4 @@ Then add a line here.
 | 20 Dec 2026 | Dashboard layout: sidebar stays in view while scrolling (in code) |
 | 22 Dec 2026 | Request Details for customers: every state, the cancel popup and the toasts |
 | 22 Dec 2026 | Operators (Admin): buttons, job rows, toasts and the delete popup decided in code |
+| 22 Dec 2026 | Requests (Admin): the cancel popup, select notes and toasts decided in code |

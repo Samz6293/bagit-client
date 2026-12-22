@@ -132,3 +132,76 @@ export async function cancelRequest(
         return false;
     }
 }
+
+// every request from every customer, newest first, for the Admin's Requests page
+// null: the server didn't answer, or said no
+export async function getAllRequests(): Promise<RequestDetails[] | null> {
+    try {
+        const res = await fetch(`${baseurl}/requests/all`, { headers: await authHeader() });
+        if (!res.ok) return null;
+        return await res.json();
+    }
+    catch {
+        return null;
+    }
+}
+
+// the Admin's three actions share how they send and what goes wrong; each one only adds its own path, body and toast
+// "done", "stale": the request moved on (another Admin, the customer cancelled), so the list should load again; "failed"
+async function sendAdminAction(path: string, body: object, tryAgain: () => void): Promise<"done" | "stale" | "failed"> {
+    try {
+        const res = await fetch(`${baseurl}/requests/${path}`, {
+            method: "PATCH",
+            headers: { "Content-Type": "application/json", ...(await authHeader()) },
+            body: JSON.stringify(body),
+        });
+        const data = await res.json();
+
+        if (res.status === 409) {
+            toast.error("That didn’t save", { description: data.message });
+            return "stale";
+        }
+
+        if (!res.ok) {
+            toast.error("That didn’t save", { description: data.message || "Please try again." });
+            return "failed";
+        }
+
+        return "done";
+    }
+    catch {
+        toast.error("That didn’t save", {
+            description: "Nothing has changed yet.",
+            action: { label: "Try Again", onClick: tryAgain },
+        });
+        return "failed";
+    }
+}
+
+// Approve and Assign, or Save Operator on an approved request
+export async function assignOperator(request: RequestDetails, operator: { _id: string, name: string }, tryAgain: () => void) {
+    const result = await sendAdminAction(`${request._id}/assign`, { operatorId: operator._id }, tryAgain);
+    if (result === "done") {
+        // the design says "We’ve told him and Sara."; that waits for notifications, which nothing sends yet
+        toast.success(`${operator.name.split(" ")[0]} will collect ${request.requestNumber}`, { description: "It’s in their jobs now." });
+    }
+    return result;
+}
+
+// Reject Request: the customer reads the reason on their Request Details
+export async function rejectRequest(request: RequestDetails, reason: string, tryAgain: () => void) {
+    const result = await sendAdminAction(`${request._id}/reject`, { reason }, tryAgain);
+    if (result === "done") {
+        toast.success(`${request.requestNumber} is turned down`, { description: `${request.customer.name.split(" ")[0]} will see your reason.` });
+    }
+    return result;
+}
+
+// Cancel Request by the Admin, before collection; the same route the customer uses
+export async function cancelRequestAsAdmin(request: RequestDetails, tryAgain: () => void) {
+    const result = await sendAdminAction(`${request._id}/cancel`, {}, tryAgain);
+    if (result === "done") {
+        toast.success(`${request.requestNumber} is cancelled`, { description: `${request.customer.name.split(" ")[0]} will see it’s cancelled.` });
+    }
+    return result;
+}

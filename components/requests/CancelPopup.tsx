@@ -4,11 +4,12 @@ import { Button } from "@/components/ui/button";
 import Popup from "@/components/dashboard/Popup";
 
 // "Cancel BG-1038?": asks once more before cancelling; day is "19 Dec" once the Operator has set it, null before
-export default function CancelPopup({ open, onOpenChange, requestNumber, day, cancelling, onCancel }: { open: boolean, onOpenChange: (open: boolean) => void, requestNumber: string, day: string | null, cancelling: boolean, onCancel: () => void }) {
+// text replaces the customer's words, for the Admin's Requests page
+export default function CancelPopup({ open, onOpenChange, requestNumber, day, cancelling, onCancel, text }: { open: boolean, onOpenChange: (open: boolean) => void, requestNumber: string, day: string | null, cancelling: boolean, onCancel: () => void, text?: string }) {
     return (
         <Popup open={open} onOpenChange={onOpenChange} title={`Cancel ${requestNumber}?`}>
             <p className="list-message-text font-medium text-muted-foreground">
-                {day ? `We won’t come on ${day}.` : "We won’t come for this one."} You can always ask for a new pickup.
+                {text ?? `${day ? `We won’t come on ${day}.` : "We won’t come for this one."} You can always ask for a new pickup.`}
             </p>
 
             <div className="flex flex-wrap gap-3">

@@ -43,6 +43,7 @@ export type PaymentStatus = "UNPAID" | "PENDING" | "PAID" | "FAILED"
 export interface RequestDetails {
     _id: string
     requestNumber: string           // "BG-1042"
+    customer: { id: string, name: string, email: string, phone: string }   // phone is "" for someone who joined with Google
     items: {
         categoryId: string
         name: string                // the category's name when the request was sent
@@ -54,6 +55,7 @@ export interface RequestDetails {
     }[]
     estimatedFee: number
     finalFee?: number               // weighed kg × each item's pricePerKg
+    totalWeight?: number            // every kind's weighed kg added up
     address: string
     areaName: string
     pickupDate: string              // "2026-12-19"; the Operator may change it when scheduling
