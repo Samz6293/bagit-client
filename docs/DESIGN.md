@@ -350,6 +350,8 @@ The bag is cut off at the bottom of the screen.
 
 ### AI chat ("Ask Bagit")
 
+Status: built (22 Dec 2026), `components/chat/`, on every public and dashboard page (not on Login, Register or the error pages). Checked at 280–1280 in both themes.
+
 - **Button:** 68 circle, `bg-primary`, 4px ring in `background`, speech bubble 32x31.
 - **Panel:** 400x640 on md and xl, 32 from the right and bottom. On mobile it fills the screen with no radius or border.
 - Panel: radius 28, 2px `border`, `bg-background`.
@@ -362,6 +364,7 @@ The bag is cut off at the bottom of the screen.
 - **Thinking:** a Bagit message with three 10 dots at 100%, 60% and 30%.
 - **Error:** a Bagit message in `destructive-soft` with `destructive` text: "I couldn't answer that. Your question is still here, so you can try again." and a "Try again" link.
 - **Message box:** field 50 high, fully round, 2px `input` border, "Type your question". Send button 48 circle, `bg-primary`, up arrow.
+- **In code** (22 Dec 2026): button 20 from the right and bottom on phones; the panel is never taller than the screen less 32 above and below (`chat-panel`). The thinking dots pulse. Bagit's "- " lines show as a list. The send button fades to 50% while Bagit answers; typing the next question still works. Escape and links in answers close the panel. Utilities: `chat-title`, `chat-heading`, `chat-text`, `chat-note`, `chat-panel`; radii `bubble` 20, `idea` 16, `tail` 4.
 
 ### Dashboards
 
