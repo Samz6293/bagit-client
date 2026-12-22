@@ -7,6 +7,7 @@ import AreaRow from "@/components/areas/AreaRow";
 import DeleteAreaPopup from "@/components/areas/DeleteAreaPopup";
 import DashboardSelect from "@/components/dashboard/DashboardSelect";
 import ListMessage from "@/components/dashboard/ListMessage";
+import ListPages from "@/components/dashboard/ListPages";
 import ListSkeleton from "@/components/dashboard/ListSkeleton";
 import PageHead from "@/components/dashboard/PageHead";
 import { getAllAreas } from "@/lib/api/areas";
@@ -23,6 +24,9 @@ const sortOptions = [
     { value: "requests", label: "Most requests" },
 ];
 
+// the Admin lists show six a page
+const pageSize = 6;
+
 // the whole /admin/areas page: it loads in the browser, because the server needs the Admin's token
 // the popups change this list, so the list lives here as state
 export default function Areas() {
@@ -31,6 +35,7 @@ export default function Areas() {
     const [search, setSearch] = useState("");
     const [status, setStatus] = useState("all");
     const [sort, setSort] = useState("name");
+    const [page, setPage] = useState(1);
 
     // the area the popups are about (null: adding a new one); it stays set while a popup closes, so the title doesn't change mid-fade
     const [popupArea, setPopupArea] = useState<AreaWithCounts | null>(null);
@@ -72,6 +77,23 @@ export default function Areas() {
         setSearch("");
         setStatus("all");
         setSort("name");
+        setPage(1);
+    };
+
+    // a new search, status or order starts again at page 1, so nobody lands on a page that's now empty
+    const handleSearch = (value: string) => {
+        setSearch(value);
+        setPage(1);
+    };
+
+    const handleStatus = (value: string) => {
+        setStatus(value);
+        setPage(1);
+    };
+
+    const handleSort = (value: string) => {
+        setSort(value);
+        setPage(1);
     };
 
     // what the filters leave, worked out on every render instead of kept in state
@@ -81,6 +103,7 @@ export default function Areas() {
         .filter((area) => status === "all" || area.isActive === (status === "active"))
         // toSorted returns a new array, so the list in state keeps its order
         .toSorted((a, b) => sort === "requests" ? b.requestCount - a.requestCount : a.name.localeCompare(b.name));
+    const pageRows = shown.slice((page - 1) * pageSize, page * pageSize);
 
     return (
         <>
@@ -108,11 +131,11 @@ export default function Areas() {
                                 <div className="col-span-2
                                     md:col-span-1">
                                     <label htmlFor="search" className="dashboard-label block font-bold">Search</label>
-                                    <Input id="search" type="search" placeholder="Name" value={search} onChange={(e) => setSearch(e.target.value)}
+                                    <Input id="search" type="search" placeholder="Name" value={search} onChange={(e) => handleSearch(e.target.value)}
                                         className="h-14 mt-2 px-4.5 text-lg leading-6" />
                                 </div>
-                                <DashboardSelect label="Status" id="status" value={status} onValueChange={setStatus} options={statusOptions} />
-                                <DashboardSelect label="Sort by" id="sort" value={sort} onValueChange={setSort} options={sortOptions} />
+                                <DashboardSelect label="Status" id="status" value={status} onValueChange={handleStatus} options={statusOptions} />
+                                <DashboardSelect label="Sort by" id="sort" value={sort} onValueChange={handleSort} options={sortOptions} />
                             </div>
 
                             {shown.length === 0 ?
@@ -123,11 +146,9 @@ export default function Areas() {
                                 :
                                 <>
                                     <ul>
-                                        {shown.map((area) => <AreaRow key={area._id} area={area} onEdit={() => handleOpenForm(area)} />)}
+                                        {pageRows.map((area) => <AreaRow key={area._id} area={area} onEdit={() => handleOpenForm(area)} />)}
                                     </ul>
-                                    <p className="row-text border-t pt-4 pb-3 text-muted-foreground">
-                                        1 to {shown.length} of {shown.length}
-                                    </p>
+                                    <ListPages page={page} pageSize={pageSize} total={shown.length} onPageChange={setPage} />
                                 </>
                             }
                         </>
