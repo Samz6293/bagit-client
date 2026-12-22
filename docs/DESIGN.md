@@ -578,7 +578,7 @@ Uses: Admin list pages, Tags, main button
 
 ### Request Details (Customer)
 
-Status: new (22 Dec 2026). Read from "Customer / Request details" (can cancel, ready to pay, completed, rejected, cancelled, cancelled with no date, loading, not found, didn’t load, toasts) and "Customer / Popups".
+Status: built (22 Dec 2026), except the Pay button, which comes with Payments. Read from "Customer / Request details" (can cancel, ready to pay, completed, rejected, cancelled, cancelled with no date, loading, not found, didn’t load, toasts) and "Customer / Popups".
 Route: `/dashboard/requests/[id]`
 Uses: Dashboard parts, Page head with button, Tags, Popup, main, second and stop buttons, Toast
 
