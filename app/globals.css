@@ -312,6 +312,11 @@
   @apply font-heading font-bold text-[42px] leading-11 tracking-heading;
 }
 
+/* a menu that is never wider than the screen, 20 from each side: the notifications panel on phones */
+@utility max-w-screen-inset {
+  max-width: calc(100vw - 2.5rem);
+}
+
 /* popup title: 34/36 */
 @utility popup-title {
   @apply font-heading font-bold text-[34px] leading-9 tracking-heading;
