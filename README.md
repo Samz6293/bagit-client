@@ -4,6 +4,10 @@
 
 This is the website, built with Next.js. The API lives in [bagit-server](https://github.com/Samz6293/bagit-server).
 
+- **Live site:** https://bagit-smz.vercel.app/
+- **Live API:** https://bagit-server-five.vercel.app/
+- **Code:** [bagit-client](https://github.com/Samz6293/bagit-client) (this repo) and [bagit-server](https://github.com/Samz6293/bagit-server)
+
 ## What it does
 
 **Public site:** home page with a price calculator, Our Services, Waste Categories (live prices from the database), About Us, Privacy Policy and Terms, light and dark themes.
