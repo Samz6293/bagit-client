@@ -452,6 +452,53 @@ Uses: Admin list pages, Operator popups, Toast
 - Edit with a photo already there: the photo box says "Change Photo".
 - A turned-off operator who tries to login gets "Your account is turned off. Ask the Admin to turn it on."
 
+### Admin overview
+
+Status: built (22 Dec 2026)
+Route: `/admin/dashboard`
+Uses: Page head with button, Tags, Popup (Add an operator)
+
+- Head "Hi Amira", "Here’s how Bagit is doing.", "Add Operator" opens the Add an operator popup.
+- **Waiting banner** (only when requests wait): `bg-sun`, radius 24, padding 22 / 24 / 22 / 28. "18 requests are waiting for you" (step-title), "Approve them and choose an operator, or reject them with a reason." 18/26 medium. "Review Requests" links to Requests: `bg-sun-foreground text-sun` in both themes, so it stays dark on the yellow.
+- **Number cards:** `bg-card`, radius 24, padding 22 / 24 / 20, label 17/22 semibold `muted-foreground`, number 42/44 League Spartan bold (`stat-number`). Two a row on phones, three from md.
+- **Charts** (cards: `bg-background`, 1.5px `border`, radius 24, padding 24, title step-title):
+  - Requests, Revenue and Waste each month: the last six months, bars `bg-primary` with the top corners 10, number above 16 bold, month below 16 medium. Two side by side from md, Waste across both. A month with nothing has no bar.
+  - Waste by type and Recycled or not: rings, colours `chart-1` to `chart-5` (from the Chart parts): Plastic and Recycled `chart-1`, Paper `chart-2`, Glass `chart-3`, Metal `chart-4`, Not recycled and Other `chart-5`. Categories keep their colour by the order they were added, never by kg; past four they add up as Other. Side by side from xl.
+  - Waste by area, Recycled at each center: name and kg, then a 10 high `chart-1` bar, longest first, five at most.
+- **Newest requests** (six, "See all" to Requests) and **Request status** (every status's tag and count): side by side from xl, the list two thirds.
+- Loading: nine card skeletons and two chart skeletons. Didn't load: "We couldn’t load the numbers" with Try Again.
+
+### Categories (Admin)
+
+Status: built (22 Dec 2026)
+Route: `/admin/categories`
+Uses: Admin list pages, Popup, Dashboard field, Toast
+
+- Head "Categories", "The waste types customers can pick, and their prices.", "Add Category".
+- Filters: Search by name. Status. Sort by: Name, Most requests, Highest price.
+- Row: name · what we take | "$0.50 per kg" · "612 requests" or "Never used" | tag | Edit.
+- Popup "Add a category" / "Edit Plastic": Name, Price per kg · Picture (the photo box, "Change plastic.png"), Status · Description · and, not drawn, What we take (comma between each), What it becomes (optional), Why it helps (optional).
+- In use: "612 requests use this, so it can be turned off but not deleted." with Save Changes and Turn Off (when active). Never used: Save Changes and Delete Category.
+- Turn off popup: "Turn off Plastic?", "Customers won’t be able to pick it any more. Old requests stay as they are, and you can turn it back on.", Turn Off and Keep It On. Delete popup like the area one.
+- Toasts: added (as for areas), "Plastic is updated / It’s now $0.50 per kg." when the price changed, otherwise "Your changes are saved.", "Plastic is turned off / Customers can’t pick it any more.", "… is turned on", "… is deleted".
+
+### Recycling Centers (Admin)
+
+Status: built (22 Dec 2026)
+Route: `/admin/centers`
+Uses: Admin list pages, Popup, Toast
+
+- Head "Recycling centers", "Where operators take the sorted waste.", "Add Center". Sort: Name, Most recycled.
+- Row: name · address | "2,940 kg" · "recycled" (unused: "Never used" · "0 kg") | tag | Edit.
+- Popup: Name, Status · Address. Used: "2,940 kg was recycled here, so it can’t be deleted. Set it to Inactive to stop new ones." Unused: Delete Center, then "Delete Old Glass House?" like the area one.
+
+### Notifications (all roles)
+
+Status: built (22 Dec 2026), from the Notification parts
+- The bell sits between the theme icon and the profile, with a red dot while anything is unread. Below 375 wide the bar's logo shows only the bag, so it fits.
+- Panel: 400 wide (never wider than the screen less 40), title "Notifications", "Mark all as read" while something is unread. Unread: `bg-card`, a dot, bold. Read: plain. Time under each: "2 hours ago", "Yesterday", "6 days ago". Opening one marks it read and goes to its page.
+- Empty: the dashed bag, "Nothing new yet", "Updates will show up here."
+
 ### Requests (Admin)
 
 Status: built (22 Dec 2026)
@@ -475,7 +522,7 @@ Uses: Admin list pages, Popup, Dashboard field, Tags, Toast
 **Not drawn, decided in code** (22 Dec 2026)
 - Cancel Request asks first, with the customer's cancel popup: "Cancel BG-1038?", "Sara will see it’s cancelled, and the operator loses the job. You can’t undo this.", "Cancel Request" and "Keep It".
 - Under the select: "Choose who collects it." when nothing is picked; "Omar Aziz is turned off. Choose someone else." when theirs was turned off; "There’s no active operator. Add one in Operators first." when there's nobody.
-- Toasts: approved or moved: "Omar will collect BG-1042 / It’s in their jobs now." (the design's "We’ve told him and Sara." waits for notifications). Rejected: "BG-1042 is turned down / Sara will see your reason." Cancelled: "BG-1038 is cancelled / Sara will see it’s cancelled." The request moved on meanwhile: "That didn’t save" with the server's reason, and the list loads again.
+- Toasts: approved or moved: "Omar will collect BG-1042 / It’s in their jobs now." . Rejected: "BG-1042 is turned down / Sara will see your reason." Cancelled: "BG-1038 is cancelled / Sara will see it’s cancelled." The request moved on meanwhile: "That didn’t save" with the server's reason, and the list loads again.
 
 ### Operator popups (Admin)
 
@@ -731,3 +778,4 @@ Then add a line here.
 | 22 Dec 2026 | Request Details for customers: every state, the cancel popup and the toasts |
 | 22 Dec 2026 | Operators (Admin): buttons, job rows, toasts and the delete popup decided in code |
 | 22 Dec 2026 | Requests (Admin): the cancel popup, select notes and toasts decided in code |
+| 22 Dec 2026 | Admin overview, Categories, Recycling Centers and the notification bell built; the category popup's three extra fields and the toasts decided in code |
