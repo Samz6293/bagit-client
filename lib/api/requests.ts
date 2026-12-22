@@ -1,7 +1,8 @@
 import { toast } from "sonner";
 import { authHeader } from "@/lib/api/auth";
+import { formatPickupDay } from "@/lib/pickup";
 import { photoError } from "@/lib/validate";
-import { RequestInput, RequestListItem } from "@/types/request";
+import { RequestDetails, RequestInput, RequestListItem, RequestStatus } from "@/types/request";
 
 const baseurl = process.env.NEXT_PUBLIC_SERVER_URL;
 
@@ -74,5 +75,60 @@ export async function getMyRequests(): Promise<RequestListItem[] | null> {
     }
     catch {
         return null;
+    }
+}
+
+// one of the logged-in customer's requests, for Request Details; runs in the browser, like getMyRequests
+// "not found": a wrong id, or someone else's request (the server answers both with 404)
+// null: the server didn't answer, or said something else
+export async function getMyRequest(id: string): Promise<RequestDetails | "not found" | null> {
+    try {
+        const res = await fetch(`${baseurl}/requests/${id}`, { headers: await authHeader() });
+        if (res.status === 404) return "not found";
+        if (!res.ok) return null;
+        return await res.json();
+    }
+    catch {
+        return null;
+    }
+}
+
+// cancels one of the customer's requests; true when it worked, so Request Details loads it again
+// the toasts name the day once the Operator has set it (SCHEDULED), so request carries what they need
+// tryAgain is what the toast's "Try Again" does: the page cancels again
+export async function cancelRequest(
+    request: { _id: string, requestNumber: string, status: RequestStatus, pickupDate: string },
+    tryAgain: () => void,
+) {
+    const isDateSet = request.status === "SCHEDULED";
+    const day = formatPickupDay(request.pickupDate);
+
+    try {
+        const res = await fetch(`${baseurl}/requests/${request._id}/cancel`, { method: "PATCH", headers: await authHeader() });
+        const data = await res.json();
+
+        // 409: the status moved on (collected, or already cancelled in another tab); trying again won't help
+        if (res.status === 409) {
+            toast.error("It’s too late to cancel", { description: data.message });
+            return false;
+        }
+
+        // any other no (logged out, not found): the server's message says why, so no Try Again
+        if (!res.ok) {
+            toast.error("That didn’t cancel", { description: data.message || "Please try again." });
+            return false;
+        }
+
+        toast.success(`${request.requestNumber} is cancelled`, {
+            description: isDateSet ? `We won’t come on ${day}.` : "We won’t come for this one.",
+        });
+        return true;
+    }
+    catch {
+        toast.error("That didn’t cancel", {
+            description: isDateSet ? `We’re still coming on ${day}.` : "Your request is still open.",
+            action: { label: "Try Again", onClick: tryAgain },
+        });
+        return false;
     }
 }

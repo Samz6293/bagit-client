@@ -34,3 +34,42 @@ export interface RequestListItem {
     status: RequestStatus
     createdAt: string       // the date it was sent, as text: JSON has no dates
 }
+
+// the payment's own status, kept apart from the request's; labels and colours will be in lib/status.ts
+export type PaymentStatus = "UNPAID" | "PENDING" | "PAID" | "FAILED"
+
+// one request with everything, as GET /requests/:id sends it, for Request Details
+// the optional fields are saved later by the Admin and the Operator, so they are missing until then
+export interface RequestDetails {
+    _id: string
+    requestNumber: string           // "BG-1042"
+    items: {
+        categoryId: string
+        name: string                // the category's name when the request was sent
+        pricePerKg: number          // and its price then
+        estimatedWeight: number     // the customer's guess, in kg
+        actualWeight?: number       // what the Operator weighed
+        description: string
+        image: string
+    }[]
+    estimatedFee: number
+    finalFee?: number               // weighed kg × each item's pricePerKg
+    address: string
+    areaName: string
+    pickupDate: string              // "2026-12-19"; the Operator may change it when scheduling
+    timeSlot: string                // "10 am to 12 pm"
+    instructions: string            // the customer's note, "" when there is none
+    status: RequestStatus
+    paymentStatus: PaymentStatus
+    history: { status: RequestStatus, at: string }[]   // one entry per status change, for Progress
+    operator?: { id: string, name: string, phone: string }
+    rejectReason?: string
+    operatorNote?: string
+    recycling?: {
+        recycledWeight: number
+        centerName: string
+        notRecycledWeight: number
+        notRecycledReason: string
+    }
+    createdAt: string
+}

@@ -11,6 +11,12 @@ export function formatDay(date: Date) {
     return date.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
 }
 
+// "19 Dec", from a pickup date as the server keeps it ("2026-12-19"), for the cancel popup, toasts and Progress
+// new Date("2026-12-19") is midnight UTC, so it is shown in UTC too: west of UTC it would otherwise be the 18th
+export function formatPickupDay(pickupDate: string) {
+    return new Date(pickupDate).toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "UTC" });
+}
+
 // tomorrow and the 13 days after it, in the customer's own time zone
 // value is "2026-12-20", what the server reads; label is "20 Dec 2026", what the customer reads
 export function getPickupDays(): SelectOption[] {
