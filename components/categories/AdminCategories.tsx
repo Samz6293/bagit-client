@@ -122,9 +122,9 @@ export default function AdminCategories() {
 
                     {categories && categories.length > 0 &&
                         <>
-                            <div className="grid grid-cols-2 gap-3 pb-6
-                                md:grid-cols-3">
-                                <div className="col-span-2
+                            <div className="grid grid-cols-1 gap-3 pb-6
+                                xs:grid-cols-2 md:grid-cols-3">
+                                <div className="xs:col-span-2
                                     md:col-span-1">
                                     <label htmlFor="search" className="dashboard-label block font-bold">Search</label>
                                     <Input id="search" type="search" placeholder="Name" value={search} onChange={(e) => handleSearch(e.target.value)}

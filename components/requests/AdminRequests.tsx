@@ -150,11 +150,11 @@ export default function AdminRequests() {
 
                     {requests && requests.length > 0 &&
                         <>
-                            {/* filters: mobile Search, then Status + Payment, then Sort by
+                            {/* filters: one column below 375; then Search, Status + Payment, then Sort by
                                 md: Search wide with Status + Payment, Sort by below; xl: all four in one row */}
-                            <div className="grid grid-cols-2 gap-3 pb-6
-                                md:grid-cols-4">
-                                <div className="col-span-2
+                            <div className="grid grid-cols-1 gap-3 pb-6
+                                xs:grid-cols-2 md:grid-cols-4">
+                                <div className="xs:col-span-2
                                     xl:col-span-1">
                                     <label htmlFor="search" className="dashboard-label block font-bold">Search</label>
                                     <Input id="search" type="search" placeholder="Request number or name" value={search} onChange={(e) => handleSearch(e.target.value)}
@@ -163,7 +163,7 @@ export default function AdminRequests() {
                                 <DashboardSelect label="Status" id="status" value={status} onValueChange={handleStatus} options={statusOptions} />
                                 <DashboardSelect label="Payment" id="payment" value={payment} onValueChange={handlePayment} options={paymentOptions} />
                                 <DashboardSelect label="Sort by" id="sort" value={sort} onValueChange={handleSort} options={sortOptions}
-                                    className="col-span-2
+                                    className="xs:col-span-2
                                         md:col-span-4 xl:col-span-1" />
                             </div>
 
