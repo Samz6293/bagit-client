@@ -2,7 +2,7 @@
 import { useState } from "react";
 import DashboardField from "@/components/dashboard/DashboardField";
 import DashboardSelect from "@/components/dashboard/DashboardSelect";
-import PhotoBox from "@/components/requests/PhotoBox";
+import PhotoBox from "@/components/shared/PhotoBox";
 import PickCard from "@/components/requests/PickCard";
 import RequestSentPopup from "@/components/requests/RequestSentPopup";
 import RequestSummary from "@/components/requests/RequestSummary";

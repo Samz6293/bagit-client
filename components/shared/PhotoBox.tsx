@@ -2,7 +2,7 @@
 import { useRef } from "react";
 import { LoaderCircle } from "lucide-react";
 
-// the dashed "Add a photo" box in step 2; once a photo is added it shows the file's name, and pressing it again swaps the photo
+// the dashed "Add a photo" box: Request Pickup's step 2 and the operator popups; once a photo is added it shows the file's name, and pressing it again swaps the photo
 // the upload itself is the form's job: this only hands over the picked file
 export default function PhotoBox({ id, fileName, uploading, onPick, className }: { id: string, fileName: string, uploading: boolean, onPick: (photo: File) => void, className?: string }) {
     const inputRef = useRef<HTMLInputElement>(null);

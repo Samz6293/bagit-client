@@ -11,7 +11,8 @@ if (!process.env.MONGODB_URI) throw new Error("MONGODB_URI is missing from .env.
 const imgbbAddress = "https://i.ibb.co/";
 
 const mongoClient = new MongoClient(process.env.MONGODB_URI);
-const db = mongoClient.db("bagit");
+// exported for app/api/operators, which sets the role Better Auth won't take from a form
+export const db = mongoClient.db("bagit");
 
 export const auth = betterAuth({
     database: mongodbAdapter(db, { client: mongoClient }),
@@ -60,6 +61,15 @@ export const auth = betterAuth({
             if (ctx.path === "/sign-up/email") {
                 const message = nameError(String(ctx.body?.name ?? "")) || phoneError(String(ctx.body?.phone ?? ""));
                 if (message) throw new APIError("BAD_REQUEST", { message });
+            }
+
+            // an operator the Admin turned off can't login; the Express server already deleted their sessions
+            if (ctx.path === "/sign-in/email") {
+                const email = String(ctx.body?.email ?? "").trim().toLowerCase();
+                const user = await db.collection("user").findOne({ email });
+                if (user?.isActive === false) {
+                    throw new APIError("FORBIDDEN", { message: "Your account is turned off. Ask the Admin to turn it on." });
+                }
             }
 
             // the profile form's checks; an operator must keep a phone number, because customers call them

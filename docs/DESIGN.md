@@ -431,6 +431,27 @@ Uses: Dashboard parts, main and second button, Toast
 - Saved: toast "Your profile is saved".
 - Not saved: toast "That didn’t save / Your changes are still here." with "Try Again".
 
+### Operators (Admin)
+
+Status: built (22 Dec 2026)
+Route: `/admin/operators`
+Uses: Admin list pages, Operator popups, Toast
+
+**Page head:** "Operators", then "The people who collect the waste." Button: "Add Operator".
+
+**Filters:** Search by name or email. Status: All, Active, Inactive. Sort by: Name, Most jobs. Six a page, with the page buttons.
+
+**Row:** name · email · phone | "96 jobs" · "770 kg" (an operator with none says "No jobs yet") | Active or Inactive tag | "View Details", which opens Operator details.
+
+**Not drawn, decided in code** (22 Dec 2026)
+- Details buttons: Edit Details always. Turn Off or Turn On for an operator with jobs; Delete for one who never had a job; both Turn On and Delete for an inactive one with no jobs. Turn On is the second button.
+- The job rows are the jobs still open (Approved to Paid), soonest pickup first. None: "No open jobs right now." Below 375 wide the status goes under the number.
+- Turn Off and Turn On act at once, with no confirm popup, and the details popup stays open.
+- Toasts: "Omar Aziz is off / They can’t login or get jobs any more." With open jobs: "Give their 3 open jobs to someone else in Requests." Turned on: "Omar Aziz is on / They can login and get jobs again." Saved: "Omar Aziz is updated / Your changes are saved." Deleted: "Leo Grant is deleted / Their account is gone."
+- Delete popup: "Delete Leo Grant?", "They haven’t had any jobs yet, so it’s safe to delete their account. You can’t undo this.", "Delete Operator" and "Keep It".
+- Edit with a photo already there: the photo box says "Change Photo".
+- A turned-off operator who tries to login gets "Your account is turned off. Ask the Admin to turn it on."
+
 ### Operator popups (Admin)
 
 Status: changed (20 Dec 2026). Open from `/admin/operators`.
@@ -683,3 +704,4 @@ Then add a line here.
 | 20 Dec 2026 | Dashboard parts, Profile for all three roles, and the operator popups. Turn On, Delete and the existing photo in the edit popup are not drawn |
 | 20 Dec 2026 | Dashboard layout: sidebar stays in view while scrolling (in code) |
 | 22 Dec 2026 | Request Details for customers: every state, the cancel popup and the toasts |
+| 22 Dec 2026 | Operators (Admin): buttons, job rows, toasts and the delete popup decided in code |

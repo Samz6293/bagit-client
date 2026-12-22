@@ -65,6 +65,7 @@
   --radius-card: 1.75rem;       /* card: 28 */
   --radius-panel: 2rem;         /* big panel: 32 */
   --radius-pick: 1.125rem;      /* waste card in Request Pickup: 18 */
+  --radius-stat: 1.25rem;       /* number card in the operator details: 20 */
   --breakpoint-xs: 23.4375rem;  /* 375: phones wide enough for two small fields side by side */
   --tracking-display: -0.04em;  /* hero, page headings, logo */
   --tracking-heading: -0.03em;  /* section headings */
