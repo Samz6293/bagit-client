@@ -1,4 +1,4 @@
-import { RequestStatus } from "@/types/request";
+import { PaymentStatus, RequestStatus } from "@/types/request";
 
 // the only place request statuses are written: their label and tag colours
 // the order is the order a request moves in, so the Status filter lists them the same way
@@ -12,4 +12,12 @@ export const requestStatuses: { value: RequestStatus, label: string, tag: string
     { value: "COMPLETED", label: "Completed", tag: "bg-success text-success-foreground" },
     { value: "REJECTED", label: "Rejected", tag: "bg-destructive-soft text-destructive" },
     { value: "CANCELLED", label: "Cancelled", tag: "bg-destructive-soft text-destructive" },
+];
+
+// the payment's own status, kept apart from the request's; the same tag shape, its own colours
+export const paymentStatuses: { value: PaymentStatus, label: string, tag: string }[] = [
+    { value: "UNPAID", label: "Unpaid", tag: "bg-secondary text-secondary-foreground" },
+    { value: "PENDING", label: "Pending", tag: "bg-sun text-sun-foreground" },
+    { value: "PAID", label: "Paid", tag: "bg-success text-success-foreground" },
+    { value: "FAILED", label: "Failed", tag: "bg-destructive-soft text-destructive" },
 ];

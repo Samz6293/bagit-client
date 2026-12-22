@@ -35,7 +35,7 @@ export interface RequestListItem {
     createdAt: string       // the date it was sent, as text: JSON has no dates
 }
 
-// the payment's own status, kept apart from the request's; labels and colours will be in lib/status.ts
+// the payment's own status, kept apart from the request's; labels and colours are in lib/status.ts
 export type PaymentStatus = "UNPAID" | "PENDING" | "PAID" | "FAILED"
 
 // one request with everything, as GET /requests/:id sends it, for Request Details
