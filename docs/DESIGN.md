@@ -746,6 +746,64 @@ Uses: Dashboard parts, Page head with button, Tags, Popup, main, second and stop
 - The server down bag (filled, with "!"), 240 by 240. "We can’t load this request". "Our server isn’t answering. It’s nothing you did. Please try again in a few minutes."
 - "Try Again" (main button) and "Go to My Requests" (second button), 16 apart, 12 apart when they wrap.
 
+### Operator overview
+
+Status: built (22 Dec 2026), from "Operator / Overview"
+Route: `/operator/dashboard`
+Uses: Page head with button, Admin overview's banner, number cards and chart cards, Tags
+
+- Head "Hi Omar", "Here are your jobs and how much you’ve collected.", "See My Jobs" to My Jobs.
+- **Banner** (only when jobs wait for a date): "3 new jobs need a pickup date", "Pick a day and time so your customers know when you’re coming.", "Set Dates" opens My Jobs on Approved (`?status=APPROVED`). The Admin banner's sizes and colours.
+- **Number cards:** Assigned requests (all but cancelled), New requests (Approved), Scheduled pickups, Collected requests (collected, not completed yet), Completed requests, Waste collected. Two a row on phones, three from md.
+- **Pickups each month** and **Kilograms each month**, by the day each was collected: the Admin's month bars, side by side from md.
+- **Latest jobs** (five, "See all" to My Jobs; each row opens the job): number, "name, address" · pickup date · kg · tag. **Waste by type:** the Admin's ring, its legend under the ring at xl where the card is a third wide. Side by side from xl, the list two thirds.
+- Loading: six card skeletons and two chart skeletons. Didn't load: "We couldn’t load the numbers" with Try Again.
+
+### My Jobs (Operator)
+
+Status: built (22 Dec 2026)
+Route: `/operator/requests`
+Uses: Admin list pages, Tags, page buttons
+
+- Head "My jobs", "The pickups you’ve been given."
+- Filters: Search by request number or customer name. Status: All, then Approved to Completed and Cancelled (an operator never sees Requested or Rejected). Sort by: Newest, Oldest and, not drawn, Pickup date (soonest first). Six a page.
+- Row: number · "name, address" · the kinds | pickup date · kg (weighed once collected, the guesses before) | tag | "View Details". My Requests' row widths.
+- None yet (not drawn): "No jobs yet / When the Admin gives you a pickup, it shows up here." Didn't load: "We couldn’t load your jobs" with Try Again.
+
+### Job details (Operator)
+
+Status: built (22 Dec 2026), from "Operator / Job details, set the date" and "…, weigh it"; the later statuses are built from the same parts
+Route: `/operator/requests/[id]`
+Uses: Request Details' columns, Pickup facts, Progress, loading and message cards; Dashboard field, Photo box, Tags, Toast
+
+- Head: the number, then "Nadia Das, plastic and glass, about 7.5 kg" (the weighed kg, without "about", once collected). Only the status tag.
+- **Pickup:** Pickup address · "They asked for", "Pickup date, set by you" once scheduled, "Collected on" once weighed · Phone number ("Not given") · Their note ("None"). Adds "Your note" once written, and "See the pickup photo" (opens imgbb) when there is one.
+- **Step cards:** the Request Details card, title `step-title` "1. Set the pickup date", "2. Weigh the waste", "3. Final price", "4. Sort the waste". The step to do now has a 2px `foreground` line and 18 between items; the others 1.5px `border` and 12. A step that can't start yet shows only its title and a line: "This opens once the date is set.", "This opens once Nadia has paid."
+- **Approved:** Pickup date (today and the 14 days after; the customer's day when it's still in the list, else "Choose a day") · Time · "Save Date". Then step 2 closed.
+- **Scheduled:** step 2: one field per kind "Glass, in kg (they guessed 4)" · Collected on (today and the 13 days before) · Photo of the pickup (optional) · Notes (optional), 2 columns from md, "Save Weight". Step 3 shows the price as the weights are typed ("How many kg?" and "–" until a weight is a number) with "Save the weight first, then confirm the price."
+- **Collected:** step 2 stays, filled in, with Save Weight as the second button; step 3 is the one to do: "Worked out from the weight and the price when they asked. It can’t be changed by hand." and "Confirm Price". A weight changed but not saved turns Confirm Price off: "You changed a weight. Save it first, then confirm the price."
+- **Awaiting payment, Paid, Completed:** step 3 shows the server's price, then "Waiting for Nadia to pay. You’ll sort it after that." or "Nadia paid this on 21 Dec 2026." Paid: step 4 is the Recycling page's form. Completed: the customer's "What got recycled" card.
+- **Cancelled:** "This job was cancelled", "You don’t need to go. It stays here so you can see what happened.", in the customer's cancelled card style, then Pickup.
+- Progress: the customer's, the line under the current step says what's next: "Set a date next", the date when scheduled, "Confirm the price next", "Waiting for them to pay", "Sort it next".
+- Weight checks (after Save Weight, the first wrong one gets the focus): "Write the weight in kg." · "Write it as a number, like 4 or 2.5." · "More than 1000 kg? Check it again." No day: "Choose a day."
+- Toasts: "BG-1047 is scheduled / Nadia will see you’re coming on 21 Dec." · "BG-1038 is weighed / Check the final price, then confirm it." · "BG-1038 is ready to pay / Sara can pay $1.50 now." · "That didn’t save" with the server's reason (the job moved on: it loads again), or "Nothing has changed yet." with Try Again.
+- Loading, not found ("We can’t find that job", "Go to My Jobs") and didn't load ("We can’t load this job"): Request Details' own.
+
+### Recycling (Operator)
+
+Status: built (22 Dec 2026), from "Operator / Recycling"
+Route: `/operator/recycling`
+Uses: Dashboard field, Dashboard select, main and second button, Admin list rows, Toast
+
+- Head "Recycling", "Sort the paid jobs and note what got recycled."
+- **Sorting card** (`bg-background`, 1.5px `border`, radius 24, padding 24, 20 between items): "BG-1029, Paul Moreau" (`step-title`) with the Pending tag (`sun`), 12 gap. The oldest paid job, or the one picked with Sort.
+- **One card per kind:** `bg-card`, radius 18, padding 20, 14 between items. "Plastic, 12 kg" 20/26 bold. Recycled, kg · Not recycled, kg · Center (optional) · Notes: one column on mobile; three from md with Notes across; four at xl, Center and Notes wider. The check line 17 semibold: "10 kg + 2 kg = 12 kg. That adds up." (`muted-foreground`), "7 kg + 3 kg = 10 kg. It should be 8 kg." (`destructive`, and Not recycled gets the red border), "Write both weights. They should add up to 12 kg." before both are numbers. Something not recycled with no note adds " Say in the notes why some wasn’t recycled."
+- Center: "No center" and the active centers.
+- "Mark as Completed" (main, off until every kind adds up) and "Save" (second), 12 apart; stacked on phones.
+- **Other paid jobs:** the list card with My Jobs' rows: number · name · kinds | day collected · kg | Pending or Processed (`success`) | "Sort" (puts it in the sorting card) or "Open" (the job). Six a page. Titled "Paid jobs" when nothing waits.
+- Nothing waits but some are done: the sorting card says "Everything is sorted / New paid jobs will show up here." Nothing paid at all: the dashed bag card, "Nothing to sort yet", "Once a customer pays for a pickup, it shows up here so you can note what got recycled."
+- Toasts: "Your sorting is saved / Finish it and mark it as completed when it all adds up." · "BG-1029 is completed / Paul can see what got recycled."
+
 ## 6. Adding a page
 
 New sections come from the design chat, which reads FigCraft directly. Paste them into section 5 in this shape:
@@ -779,3 +837,4 @@ Then add a line here.
 | 22 Dec 2026 | Operators (Admin): buttons, job rows, toasts and the delete popup decided in code |
 | 22 Dec 2026 | Requests (Admin): the cancel popup, select notes and toasts decided in code |
 | 22 Dec 2026 | Admin overview, Categories, Recycling Centers and the notification bell built; the category popup's three extra fields and the toasts decided in code |
+| 22 Dec 2026 | Operator overview, My Jobs, Job details and Recycling built; the later job statuses, the empty and error states, the checks and the toasts decided in code |
