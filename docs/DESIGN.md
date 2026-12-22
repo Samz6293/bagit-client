@@ -129,7 +129,7 @@ Not used on Login and Register: those use toasts (20 Dec 2026).
 - Radius 18, padding 16, 18 on the right, 14 between icon, words and close.
 - Icon: 36 circle. Title 18/24 bold. Text 16/23, 2 below. Close icon 13, line 2.5.
 - Done: `success` with `success-foreground`, check icon. Problem: `destructive-soft` with `destructive`, "!" icon.
-- News (`sun`, bell) and Busy (`card` with a `border` line, spinner) are in the design file; add them when first needed.
+- News (`sun`, bell, `toast.info()`) and Busy (`card` with a `border` line, spinner, `toast.loading()`) are both built.
 - Use a toast for what happened to the whole action, a field message for what's wrong with one field.
 
 ### Navbar
@@ -671,7 +671,7 @@ Uses: Admin list pages, Tags, main button
 
 ### Request Details (Customer)
 
-Status: built (22 Dec 2026), except the Pay button, which comes with Payments. Read from "Customer / Request details" (can cancel, ready to pay, completed, rejected, cancelled, cancelled with no date, loading, not found, didn’t load, toasts) and "Customer / Popups".
+Status: built (22 Dec 2026), the Pay button with Payments. Read from "Customer / Request details" (can cancel, ready to pay, completed, rejected, cancelled, cancelled with no date, loading, not found, didn’t load, toasts) and "Customer / Popups".
 Route: `/dashboard/requests/[id]`
 Uses: Dashboard parts, Page head with button, Tags, Popup, main, second and stop buttons, Toast
 
@@ -731,7 +731,10 @@ Uses: Dashboard parts, Page head with button, Tags, Popup, main, second and stop
 - Cancelled (Done, no Undo): "BG-1038 is cancelled" / "We won’t come on 19 Dec." or, no date, "We won’t come for this one."
 - Didn’t cancel (Problem, with "Try Again"): "That didn’t cancel" / "We’re still coming on 19 Dec." or, no date, "Your request is still open."
 - Too late (Problem, no Try Again), when the server says it has been collected: "It’s too late to cancel" / "We’ve already collected BG-1038."
-- Pay button, built with Payments (Problem, with "Try Again"): "The payment page didn’t open" / "You haven’t been charged."
+- Pay button (Problem, with "Try Again" when the server didn't answer; the server's reason otherwise): "The payment page didn’t open" / "You haven’t been charged." While it waits the button says "Opening Stripe…" with a spinner.
+- Back from Stripe after a declined card (Problem, not drawn): "Your card was declined" / "You haven’t been charged. Try again, or use another card." The payment tag turns Failed.
+- Back from Stripe without trying (News, not drawn): "You haven’t paid yet" / "Nothing was charged. Pay when you’re ready."
+- **Smallest price** (not drawn): when the weighed kg come to less than $0.50, a line before the guess: "Smallest price" · "Every pickup costs at least $0.50" · "+$0.30". The same line in the Operator's step 3 and the Admin's request popup.
 
 **Loading** · no words, only `card` blocks in the page's own layout
 - Head: a 220 by 44 block, 14 below it a 280 by 20 block (radius 12); on the right a 180 by 60 button block (fully round). Below md the button block goes under, 16 apart.
@@ -804,6 +807,28 @@ Uses: Dashboard field, Dashboard select, main and second button, Admin list rows
 - Nothing waits but some are done: the sorting card says "Everything is sorted / New paid jobs will show up here." Nothing paid at all: the dashed bag card, "Nothing to sort yet", "Once a customer pays for a pickup, it shows up here so you can note what got recycled."
 - Toasts: "Your sorting is saved / Finish it and mark it as completed when it all adds up." · "BG-1029 is completed / Paul can see what got recycled."
 
+### Payments (Customer)
+
+Status: built (22 Dec 2026), from "Customer / Payments" and "Customer / Popups" (payment details)
+Route: `/dashboard/payments`
+Uses: Admin list pages, page buttons, payment tags, Popup, main button
+
+- Head "Your payments", "What you’ve paid, and what for."
+- Filters: Search by request number. Status: All, Paid, Failed. Sort by: Newest, Oldest. Six a page. Below 375 the two selects stack under Search (`xs`), so they don't squeeze to one letter at 280.
+- Row: number · Stripe's transaction id (`pi_…`, may break anywhere) · card ("Visa card") | day paid (or tried) · amount | payment tag | "View Details". My Requests' row widths.
+- **Payment popup:** "Payment for BG-1024", the tag, four facts in the Pickup card's style, two columns from md: Transaction · Paid on ("6 Dec 2026, 9:14 am") · Paid with · For ("12 kg of plastic and 13 kg of glass"); a declined one says "Tried on", "Tried with". Then "Amount" with the `summary-total` price on a `foreground` line, and "See the Request" (main).
+- None yet (not drawn): the dashed bag card, "No payments yet", "Once we’ve weighed a pickup, you pay for it from the request, and it shows up here.", "See My Requests". Didn't load: "We couldn’t load your payments" with Try Again. Loading: the list skeleton.
+
+### Payment result (Customer)
+
+Status: built (22 Dec 2026), not drawn; from the "We can’t find that request" card's parts
+Route: `/dashboard/payments/result?session_id=…`, where Stripe sends the customer after paying
+
+- One `bg-card` message card, no page head, in the Not found card's sizes. The picture sits in a 240 box.
+- Checking: a 96 spinner in `primary`, "Checking your payment", "We’re asking Stripe how it went. This takes a few seconds."
+- Paid: the full bag with a tick (`PaidBag`), "BG-1031 is paid", "$4.30 with your Visa card. Thank you! We’ll sort your waste next and show you what got recycled." "See the Request" (main), "See Payments" (second).
+- Not through yet: "Your payment hasn’t come through yet" with "Check Again". Didn't go through: "This payment didn’t go through", "You haven’t been charged. You can pay again from your request.", "Go to My Request". Already paid (refunded): "BG-1031 was already paid". Not found: "We can’t find that payment", "Go to Payments". Server down: the server down bag, "We can’t check your payment", Try Again.
+
 ## 6. Adding a page
 
 New sections come from the design chat, which reads FigCraft directly. Paste them into section 5 in this shape:
@@ -828,6 +853,7 @@ Then add a line here.
 | 17 Dec 2026 | Navbar: underline on hover and on the current page (dh1, in code) |
 | 18 Dec 2026 | Footer: mobile 2x2 columns sized to their content so the email fits at 320; md columns spread across the full width (dh1, in code) |
 | 18 Dec 2026 | What we take: picture area uses `picture` (light in both themes) instead of `secondary`, because category images are uploads (dh1, in code) |
+| 22 Dec 2026 | Payments: list, payment popup, Pay button, result page, back-from-Stripe toasts, News toast (`toast.info`), Smallest price line (dh1: real Stripe ids, $0.50 minimum) |
 | 19 Dec 2026 | Services: server down and no active category |
 | 20 Dec 2026 | Login and Register: toasts and field messages instead of notices, so the form never moves (dh1, in code) |
 | 19 Dec 2026 | Fields: space for the error message is always there, and messages are shorter (dh1, in code) |
