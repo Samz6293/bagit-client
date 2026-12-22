@@ -103,11 +103,12 @@
   --success: #14784A;
   --success-foreground: #FFFFFF;
   --destructive-soft: #FCE6E3;
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
+  /* charts, from the FigCraft Chart parts: Plastic and Recycled, Paper, Glass, Metal, then Not recycled and Other */
+  --chart-1: #0F4A37;
+  --chart-2: #FFC93C;
+  --chart-3: #2E86B8;
+  --chart-4: #E0703A;
+  --chart-5: #9AABA2;
   --radius: 0.625rem;
   --sidebar: oklch(0.985 0 0);
   --sidebar-foreground: oklch(0.145 0 0);
@@ -149,11 +150,12 @@
   --success: #CFEBD8;
   --success-foreground: #143A2D;
   --destructive-soft: #4F211C;
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
+  /* charts in dark mode: the first and last turn light, the three middle ones stay */
+  --chart-1: #CFEBD8;
+  --chart-2: #FFC93C;
+  --chart-3: #2E86B8;
+  --chart-4: #E0703A;
+  --chart-5: #5E7A6D;
   --sidebar: oklch(0.205 0 0);
   --sidebar-foreground: oklch(0.985 0 0);
   --sidebar-primary: oklch(0.488 0.243 264.376);
@@ -303,6 +305,11 @@
 /* "It’s in the bag" popup title: 44/46 */
 @utility sent-title {
   @apply font-heading font-extrabold text-[44px] leading-11.5 tracking-display;
+}
+
+/* the big number in an overview's number card: 42/44 */
+@utility stat-number {
+  @apply font-heading font-bold text-[42px] leading-11 tracking-heading;
 }
 
 /* popup title: 34/36 */
