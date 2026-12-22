@@ -1,4 +1,5 @@
 "use client";
+import { motion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import ChatBox from "@/components/chat/ChatBox";
 import ChatHeader from "@/components/chat/ChatHeader";
@@ -80,7 +81,10 @@ export default function AskBagit() {
 
             {/* fills the screen on phones; from md a 400 x 640 panel, 32 from the right and bottom */}
             {isOpen &&
-                <section role="dialog" aria-labelledby="chat-title" className="fixed inset-0 z-50 flex flex-col bg-background overflow-hidden
+                // motion.section: eases in from 16px lower and a little faded
+                <motion.section role="dialog" aria-labelledby="chat-title"
+                    initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.2, ease: "easeOut" }}
+                    className="fixed inset-0 z-50 flex flex-col bg-background overflow-hidden
                     md:inset-auto md:bottom-8 md:right-8 md:chat-panel md:border-2 md:rounded-card">
                     <ChatHeader onClose={() => setIsOpen(false)} />
 
@@ -93,7 +97,7 @@ export default function AskBagit() {
                     }
 
                     <ChatBox thinking={thinking} onSend={handleSend} inputRef={inputRef} />
-                </section>
+                </motion.section>
             }
         </>
     )

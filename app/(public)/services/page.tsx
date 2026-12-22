@@ -5,6 +5,7 @@ import ServiceCards from "@/components/services/ServiceCards";
 import ServiceCardsSkeleton from "@/components/services/ServiceCardsSkeleton";
 import ServicesBanner from "@/components/services/ServicesBanner";
 import Banner from "@/components/shared/Banner";
+import FadeIn from "@/components/shared/FadeIn";
 import PageTop from "@/components/shared/PageTop";
 
 export const metadata: Metadata = {
@@ -18,18 +19,22 @@ export default function Services() {
 
             <section className="pt-12 pb-16
                 md:pt-16 md:pb-21 xl:pt-22 xl:pb-26">
-                <div className="content-box">
-                    <Suspense fallback={<ServiceCardsSkeleton />}>
-                        <ServiceCards />
-                    </Suspense>
-                </div>
+                <FadeIn>
+                    <div className="content-box">
+                        <Suspense fallback={<ServiceCardsSkeleton />}>
+                            <ServiceCards />
+                        </Suspense>
+                    </div>
+                </FadeIn>
             </section>
 
-            <PickupIncludes />
+            <FadeIn><PickupIncludes /></FadeIn>
             {/* the fallback is the banner itself, so the footer doesn't jump on a normal visit */}
-            <Suspense fallback={<Banner />}>
-                <ServicesBanner />
-            </Suspense>
+            <FadeIn>
+                <Suspense fallback={<Banner />}>
+                    <ServicesBanner />
+                </Suspense>
+            </FadeIn>
         </>
     )
 }

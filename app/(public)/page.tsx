@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import FadeIn from "@/components/shared/FadeIn";
 import GoodQuestions from "@/components/home/GoodQuestions";
 import Hero from "@/components/home/Hero";
 import HowItWorks from "@/components/home/HowItWorks";
@@ -12,17 +13,22 @@ import WhyRecyclingMattersSkeleton from "@/components/home/WhyRecyclingMattersSk
 export default function Home() {
     return (
         <>
+            {/* the hero shows at once; every section below it fades in as it scrolls into view */}
             <Hero />
-            <WhatWeTake />
-            <HowItWorks />
-            <Suspense fallback={<WhatWillItCostSkeleton />}>
-                <WhatWillItCost />
-            </Suspense>
-            <WhyBagit />
-            <Suspense fallback={<WhyRecyclingMattersSkeleton />}>
-                <WhyRecyclingMatters />
-            </Suspense>
-            <GoodQuestions />
+            <FadeIn><WhatWeTake /></FadeIn>
+            <FadeIn><HowItWorks /></FadeIn>
+            <FadeIn>
+                <Suspense fallback={<WhatWillItCostSkeleton />}>
+                    <WhatWillItCost />
+                </Suspense>
+            </FadeIn>
+            <FadeIn><WhyBagit /></FadeIn>
+            <FadeIn>
+                <Suspense fallback={<WhyRecyclingMattersSkeleton />}>
+                    <WhyRecyclingMatters />
+                </Suspense>
+            </FadeIn>
+            <FadeIn><GoodQuestions /></FadeIn>
         </>
     )
 }

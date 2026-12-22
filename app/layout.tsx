@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Figtree, League_Spartan } from "next/font/google";
 import { ThemeProvider } from "next-themes";
+import MotionProvider from "@/components/shared/MotionProvider";
 import { Toaster } from "@/components/ui/sonner";
 import "./globals.css";
 
@@ -30,7 +31,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="min-h-full flex flex-col">
         <ThemeProvider attribute="class" disableTransitionOnChange>
-          {children}
+          <MotionProvider>
+            {children}
+          </MotionProvider>
           <Toaster />
         </ThemeProvider>
       </body>
