@@ -33,7 +33,8 @@ export default function RingChart({ title, total, unit, parts, note }: { title: 
                 sm:flex-row">
                 {/* the ring; -rotate-90 starts the first part at the top instead of on the right */}
                 <div className="relative shrink-0 size-44">
-                    <svg viewBox="0 0 36 36" className="size-full -rotate-90" role="img" aria-label={parts.map((part) => `${part.label} ${part.shown}`).join(", ")}>
+                    {/* the ring's outside edge is 15.9 + half the 5 stroke = 18.4 from the centre, so the box reaches 1 past 0 and 36 on each side, or the edge is cut off */}
+                    <svg viewBox="-1 -1 38 38" className="size-full -rotate-90" role="img" aria-label={parts.map((part) => `${part.label} ${part.shown}`).join(", ")}>
                         {/* the empty ring, seen when there's nothing yet */}
                         <circle cx="18" cy="18" r={radius} fill="none" strokeWidth="5" className="stroke-muted" />
                         {arcs.map((arc) => arc.length > 0 &&
