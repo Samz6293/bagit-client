@@ -70,6 +70,12 @@
   --radius-idea: 1rem;          /* a suggestion in the chat: 16 */
   --radius-tail: 0.25rem;       /* the one sharp corner of a chat message: 4 */
   --breakpoint-xs: 23.4375rem;  /* 375: phones wide enough for two small fields side by side */
+
+  /* the app loading screen's bag bobs up and down; CSS, so it moves before the page's JavaScript has loaded */
+  --animate-bob: bob 1.4s ease-in-out infinite;
+  @keyframes bob {
+    50% { transform: translateY(-12px); }
+  }
   --tracking-display: -0.04em;  /* hero, page headings, logo */
   --tracking-heading: -0.03em;  /* section headings */
   --tracking-title: -0.02em;    /* card titles */
@@ -388,6 +394,12 @@
   @variant xl {
     gap: 1.5rem;
   }
+}
+
+/* "Just a second…" on the app loading screen: 20/30, 22/32 from md */
+@utility loading-text {
+  @apply text-xl leading-7.5
+    md:text-[22px] md:leading-8;
 }
 
 /* Ask Bagit, the chat: docs/DESIGN.md, "AI chat" */
