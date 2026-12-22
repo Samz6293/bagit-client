@@ -240,6 +240,11 @@
   border-width: 1.5px;
 }
 
+/* the empty circle of a step that hasn't happened yet, in Progress */
+@utility border-step {
+  border-width: 2.5px;
+}
+
 /* one row in the dashboard sidebar: 46 high, fully round */
 @utility sidebar-link {
   @apply flex items-center shrink-0 h-11.5 px-4.5 rounded-full text-lg;

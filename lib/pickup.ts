@@ -17,6 +17,11 @@ export function formatPickupDay(pickupDate: string) {
     return new Date(pickupDate).toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "UTC" });
 }
 
+// "19 Dec 2026", the same way, for the Pickup card
+export function formatPickupDate(pickupDate: string) {
+    return new Date(pickupDate).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
+}
+
 // tomorrow and the 13 days after it, in the customer's own time zone
 // value is "2026-12-20", what the server reads; label is "20 Dec 2026", what the customer reads
 export function getPickupDays(): SelectOption[] {
