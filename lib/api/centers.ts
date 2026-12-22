@@ -1,8 +1,20 @@
 import { toast } from "sonner";
 import { authHeader } from "@/lib/api/auth";
-import { CenterInput, CenterWithTotals } from "@/types/center";
+import { Center, CenterInput, CenterWithTotals } from "@/types/center";
 
 const baseurl = process.env.NEXT_PUBLIC_SERVER_URL;
+
+// the active centers, for the Operator's recycling form; null: the server didn't answer, or said no
+export async function getActiveCenters(): Promise<Center[] | null> {
+    try {
+        const res = await fetch(`${baseurl}/centers`, { headers: await authHeader() });
+        if (!res.ok) return null;
+        return await res.json();
+    }
+    catch {
+        return null;
+    }
+}
 
 // every center with its totals, for the Admin's list; runs in the browser, with the Admin's token
 // null: the server didn't answer, or said no

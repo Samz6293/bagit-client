@@ -22,16 +22,27 @@ export function formatPickupDate(pickupDate: string) {
     return new Date(pickupDate).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
 }
 
-// tomorrow and the 13 days after it, in the customer's own time zone
-// value is "2026-12-20", what the server reads; label is "20 Dec 2026", what the customer reads
+// one day as a select option, so many days from today (negative: before today), in the user's own time zone
+// value is "2026-12-20", what the server reads; label is "20 Dec 2026", what people read
+function dayOption(offset: number): SelectOption {
+    const day = new Date();
+    day.setDate(day.getDate() + offset);
+    // padStart turns 3 into "03"; getMonth counts from 0, so +1
+    const value = `${day.getFullYear()}-${String(day.getMonth() + 1).padStart(2, "0")}-${String(day.getDate()).padStart(2, "0")}`;
+    return { value, label: formatDay(day) };
+}
+
+// tomorrow and the 13 days after it, for Request Pickup
 export function getPickupDays(): SelectOption[] {
-    const days: SelectOption[] = [];
-    for (let ahead = 1; ahead <= daysAhead; ahead++) {
-        const day = new Date();
-        day.setDate(day.getDate() + ahead);
-        // padStart turns 3 into "03"; getMonth counts from 0, so +1
-        const value = `${day.getFullYear()}-${String(day.getMonth() + 1).padStart(2, "0")}-${String(day.getDate()).padStart(2, "0")}`;
-        days.push({ value, label: formatDay(day) });
-    }
-    return days;
+    return Array.from({ length: daysAhead }, (_, index) => dayOption(index + 1));
+}
+
+// today and the 14 days after it, for the Operator's "Set the pickup date"; the server allows the same
+export function getScheduleDays(): SelectOption[] {
+    return Array.from({ length: daysAhead + 1 }, (_, index) => dayOption(index));
+}
+
+// today and the 13 days before it, newest first, for "Collected on": waste is weighed once it's picked up
+export function getCollectedDays(): SelectOption[] {
+    return Array.from({ length: daysAhead }, (_, index) => dayOption(-index));
 }

@@ -1,7 +1,7 @@
 import { RequestDetails } from "@/types/request";
 
 // "What got recycled": a line until the Operator sorts the waste, then recycled and not recycled
-// kinds: "Paper and Glass", worked out once in RequestDetails
+// kinds: "Paper and Glass", worked out once in RequestDetails; the center is left out when the Operator picked none
 export default function RecycledCard({ recycling, kinds }: { recycling: RequestDetails["recycling"], kinds: string }) {
     return (
         <section className="flex flex-col gap-3 bg-background border-line p-6 rounded-card-sm">
@@ -10,7 +10,7 @@ export default function RecycledCard({ recycling, kinds }: { recycling: RequestD
             {recycling ?
                 <div className="flex flex-col">
                     {[
-                        { label: "Recycled", text: `${kinds}, at ${recycling.centerName}`, kg: recycling.recycledWeight },
+                        { label: "Recycled", text: recycling.centerName ? `${kinds}, at ${recycling.centerName}` : kinds, kg: recycling.recycledWeight },
                         { label: "Not recycled", text: recycling.notRecycledReason, kg: recycling.notRecycledWeight },
                     ].map((line) =>
                         <div key={line.label} className="flex items-center gap-3 border-t py-3">

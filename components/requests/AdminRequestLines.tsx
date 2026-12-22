@@ -29,7 +29,7 @@ export default function AdminRequestLines({ request }: { request: RequestDetails
     rows.push({ key: "total", label: isWeighed ? "Final price" : "Estimated price", text: "", value: formatPrice(total), isTotal: true });
 
     if (recycling) {
-        rows.push({ key: "recycled", label: "Recycled", text: `${kinds}, at ${recycling.centerName}`, value: `${recycling.recycledWeight} kg` });
+        rows.push({ key: "recycled", label: "Recycled", text: recycling.centerName ? `${kinds}, at ${recycling.centerName}` : kinds, value: `${recycling.recycledWeight} kg` });
         rows.push({ key: "not-recycled", label: "Not recycled", text: recycling.notRecycledReason, value: `${recycling.notRecycledWeight} kg` });
     }
     if (request.status === "REJECTED" && request.rejectReason) {

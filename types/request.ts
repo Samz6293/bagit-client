@@ -52,6 +52,7 @@ export interface RequestDetails {
         actualWeight?: number       // what the Operator weighed
         description: string
         image: string
+        sorting?: Sorting           // how the Operator sorted it, after payment
     }[]
     estimatedFee: number
     finalFee?: number               // weighed kg × each item's pricePerKg
@@ -67,6 +68,8 @@ export interface RequestDetails {
     operator?: { id: string, name: string, phone: string }
     rejectReason?: string
     operatorNote?: string
+    collectedDate?: string          // "2026-12-19", the day the Operator collected it
+    proofImage?: string             // the Operator's photo of the pickup, "" when there is none
     recycling?: {
         recycledWeight: number
         centerName: string
@@ -74,4 +77,13 @@ export interface RequestDetails {
         notRecycledReason: string
     }
     createdAt: string
+}
+
+// how one kind of waste was sorted after payment; PENDING until its two weights add up to the weighed kg
+export interface Sorting {
+    recycledWeight: number
+    notRecycledWeight: number
+    centerName: string              // "" when no center was picked
+    note: string
+    status: "PENDING" | "PROCESSED"
 }

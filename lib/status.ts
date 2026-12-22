@@ -21,3 +21,9 @@ export const paymentStatuses: { value: PaymentStatus, label: string, tag: string
     { value: "PAID", label: "Paid", tag: "bg-success text-success-foreground" },
     { value: "FAILED", label: "Failed", tag: "bg-destructive-soft text-destructive" },
 ];
+
+// how far a paid job's sorting has got, on the Recycling page: Pending until it's marked as completed
+export const processingStatuses = {
+    PENDING: { label: "Pending", tag: "bg-sun text-sun-foreground" },
+    PROCESSED: { label: "Processed", tag: "bg-success text-success-foreground" },
+};

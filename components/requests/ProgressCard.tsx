@@ -19,7 +19,8 @@ const dayOf = (request: RequestDetails, status: string) => {
     return entry ? formatDay(new Date(entry.at)) : undefined;
 };
 
-function getSteps(request: RequestDetails): Step[] {
+// nowLine: the Operator's job page says what to do next ("Set a date next") instead of the customer's line
+function getSteps(request: RequestDetails, nowLine?: string): Step[] {
     const labelOf = (status: string) => requestStatuses.find((item) => item.value === status)?.label ?? status;
 
     // rejected or cancelled: only what happened, the last one as now, nothing next
@@ -39,18 +40,18 @@ function getSteps(request: RequestDetails): Step[] {
         return {
             label: status.label,
             state: "now",
-            line: request.status === "SCHEDULED" ? `We’ll come on ${formatPickupDay(request.pickupDate)}` : "Now",
+            line: nowLine ?? (request.status === "SCHEDULED" ? `We’ll come on ${formatPickupDay(request.pickupDate)}` : "Now"),
         };
     });
 }
 
 // "Progress": beside the cards at xl, under them below xl
-export default function ProgressCard({ request, className }: { request: RequestDetails, className?: string }) {
+export default function ProgressCard({ request, nowLine, className }: { request: RequestDetails, nowLine?: string, className?: string }) {
     return (
         <aside className={`flex flex-col gap-4 bg-card p-6 rounded-card-sm ${className}`}>
             <h2 className="step-title">Progress</h2>
 
-            {getSteps(request).map((step) =>
+            {getSteps(request, nowLine).map((step) =>
                 <div key={step.label} className="flex items-start gap-3.5">
                     {step.state === "done" &&
                         <span className="flex items-center justify-center shrink-0 size-7 bg-success text-success-foreground rounded-full">
