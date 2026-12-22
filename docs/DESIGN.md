@@ -318,7 +318,7 @@ The whole page is `bg-hero`. No footer.
 
 ### Error pages
 
-Whole page `bg-hero`, navbar, no footer.
+Whole page `bg-hero`, navbar, no footer. All four built in `components/errors/ErrorPage.tsx`; the 500 page is `app/error.tsx`, and `app/global-error.tsx` when the root layout itself breaks (22 Dec 2026).
 
 | Page | Heading | Text | Main | Second |
 |---|---|---|---|---|
@@ -339,6 +339,22 @@ Whole page `bg-hero`, navbar, no footer.
 | Number, from the top of the bag | 186 | 300 | 360 |
 
 The bag is cut off at the bottom of the screen.
+
+### App loading
+
+Status: built (22 Dec 2026), `app/loading.tsx`. FigCraft page "Login and errors", frame "App loading".
+
+- Whole screen `bg-hero`, centred: the bag 160 x 193 in `primary`, 20 below it "Just a second…" 20/30 · 22/32 · 22/32, weight 600 (`loading-text`).
+- The bag bobs 12 up and back every 1.4s (`animate-bob`, CSS, so it moves before JavaScript loads); still for people who reduce motion.
+- Shows only while a page without its own skeleton loads; dashboards and lists show their skeletons.
+
+### Animations
+
+Status: built (22 Dec 2026), with Motion (`motion/react`).
+
+- Public pages: every section below the hero fades in and rises 24, 0.5s, the first time 15% of it is on screen (`components/shared/FadeIn.tsx`). The hero shows at once.
+- The chat panel eases in from 16 lower, 0.2s.
+- `MotionProvider` in the root layout turns all movement off for people who ask their device to reduce motion.
 
 ### Privacy Policy and Terms
 
