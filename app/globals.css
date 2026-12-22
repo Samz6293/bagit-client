@@ -66,6 +66,9 @@
   --radius-panel: 2rem;         /* big panel: 32 */
   --radius-pick: 1.125rem;      /* waste card in Request Pickup: 18 */
   --radius-stat: 1.25rem;       /* number card in the operator details: 20 */
+  --radius-bubble: 1.25rem;     /* a chat message: 20 */
+  --radius-idea: 1rem;          /* a suggestion in the chat: 16 */
+  --radius-tail: 0.25rem;       /* the one sharp corner of a chat message: 4 */
   --breakpoint-xs: 23.4375rem;  /* 375: phones wide enough for two small fields side by side */
   --tracking-display: -0.04em;  /* hero, page headings, logo */
   --tracking-heading: -0.03em;  /* section headings */
@@ -385,6 +388,33 @@
   @variant xl {
     gap: 1.5rem;
   }
+}
+
+/* Ask Bagit, the chat: docs/DESIGN.md, "AI chat" */
+/* "Ask Bagit" in the chat's header: 28/30 */
+@utility chat-title {
+  @apply font-heading font-extrabold text-[28px] leading-7.5 tracking-heading;
+}
+
+/* "What are you throwing away?": 34/36 */
+@utility chat-heading {
+  @apply font-heading font-extrabold text-[34px] leading-9 tracking-heading;
+}
+
+/* messages, suggestions and the message box: 17/25 */
+@utility chat-text {
+  @apply text-[17px] leading-6.25;
+}
+
+/* "AI helper. It can get things wrong.": 15 */
+@utility chat-note {
+  @apply text-[15px] leading-5;
+}
+
+/* the panel from md: 400 x 640, but never taller than the screen less 32 above and below */
+@utility chat-panel {
+  @apply w-100 h-160;
+  max-height: calc(100dvh - 4rem);
 }
 
 @utility content-box {

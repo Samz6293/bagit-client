@@ -1,5 +1,6 @@
 import DashboardBar from "@/components/dashboard/DashboardBar";
 import Sidebar from "@/components/dashboard/Sidebar";
+import AskBagit from "@/components/chat/AskBagit";
 
 // every dashboard page, for all three roles: sidebar on the left from xl, bar on top, page below it
 export default function DashboardLayout({ children }: LayoutProps<"/">) {
@@ -19,6 +20,8 @@ export default function DashboardLayout({ children }: LayoutProps<"/">) {
                     {children}
                 </main>
             </div>
+
+            <AskBagit />
         </div>
     )
 }
