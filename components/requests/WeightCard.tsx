@@ -1,4 +1,4 @@
-import { formatPrice } from "@/lib/price";
+import { formatPrice, minimumFee, toFinalPrice } from "@/lib/price";
 import { RequestDetails } from "@/types/request";
 
 // "Weight and price": one line per kind, then the total
@@ -6,9 +6,10 @@ import { RequestDetails } from "@/types/request";
 export default function WeightCard({ request }: { request: RequestDetails }) {
     const isWeighed = request.items.every((item) => item.actualWeight !== undefined);
     // the server works out finalFee on confirm; until then the weighed kg give the same sum
-    const total = isWeighed
-        ? request.finalFee ?? request.items.reduce((sum, item) => sum + (item.actualWeight ?? 0) * item.pricePerKg, 0)
-        : request.estimatedFee;
+    const weighedSum = Math.round(request.items.reduce((sum, item) => sum + (item.actualWeight ?? 0) * item.pricePerKg, 0) * 100) / 100;
+    const total = isWeighed ? request.finalFee ?? toFinalPrice(weighedSum) : request.estimatedFee;
+    // the weighed kg came to less than the smallest price, so it was raised to it
+    const isRaised = isWeighed && total > weighedSum;
 
     return (
         <section className="flex flex-col gap-3.5 bg-background border-line p-6 rounded-card-sm">
@@ -32,6 +33,16 @@ export default function WeightCard({ request }: { request: RequestDetails }) {
                         </span>
                     </div>
                 )}
+
+                {isRaised &&
+                    <div className="flex items-center gap-3 border-t py-3">
+                        <div className="flex flex-col flex-1 gap-0.5 min-w-0">
+                            <span className="text-lg leading-6 font-bold">Smallest price</span>
+                            <span className="leading-5.5 font-medium text-muted-foreground">Every pickup costs at least {formatPrice(minimumFee)}</span>
+                        </div>
+                        <span className="text-lg leading-6 font-bold">+{formatPrice(total - weighedSum)}</span>
+                    </div>
+                }
 
                 {/* once weighed, the guess stays visible as its own line */}
                 {isWeighed &&

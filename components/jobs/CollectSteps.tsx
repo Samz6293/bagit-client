@@ -9,6 +9,7 @@ import PhotoBox from "@/components/shared/PhotoBox";
 import { confirmJob, weighJob } from "@/lib/api/jobs";
 import { uploadWastePhoto } from "@/lib/api/requests";
 import { getCollectedDays } from "@/lib/pickup";
+import { toFinalPrice } from "@/lib/price";
 import { RequestDetails } from "@/types/request";
 
 // the most one kind can weigh; the server refuses more
@@ -22,9 +23,6 @@ function readWeight(text: string): { kg: number } | { error: string } {
     if (kg > maxKg) return { error: `More than ${maxKg} kg? Check it again.` };
     return { kg };
 }
-
-// to the cent, the way the server rounds finalFee
-const toCents = (amount: number) => Math.round(amount * 100) / 100;
 
 // 2. Weigh the waste and 3. Final price, together: the price under it changes as the weights are typed
 // SCHEDULED: weigh it (step 2 is the one to do). COLLECTED: confirm the price (step 3), or weigh again first
@@ -56,7 +54,9 @@ export default function CollectSteps({ job, onChanged }: { job: RequestDetails, 
     const lines = readings.map(({ item, reading }) => ({
         key: item.categoryId, name: item.name, kg: "kg" in reading ? reading.kg : null, pricePerKg: item.pricePerKg,
     }));
-    const total = toCents(lines.reduce((sum, line) => sum + (line.kg ?? 0) * line.pricePerKg, 0));
+    // the price the server will save: to the cent and at least the minimum, once every kind has a weight
+    const sum = lines.reduce((sum, line) => sum + (line.kg ?? 0) * line.pricePerKg, 0);
+    const total = isAllWeighed ? toFinalPrice(sum) : Math.round(sum * 100) / 100;
 
     const handleWeight = (categoryId: string, value: string) => {
         setWeights((all) => ({ ...all, [categoryId]: value }));

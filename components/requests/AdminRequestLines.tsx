@@ -1,4 +1,4 @@
-import { formatPrice } from "@/lib/price";
+import { formatPrice, minimumFee, toFinalPrice } from "@/lib/price";
 import { RequestDetails } from "@/types/request";
 
 // one row of the list below; isTotal is the price row, drawn bigger with a dark line on top
@@ -15,9 +15,8 @@ interface LineRow {
 export default function AdminRequestLines({ request }: { request: RequestDetails }) {
     const isWeighed = request.items.every((item) => item.actualWeight !== undefined);
     // the server works out finalFee on confirm; until then the weighed kg give the same sum
-    const total = isWeighed
-        ? request.finalFee ?? request.items.reduce((sum, item) => sum + (item.actualWeight ?? 0) * item.pricePerKg, 0)
-        : request.estimatedFee;
+    const weighedSum = Math.round(request.items.reduce((sum, item) => sum + (item.actualWeight ?? 0) * item.pricePerKg, 0) * 100) / 100;
+    const total = isWeighed ? request.finalFee ?? toFinalPrice(weighedSum) : request.estimatedFee;
     // "Paper and Glass", for the Recycled line
     const kinds = request.items.map((item) => item.name).join(" and ");
     const recycling = request.recycling;
@@ -26,6 +25,10 @@ export default function AdminRequestLines({ request }: { request: RequestDetails
         const kg = item.actualWeight ?? item.estimatedWeight;
         return { key: item.categoryId, label: item.name, text: `${kg} kg at ${formatPrice(item.pricePerKg)} per kg`, value: formatPrice(kg * item.pricePerKg) };
     });
+    // the weighed kg came to less than the smallest price, so it was raised to it
+    if (isWeighed && total > weighedSum) {
+        rows.push({ key: "minimum", label: "Smallest price", text: `Every pickup costs at least ${formatPrice(minimumFee)}`, value: `+${formatPrice(total - weighedSum)}` });
+    }
     rows.push({ key: "total", label: isWeighed ? "Final price" : "Estimated price", text: "", value: formatPrice(total), isTotal: true });
 
     if (recycling) {
